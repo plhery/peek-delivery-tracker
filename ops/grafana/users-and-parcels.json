@@ -14023,13 +14023,103 @@
       "interval": "1d"
     },
     {
+      "type": "table",
+      "id": 1956,
+      "title": "Carrier's name in the reader's language: shown and what readers did next, per week",
+      "description": "A parcel's page that gives its carrier under the name it has in the reader's language, with the Latin name beside the tracking number (\"中通快递\" and \"ZTO Express\" in Chinese). Per week (from Monday, UTC) on the web, in the iPhone, iPad and Mac app and in the Android app: sessions it showed in (each session once a week), the parcels shown (each parcel at most once a day per page load or app launch), and of those sessions, the share that went on, after it showed, to the carrier's page, or told Peek that something is wrong with a parcel. The apps count it from their release that shows it. From Umami's parcel-local-name-shown, parcel-carrier-link and parcel-feedback-wrong events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 913,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with website_event as not materialized (select e.* from public.website_event e where not exists (select 1 from ops_metrics.mostly_scripts m where m.session_id = e.session_id)),\nsites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), events as (\n  select s.platform, e.session_id, e.event_name, e.created_at\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  where $__timeFilter(e.created_at) and e.event_type = 2\n    and e.event_name in ('parcel-local-name-shown', 'parcel-carrier-link', 'parcel-feedback-wrong')\n), shown as (\n  select date_trunc('week', created_at)::date as week, platform, session_id, min(created_at) as first_shown, count(*) as parcels\n  from events\n  where event_name = 'parcel-local-name-shown'\n  group by 1, 2, 3\n), next as (\n  select sh.week, sh.platform, sh.session_id, sh.parcels,\n    bool_or(e.event_name = 'parcel-carrier-link') as carrier,\n    bool_or(e.event_name = 'parcel-feedback-wrong') as wrong\n  from shown sh\n  left join events e on e.session_id = sh.session_id and e.event_name <> 'parcel-local-name-shown' and e.created_at >= sh.first_shown and e.created_at < sh.week + interval '7 days'\n  group by 1, 2, 3, 4\n)\nselect week as \"Week\", substr(platform, 3) as \"Platform\",\n  count(*) as \"Sessions shown\",\n  sum(parcels) as \"Parcels shown\",\n  round(100.0 * count(*) filter (where carrier) / count(*), 1) as \"Then the carrier's page\",\n  round(100.0 * count(*) filter (where wrong) / count(*), 1) as \"Then something is wrong\"\nfrom next\ngroup by week, platform\norder by week desc, platform"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Then the carrier's page"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Then something is wrong"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
+    },
+    {
       "type": "row",
       "id": 1970,
       "title": "Tracking API for shops",
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 913,
+        "y": 921,
         "w": 24,
         "h": 1
       },
@@ -14046,7 +14136,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 914,
+        "y": 922,
         "w": 24,
         "h": 4
       },
@@ -14158,7 +14248,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 918,
+        "y": 926,
         "w": 12,
         "h": 8
       },
@@ -14279,7 +14369,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 918,
+        "y": 926,
         "w": 12,
         "h": 8
       },
@@ -14355,7 +14445,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 926,
+        "y": 934,
         "w": 12,
         "h": 8
       },
@@ -14446,7 +14536,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 926,
+        "y": 934,
         "w": 12,
         "h": 8
       },
@@ -14537,7 +14627,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 934,
+        "y": 942,
         "w": 24,
         "h": 8
       },
@@ -14591,7 +14681,7 @@
       "collapsed": true,
       "gridPos": {
         "x": 0,
-        "y": 942,
+        "y": 950,
         "w": 24,
         "h": 1
       },
@@ -14607,7 +14697,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 890,
+            "y": 898,
             "w": 14,
             "h": 9
           },
@@ -14681,7 +14771,7 @@
           },
           "gridPos": {
             "x": 14,
-            "y": 890,
+            "y": 898,
             "w": 10,
             "h": 9
           },
@@ -14755,7 +14845,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 899,
+            "y": 907,
             "w": 16,
             "h": 12
           },
@@ -14845,7 +14935,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 911,
+            "y": 919,
             "w": 24,
             "h": 8
           },
@@ -14919,7 +15009,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 919,
+            "y": 927,
             "w": 24,
             "h": 9
           },
@@ -15057,7 +15147,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 928,
+            "y": 936,
             "w": 24,
             "h": 9
           },
@@ -15147,7 +15237,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 937,
+            "y": 945,
             "w": 24,
             "h": 9
           },
@@ -15221,7 +15311,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 946,
+            "y": 954,
             "w": 24,
             "h": 9
           },
@@ -15279,7 +15369,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 955,
+            "y": 963,
             "w": 24,
             "h": 8
           },
@@ -15337,7 +15427,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 963,
+            "y": 971,
             "w": 24,
             "h": 9
           },
@@ -15411,7 +15501,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 972,
+            "y": 980,
             "w": 24,
             "h": 8
           },
@@ -15469,7 +15559,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 980,
+            "y": 988,
             "w": 24,
             "h": 8
           },
@@ -15527,7 +15617,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 988,
+            "y": 996,
             "w": 24,
             "h": 9
           },
@@ -15572,7 +15662,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 997,
+            "y": 1005,
             "w": 24,
             "h": 9
           },
@@ -15646,7 +15736,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 1006,
+            "y": 1014,
             "w": 24,
             "h": 8
           },
@@ -15720,7 +15810,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 1014,
+            "y": 1022,
             "w": 24,
             "h": 8
           },
@@ -15794,7 +15884,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 1022,
+            "y": 1030,
             "w": 12,
             "h": 8
           },
@@ -15868,7 +15958,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 1030,
+            "y": 1038,
             "w": 24,
             "h": 9
           },
@@ -15958,7 +16048,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 1039,
+            "y": 1047,
             "w": 24,
             "h": 9
           },
@@ -16080,7 +16170,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 1048,
+            "y": 1056,
             "w": 14,
             "h": 9
           },
@@ -16154,7 +16244,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 1057,
+            "y": 1065,
             "w": 24,
             "h": 9
           },
@@ -16228,7 +16318,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 1066,
+            "y": 1074,
             "w": 12,
             "h": 9
           },

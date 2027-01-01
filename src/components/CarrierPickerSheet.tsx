@@ -1,10 +1,10 @@
 import { memo, startTransition, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { createPortal, flushSync } from 'react-dom';
 import { useI18n } from '../i18n';
-import { carrierInfo, selectableCarriers, type CarrierInfo } from '../lib/carriers';
+import { listedCarrier, selectableCarriers, type ListedCarrier } from '../lib/carriers';
 import {
   alphabetSections,
-  countryLine,
+  carrierLine,
   searchCarriers,
   type CarrierSearchResult,
 } from '../lib/carrierPicker';
@@ -33,9 +33,9 @@ const withoutPages = () => undefined;
 
 interface CarrierOption {
   id: string;
-  carrier: CarrierInfo;
+  carrier: ListedCarrier;
   result?: CarrierSearchResult;
-  /** The line under the name: the other name that matched, or the carrier's countries. */
+  /** The line under the name: the other name that matched, or the carrier's Latin name and countries. */
   sub: string;
 }
 
@@ -179,14 +179,13 @@ export function CarrierPickerSheet({
   // The rows, built once for each list so that a row keeps its props from one batch to the next.
   const offersAuto = Boolean(auto);
   const { autoOption, browsing, alphabet, letters } = useMemo(() => {
-    const subtitle = (carrier: CarrierInfo) => countryLine(carrier.countries, (code) => countryNames(code)[0]);
-    const option = (key: string, carrier: CarrierInfo): CarrierOption => ({
-      id: `${baseId}-${key}-${carrier.id}`, carrier, sub: subtitle(carrier),
+    const option = (key: string, carrier: ListedCarrier): CarrierOption => ({
+      id: `${baseId}-${key}-${carrier.id}`, carrier, sub: carrierLine(carrier, (code) => countryNames(code)[0]),
     });
     const letters = alphabetSections(carriers, languageTag);
     const first = offersAuto ? 1 : 0;
     const browsing = runs(openingSections.map((section) => ({
-      section, options: section.carriers.map((id) => option(section.key, carrierInfo(id, locale))),
+      section, options: section.carriers.map((id) => option(section.key, listedCarrier(id, locale))),
     })), first);
     const alphabet = runs(letters.map((section) => ({
       section, options: section.carriers.map((carrier) => option('all', carrier)),
@@ -195,7 +194,7 @@ export function CarrierPickerSheet({
   }, [offersAuto, baseId, carriers, countryNames, languageTag, locale, openingSections]);
   const found = useMemo(() => results?.map((result): CarrierOption => ({
     id: `${baseId}-result-${result.carrier.id}`, carrier: result.carrier, result,
-    sub: result.alias ? t('picker.alias', { name: result.alias }) : countryLine(result.carrier.countries, (code) => countryNames(code)[0]),
+    sub: result.alias ? t('picker.alias', { name: result.alias }) : carrierLine(result.carrier, (code) => countryNames(code)[0]),
   })) ?? null, [results, baseId, t, countryNames]);
   const options: Option[] = useMemo(() => found
     ?? [...(autoOption ? [autoOption] : []), ...browsing.flatMap((run) => run.options), ...alphabet.flatMap((run) => run.options)],

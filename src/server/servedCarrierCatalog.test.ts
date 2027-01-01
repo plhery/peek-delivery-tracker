@@ -35,15 +35,26 @@ describe('served carrier catalog', () => {
     expect(served['royal-mail'].linkRules).toEqual([rule('royalmail.com', 'www.royalmail.com')]);
   });
 
-  it("leaves out an alias equal to the carrier's name, unless the name changes with the language", () => {
+  it("leaves out an alias equal to the carrier's name, unless Peek translates that name", () => {
     const served = servedCarriers({
       'la-poste': carrier({ aliases: ['Example Post', 'Colissimo'] }),
       'royal-mail': carrier({ aliases: ['Example Post'] }),
-      dhl: carrier({ aliases: ['Example Post'], displayNames: { ja: 'エグザンプル' } }),
+      dhl: carrier({ aliases: ['Example Post'], displayNames: { en: 'Example Post', ja: 'エグザンプル' } }),
     });
     expect(served['la-poste'].aliases).toEqual(['Colissimo']);
     expect(served['royal-mail']).not.toHaveProperty('aliases');
     expect(served.dhl.aliases).toEqual(['Example Post']);
+  });
+
+  it("serves a carrier's own names in other languages apart from the names Peek translates", () => {
+    const served = servedCarriers({
+      zto: carrier({ displayName: 'ZTO Express', displayNames: { zh: '中通快递' } }),
+      unknown: carrier({ displayName: 'Unknown carrier', displayNames: { en: 'Unknown carrier', zh: '未知快递公司' } }),
+    });
+    expect(served.zto).toMatchObject({ displayName: 'ZTO Express', localNames: { zh: '中通快递' } });
+    expect(served.zto).not.toHaveProperty('displayNames');
+    expect(served.unknown.displayNames).toEqual({ en: 'Unknown carrier', zh: '未知快递公司' });
+    expect(served.unknown).not.toHaveProperty('localNames');
   });
 
   it('keeps every carrier and field of the catalog but for those it leaves out', () => {
@@ -59,10 +70,12 @@ describe('served carrier catalog', () => {
           domains: full.linkRules[index]!.domains.filter((domain) => rule.domains.includes(domain)
             || (domain.startsWith('www.') && rule.domains.includes(domain.slice(4)))),
         })),
+        ...(entry.localNames ? { displayNames: entry.localNames } : {}),
         ...(full.aliases ? { aliases: full.aliases.filter((alias) => entry.aliases?.includes(alias) || alias === full.displayName) } : {}),
       };
+      delete restored.localNames;
       expect(restored, id).toEqual(full);
-      if (Object.values(full.displayNames ?? {}).some((name) => name !== full.displayName)) expect(entry.aliases, id).toEqual(full.aliases);
+      if (Object.values(entry.displayNames ?? {}).some((name) => name !== full.displayName)) expect(entry.aliases, id).toEqual(full.aliases);
       if (full.tracking.adapter === id && APP_NAMED_ADAPTERS.has(id)) expect(entry.tracking.adapter, id).toBe(id);
     }
   });

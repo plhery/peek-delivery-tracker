@@ -38,6 +38,7 @@ import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.boolean
@@ -1793,15 +1794,13 @@ class CarrierCatalogTests {
             AppLanguage.Fr to "Transporteur postal inconnu", AppLanguage.It to "Corriere postale sconosciuto",
             AppLanguage.Es to "Operador postal desconocido", AppLanguage.Pt to "Operador postal desconhecido",
             AppLanguage.Pl to "Nieznany operator pocztowy", AppLanguage.PtBr to "Operador postal desconhecido",
-            AppLanguage.Ru to "Unknown postal carrier", AppLanguage.Zh to "Unknown postal carrier",
-            AppLanguage.Uk to "Unknown postal carrier",
         )
         val sites = mapOf(AppLanguage.PtBr to "pt", AppLanguage.Ru to "en", AppLanguage.Zh to "en", AppLanguage.Uk to "en")
         for (language in AppLanguage.entries) {
             for (savedUrl in listOf(null, "https://www.post.ch/swisspost-tracking?formattedParcelCodes=RA123456785IR")) {
                 parcel = parcel.copy(trackingUrl = savedUrl)
                 val link = catalog.trackingLinks(parcel, language).first()
-                assertEquals(names[language], catalog.info(CarrierId.InternationalPost, language = language).displayName)
+                names[language]?.let { assertEquals(it, catalog.info(CarrierId.InternationalPost, language = language).displayName) }
                 assertEquals("17TRACK", link.name)
                 assertEquals("https://t.17track.net/${sites[language] ?: language.rawValue}#nums=RA123456785IR", link.url)
                 assertEquals(CarrierId.InternationalPost, link.carrier)
@@ -2584,6 +2583,78 @@ class CarrierCatalogTests {
         }
     }
 
+    /**
+     * A carrier's own name in the reader's language, as the bundled catalog has it (`displayNames`, none in English) or as
+     * the server gives it (`localNames`): the Latin one stays beside it, and both find the carrier and its parcels.
+     */
+    @Test
+    fun aCarriersOwnNameKeepsItsLatinOneBesideIt() {
+        val carrier = CarrierId("future-express")
+        val contract = Json.parseToJsonElement(futureCatalogData.decodeToString()).jsonObject
+        val carriers = contract.getValue("x-carriers").jsonObject
+        val localizer = Localizer(AppLanguage.Zh)
+        for (field in listOf("displayNames", "localNames")) {
+            val future = JsonObject(
+                carriers.getValue("future-express").jsonObject + mapOf(
+                    field to JsonObject(mapOf("zh" to JsonPrimitive("中通快递"))),
+                    "countries" to JsonArray(listOf(JsonPrimitive("CN"))),
+                ),
+            )
+            val answer = JsonObject(contract + ("x-carriers" to JsonObject(carriers + ("future-express" to future))))
+            val named = CarrierCatalog(answer.toString().toByteArray())
+            val chinese = named.info(carrier, AppLanguage.Zh)
+            assertEquals("中通快递", chinese.displayName)
+            assertEquals("Future Express", chinese.latinName)
+            for (language in AppLanguage.entries - AppLanguage.Zh) {
+                assertEquals("Future Express", named.info(carrier, language).displayName)
+                assertNull(named.info(carrier, language).latinName)
+            }
+            // Peek's own words, not a name.
+            assertNull(named.info(CarrierId.Unknown, AppLanguage.Zh).latinName)
+
+            val china = TrackingLocation.countryName("CN", AppLanguage.Zh)
+            assertEquals("Future Express · $china", CarrierPickerSearch.subtitle(chinese, null, localizer))
+            assertEquals("China", CarrierPickerSearch.subtitle(named.info(carrier, AppLanguage.En), null, Localizer(AppLanguage.En)))
+            fun found(query: String) = CarrierPickerSearch.search(query, named, AppLanguage.Zh).firstOrNull { it.carrier == carrier }
+            assertEquals(0 until 2, found("中通")?.highlight)
+            for (query in listOf("future", "express", "futureexp", "xpres")) {
+                val result = found(query)
+                assertNotNull(query, result)
+                assertNull(query, result?.highlight)
+                assertNull(query, result?.alias)
+            }
+            fun letter(language: AppLanguage) =
+                CarrierPickerSearch.letterSections(named, language).first { carrier in it.carriers }.letter
+            assertEquals("Z", letter(AppLanguage.Zh))
+            assertEquals("F", letter(AppLanguage.En))
+
+            fun listed(query: String, language: AppLanguage) = ParcelOrganizer.visible(
+                listOf(parcel("TEST", "", carrier, "2026-09-01T00:00:00Z")), query, ParcelStatusFilter.All, null, ParcelSort.Carrier,
+                catalog = named, language = language,
+            ).size
+            assertEquals(1, listed("中通", AppLanguage.Zh))
+            assertEquals(1, listed("future exp", AppLanguage.Zh))
+            assertEquals(0, listed("中通", AppLanguage.En))
+
+            val number = localizer.text("detail.trackingNumber")
+            assertEquals("$number · Future Express", chinese.numberLabel(several = false, localizer))
+            assertEquals("中通快递 · Future Express", chinese.numberLabel(several = true, localizer))
+            assertEquals(number, named.info(carrier, AppLanguage.En).numberLabel(several = false, localizer))
+        }
+        assertTrue(LocalNameShown.action in AnalyticsCatalog.bundled!!.actions)
+    }
+
+    @Test
+    fun aChineseNameIsFiledUnderTheFirstLetterOfItsPinyin() {
+        for ((name, letter) in listOf(
+            "中通快递" to "Z", "顺丰速运" to "S", "圆通速递" to "Y", "安能物流" to "A", "欧洲邮政" to "O", "百世快递" to "B",
+            "德邦快递" to "D", "极兔速递" to "J", "日本邮政" to "R", "厦航货运" to "X", "长荣海运" to "C", "重庆快递" to "C",
+            "秘鲁邮政" to "B", "Évri" to "E", "DHL" to "D", "4PX" to "4",
+        )) {
+            assertEquals(name, letter, CarrierPickerSearch.initial(name, AppLanguage.Zh))
+        }
+    }
+
     /** The bundled catalog says nothing of the guides, so a fresh install links none until a server says it serves them. */
     @Test
     fun theBundledCatalogLinksNoGuide() {
@@ -2892,7 +2963,7 @@ class CarrierCatalogTests {
         val folder = File(System.getProperty("java.io.tmpdir"), "carrier-catalog-${UUID.randomUUID()}")
         val cacheFile = CarrierCatalog.cacheFile(folder)
         try {
-            assertEquals("carrier-catalog-v11.json", cacheFile.name)
+            assertEquals("carrier-catalog-v12.json", cacheFile.name)
             val catalog = CarrierCatalog(
                 bundledCatalogData,
                 cacheFile = cacheFile,

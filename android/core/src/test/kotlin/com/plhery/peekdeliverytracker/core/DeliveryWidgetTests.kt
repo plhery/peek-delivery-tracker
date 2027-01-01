@@ -185,7 +185,11 @@ class DeliveryWidgetTests {
             val parcels = DemoRepository(MemoryDefaults(), language = { language }).list()
             val shown = ParcelStore.widgetDeliveries(parcels, localizer).take(2)
             val published = shown.map { item ->
-                item.copy(card = DeliveryWidgetPictures.card(parcels.first { it.id == item.id }, localizer, scale = 3.0))
+                item.copy(
+                    // FedEx by its Chinese name, also with a bundled catalog that does not have it yet.
+                    carrier = if (language == AppLanguage.Zh && item.carrier == "FedEx") "联邦快递" else item.carrier,
+                    card = DeliveryWidgetPictures.card(parcels.first { it.id == item.id }, localizer, scale = 3.0),
+                )
             }
             val sample = DeliveryWidgetSample.snapshot(language.rawValue, bytes)
             assertEquals(language.rawValue, sample?.languageCode)

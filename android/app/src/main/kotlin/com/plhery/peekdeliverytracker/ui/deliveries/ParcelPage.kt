@@ -514,6 +514,7 @@ private fun LiveParcelPass(state: DeliveriesState, parcel: Parcel, pageId: UUID,
         LongWaitCounted(parcel, named = !state.source.isFrozen(parcel), state.source::action)
         ReturningCounted(parcel, state.source::action)
         ReturnReasonCounted(parcel, state.source::action)
+        LocalNameCounted(parcel, state.source::action)
         NotScannedCounted(
             parcel.id, parcel.notScannedLine(LocalNow.current()).takeIf { !parcel.isArchived && !state.source.isFrozen(parcel) },
         ) { name, line -> state.source.action(name, reason = line) }

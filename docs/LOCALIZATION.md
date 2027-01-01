@@ -63,6 +63,17 @@ translating the rest.
   both apps and notifications do this at display time (`romanisesPlace` in
   [`scanPlace.ts`](../src/lib/scanPlace.ts), `notificationPlace` in
   [`push.ts`](../src/server/push.ts)); the stored scans keep the carrier's words.
+- A carrier goes by the name it has in the reader's language where the scraper's catalog holds one (`displayNames`:
+  "中通快递" for ZTO Express in Chinese), on every screen, in the link to the carrier's page, and in notifications, emails
+  and link previews. The Latin name stays beside the tracking number on the parcel's page and under the name in the
+  carrier picker, and search finds the carrier by either. The picker's A to Z files a Chinese name under the first letter
+  of its pinyin. A name is there only once checked; every other carrier keeps its Latin name. Carrier pages, guides and
+  the drawn logos stay Latin, as do the answers of the server's assistant tools, whose searches find a parcel or a
+  carrier by either name; the web page's own tools and Android's App Functions give the name shown. A picture whose font
+  lacks a character of a name writes the Latin one.
+  A name Peek translates, such as the unknown carrier's, is in `displayNames` in every language, English included: that is
+  how `latinNameBeside` in [`carrierAnswers.ts`](../src/lib/carrierAnswers.ts) tells the two apart. `/api/carriers` serves
+  a carrier's own names as `localNames`, a field that apps built before them leave alone.
 - Every carrier lookup sends the parcel's language (`language` in `TrackingInput`): its
   owner's app language (the account's `locale`, read through the `owner_locale` computed
   field), else the app language a lookup without an account was made in (`lookup_language`

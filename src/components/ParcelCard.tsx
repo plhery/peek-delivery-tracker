@@ -110,7 +110,7 @@ export function ParcelCard({ parcel, onOpen, onArchive, onDelete, notice, varian
   // Counted when the chip says that the carrier posts a schedule, with a step past the scans or without, not while the
   // carrier's site down takes its place.
   const written = writtenAheadStep(parcel) ? 'step' : writtenAheadOnly(parcel) ? 'timeline' : null;
-  useWrittenAheadShown(parcel.id, written && flag && flag === notice && notice === writtenAheadFlag(parcel, t) ? written : null);
+  useWrittenAheadShown(parcel.id, written && flag && flag === notice && notice === writtenAheadFlag(parcel, t, locale) ? written : null);
   // Delivered where it stands, the card lets go of the flag it showed: the flag fades as the card shrinks to its new
   // height, so that the cards under it glide up.
   const turned = arrived && isDelivered(parcel.events);

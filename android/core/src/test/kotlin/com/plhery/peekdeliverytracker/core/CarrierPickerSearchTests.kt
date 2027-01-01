@@ -1,13 +1,22 @@
 package com.plhery.peekdeliverytracker.core
 
+import com.plhery.peekdeliverytracker.core.CarrierCatalogTestFixtures.bundledCatalogData
 import com.plhery.peekdeliverytracker.core.api.CarrierId
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The picker's search over the whole catalog: the same results as the search it replaced, at a letter's pace. */
+/**
+ * The picker's search over the whole catalog: the same results as the search it replaced, which knew carriers by one
+ * name, now by the Latin one too, at a letter's pace.
+ */
 class CarrierPickerSearchTests {
-    private val catalog = CarrierCatalog(cacheFile = null)
+    private val catalog = chineseNamed()
 
     /** Queries for every branch of `match`, accents, scripts, spaces, and pieces of the catalog's own names. */
     private val queries: List<String> by lazy {
@@ -95,6 +104,17 @@ class CarrierPickerSearchTests {
         assertTrue("${typed.size} queries took $indexed ms, against $before ms for the search it replaced", indexed * 4 < before)
     }
 
+    /** The bundled catalog, where each carrier with a Chinese other name and no name in Chinese has that one. */
+    private fun chineseNamed(): CarrierCatalog {
+        val contract = Json.parseToJsonElement(bundledCatalogData.decodeToString()).jsonObject
+        val carriers = contract.getValue("x-carriers").jsonObject.mapValues { (_, carrier) ->
+            val name = carrier.jsonObject["aliases"]?.jsonArray?.firstOrNull { Regex("\\p{IsHan}").containsMatchIn(it.jsonPrimitive.content) }
+            if (name == null || "displayNames" in carrier.jsonObject) carrier
+            else JsonObject(carrier.jsonObject + ("displayNames" to JsonObject(mapOf("zh" to name))))
+        }
+        return CarrierCatalog(JsonObject(contract + ("x-carriers" to JsonObject(carriers))).toString().toByteArray())
+    }
+
     /** The search as it was, which folded every name again for each query. */
     private object ReferenceSearch {
         private val combiningMarks = Regex("\\p{Mn}+")
@@ -140,18 +160,27 @@ class CarrierPickerSearchTests {
             val folded = fold(query.trimmingWhitespacesAndNewlines())
             if (folded.isEmpty()) return null
             val squeezed = compact(query)
-            val name = fold(definition.displayName)
+            val names = listOfNotNull(definition.displayName, definition.latinName)
             val aliases = definition.aliases ?: emptyList()
             fun lit(start: Int, score: Double) = CarrierPickerSearch.Result(carrier, score, start until start + folded.characterCount, null)
             fun plain(score: Double, alias: String? = null) = CarrierPickerSearch.Result(carrier, score, null, alias)
-            if (name.hasPrefixCharacters(folded)) return lit(0, 0.0)
-            offset(folded, name, startingWord = true)?.let { word -> if (word > 0) return lit(word, 1.0) }
-            if (squeezed.isNotEmpty() && compact(definition.displayName).hasPrefixCharacters(squeezed)) return plain(1.5)
+            // Only the name that the row shows lights up.
+            for (written in names) {
+                val name = fold(written)
+                fun found(start: Int, score: Double) = if (written == definition.displayName) lit(start, score) else plain(score)
+                if (name.hasPrefixCharacters(folded)) return found(0, 0.0)
+                offset(folded, name, startingWord = true)?.let { word -> if (word > 0) return found(word, 1.0) }
+                if (squeezed.isNotEmpty() && compact(written).hasPrefixCharacters(squeezed)) return plain(1.5)
+            }
             aliases.firstOrNull {
                 offset(folded, fold(it), startingWord = true) != null || (squeezed.isNotEmpty() && compact(it).hasPrefixCharacters(squeezed))
             }?.let { return plain(2.0, alias = it) }
-            offset(folded, name, startingWord = false)?.let { inside -> if (inside > 0) return lit(inside, 3.0) }
-            if (squeezed.characterCount > 1 && compact(definition.displayName).containsCharacters(squeezed)) return plain(3.5)
+            for (written in names) {
+                offset(folded, fold(written), startingWord = false)?.let { inside ->
+                    if (inside > 0) return if (written == definition.displayName) lit(inside, 3.0) else plain(3.0)
+                }
+                if (squeezed.characterCount > 1 && compact(written).containsCharacters(squeezed)) return plain(3.5)
+            }
             aliases.firstOrNull { fold(it).containsCharacters(folded) }?.let { return plain(4.0, alias = it) }
             val inCountry = (definition.countries ?: emptyList()).any { code ->
                 countryNames(code).any { offset(folded, fold(it), startingWord = true) != null }
@@ -177,21 +206,16 @@ class CarrierPickerSearchTests {
             val sorted = catalog.selectableCarriers.sortedWith { left, right ->
                 comparator.compare(catalog.info(left, language).displayName, catalog.info(right, language).displayName)
             }
-            val sections = mutableListOf<CarrierPickerSearch.LetterSection>()
-            val other = mutableListOf<CarrierId>()
-            for (carrier in sorted) {
-                val letter = fold(catalog.info(carrier, language).displayName.characterPrefix(1)).uppercase(language.locale)
-                if (letter.characterCount != 1 || !letter.isLetterCharacter) {
-                    other += carrier
-                    continue
-                }
-                if (sections.lastOrNull()?.letter == letter) {
-                    sections[sections.size - 1] = CarrierPickerSearch.LetterSection(letter, sections[sections.size - 1].carriers + carrier)
-                } else {
-                    sections += CarrierPickerSearch.LetterSection(letter, listOf(carrier))
-                }
+            // A Chinese name's letter is `initial`'s alone, which CarrierCatalogTests checks; its section stands among the Latin ones.
+            val filed = sorted.groupBy { carrier ->
+                val name = catalog.info(carrier, language).displayName
+                val letter = if (Regex("^\\p{IsHan}").containsMatchIn(name)) CarrierPickerSearch.initial(name, language)
+                else fold(name.characterPrefix(1)).uppercase(language.locale)
+                letter.takeIf { it.characterCount == 1 && it.isLetterCharacter } ?: "#"
             }
-            return if (other.isEmpty()) sections else sections + CarrierPickerSearch.LetterSection("#", other)
+            return (filed - "#").map { (letter, carriers) -> CarrierPickerSearch.LetterSection(letter, carriers) }
+                .sortedWith { left, right -> comparator.compare(left.letter, right.letter) } +
+                listOfNotNull(filed["#"]?.let { CarrierPickerSearch.LetterSection("#", it) })
         }
     }
 }

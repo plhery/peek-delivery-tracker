@@ -6,9 +6,9 @@ import carrierPages from '../../content/carriers/index.json';
 import parseInputs from '../../shared/parse-inputs.json';
 import { AMAZON_NUMBER, CARD_CARRIERS } from '../generated/cardCarriers';
 import type { CarrierId } from '../types';
-import { CatalogNeeded, LIGHT_ANSWERS } from './carrierAnswers';
+import { CatalogNeeded, LIGHT_ANSWERS, latinNameBeside } from './carrierAnswers';
 import * as answers from './carrierAnswers';
-import { activeTrackingCarrierId, carrierInfo, formatTrackingNumber, tracksAutomatically } from './carriers';
+import { activeTrackingCarrierId, carrierInfo, formatTrackingNumber, latinName, tracksAutomatically } from './carriers';
 import { SUPPORTED_LOCALES } from './locale';
 
 // Read rather than imported: the web image's build checks this file's types without the apps' folders.
@@ -36,7 +36,18 @@ describe('what a parcel\'s page knows of carriers before the catalog', () => {
     for (const id of LISTED) for (const locale of [undefined, ...SUPPORTED_LOCALES]) {
       const { name, color } = carrierInfo(id, locale);
       expect(LIGHT_ANSWERS.carrierInfo(id, locale), `${id} ${locale}`).toEqual({ id, name, color });
+      expect(LIGHT_ANSWERS.latinName(id, locale), `${id} ${locale}`).toBe(latinName(id, locale));
     }
+  });
+
+  it("gives the Latin name beside a name in the reader's own writing, and none beside a name Peek translates", () => {
+    const zto = { displayName: 'ZTO Express', displayNames: { zh: '中通快递' } };
+    expect(latinNameBeside('中通快递', zto)).toBe('ZTO Express');
+    expect(latinNameBeside('ZTO Express', zto)).toBeUndefined();
+    expect(latinNameBeside('未知快递公司', { displayName: 'Unknown carrier', displayNames: { en: 'Unknown carrier', zh: '未知快递公司' } })).toBeUndefined();
+    for (const locale of SUPPORTED_LOCALES) expect(latinName('unknown', locale), locale).toBeUndefined();
+    // No reader of a language in Latin letters loses the name they know.
+    for (const id of CARRIER_IDS) expect(latinName(id, 'en'), id).toBeUndefined();
   });
 
   it('knows which ones Peek only links to, and which deliver in China alone', () => {

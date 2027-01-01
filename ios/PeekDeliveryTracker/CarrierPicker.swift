@@ -54,7 +54,8 @@ enum CarrierPickerSearch {
         let folded = fold(query.trimmingCharacters(in: .whitespacesAndNewlines))
         guard !folded.isEmpty else { return nil }
         let squeezed = compact(query)
-        let name = fold(definition.displayName)
+        // The Latin name, which stands under a name in the reader's own writing, is searched like that name.
+        let names = [definition.displayName, definition.latinName].compactMap(\.self)
         let aliases = definition.aliases ?? []
         func lit(_ start: Int, _ score: Double) -> Result {
             Result(carrier: carrier, score: score, highlight: start..<start + folded.count, alias: nil)
@@ -62,16 +63,22 @@ enum CarrierPickerSearch {
         func plain(_ score: Double, alias: String? = nil) -> Result {
             Result(carrier: carrier, score: score, highlight: nil, alias: alias)
         }
-        if name.hasPrefix(folded) { return lit(0, 0) }
-        if let word = offset(of: folded, in: name, startingWord: true), word > 0 { return lit(word, 1) }
-        if !squeezed.isEmpty, compact(definition.displayName).hasPrefix(squeezed) { return plain(1.5) }
+        for (index, written) in names.enumerated() {
+            func found(_ start: Int, _ score: Double) -> Result { index == 0 ? lit(start, score) : plain(score) }
+            let name = fold(written)
+            if name.hasPrefix(folded) { return found(0, 0) }
+            if let word = offset(of: folded, in: name, startingWord: true), word > 0 { return found(word, 1) }
+            if !squeezed.isEmpty, compact(written).hasPrefix(squeezed) { return plain(1.5) }
+        }
         if let alias = aliases.first(where: {
             offset(of: folded, in: fold($0), startingWord: true) != nil || (!squeezed.isEmpty && compact($0).hasPrefix(squeezed))
         }) {
             return plain(2, alias: alias)
         }
-        if let inside = offset(of: folded, in: name, startingWord: false), inside > 0 { return lit(inside, 3) }
-        if squeezed.count > 1, compact(definition.displayName).contains(squeezed) { return plain(3.5) }
+        for (index, written) in names.enumerated() {
+            if let inside = offset(of: folded, in: fold(written), startingWord: false), inside > 0 { return index == 0 ? lit(inside, 3) : plain(3) }
+            if squeezed.count > 1, compact(written).contains(squeezed) { return plain(3.5) }
+        }
         if let alias = aliases.first(where: { fold($0).contains(folded) }) { return plain(4, alias: alias) }
         let inCountry = (definition.countries ?? []).contains { code in
             countryNames(code).contains { offset(of: folded, in: fold($0), startingWord: true) != nil }
@@ -142,31 +149,48 @@ enum CarrierPickerSearch {
         left.compare(right, options: [.caseInsensitive, .diacriticInsensitive, .numeric], locale: language.locale)
     }
 
-    /// Carriers by initial, in the reader's alphabet; names starting with a digit come last under "#".
+    /// Characters that open carriers' names with another reading than their usual one: 厦门 is Xiamen, 长江 Changjiang,
+    /// 重庆 Chongqing, 秘鲁 Bilu (Peru).
+    private static let readInNames = ["厦": "X", "廈": "X", "长": "C", "長": "C", "重": "C", "秘": "B"]
+
+    /// The letter a name is filed under: its first, without accents, and for a Chinese character the first of its pinyin
+    /// (中 under Z).
+    static func initial(_ name: String, language: AppLanguage) -> String {
+        let first = String(name.prefix(1))
+        if let letter = readInNames[first] { return letter }
+        let chinese = first.range(of: #"^\p{Han}"#, options: .regularExpression) != nil
+        let letter = chinese ? String((first.applyingTransform(.mandarinToLatin, reverse: false) ?? first).prefix(1)) : first
+        return fold(letter).uppercased(with: language.locale)
+    }
+
+    /// Carriers by initial, in the reader's alphabet; names starting with a digit come last under "#". Chinese names
+    /// stand among the Latin ones, each under the letter its pinyin starts with.
     static func letterSections(catalog: CarrierCatalog, language: AppLanguage) -> [LetterSection] {
         let sorted = catalog.selectableCarriers.sorted {
             compare(catalog.info(for: $0, language: language).displayName,
                     catalog.info(for: $1, language: language).displayName, language) == .orderedAscending
         }
-        var sections: [LetterSection] = []
+        var lettered: [String: [CarrierID]] = [:]
         var other: [CarrierID] = []
         for carrier in sorted {
-            let letter = fold(String(catalog.info(for: carrier, language: language).displayName.prefix(1)))
-                .uppercased(with: language.locale)
-            guard letter.count == 1, letter.first?.isLetter == true else {
-                other.append(carrier)
-                continue
-            }
-            if sections.last?.letter == letter {
-                sections[sections.count - 1] = LetterSection(letter: letter, carriers: sections[sections.count - 1].carriers + [carrier])
+            let letter = initial(catalog.info(for: carrier, language: language).displayName, language: language)
+            if letter.count == 1, letter.first?.isLetter == true {
+                lettered[letter, default: []].append(carrier)
             } else {
-                sections.append(LetterSection(letter: letter, carriers: [carrier]))
+                other.append(carrier)
             }
         }
+        let sections = lettered.map { LetterSection(letter: $0.key, carriers: $0.value) }
+            .sorted { compare($0.letter, $1.letter, language) == .orderedAscending }
         return other.isEmpty ? sections : sections + [LetterSection(letter: "#", carriers: other)]
     }
 
-    /// The countries line under a carrier: its first two countries, with how many
+    /// The line under a carrier's name: its Latin name where the name above is in the reader's own writing, then its countries.
+    static func carrierLine(_ definition: CarrierDefinition, name: (String) -> String) -> String {
+        [definition.latinName ?? "", countryLine(definition.countries ?? [], name: name)].filter { !$0.isEmpty }.joined(separator: " · ")
+    }
+
+    /// A carrier's countries: its first two countries, with how many
     /// more. Networks across many countries (Amazon) show none; the line would not
     /// tell them apart.
     static func countryLine(_ countries: [String], name: (String) -> String) -> String {
@@ -376,7 +400,7 @@ struct CarrierPickerView: View {
     private func row(_ carrier: CarrierID, highlight: Range<Int>? = nil, alias: String? = nil) -> some View {
         let definition = catalog.info(for: carrier, language: localizer.language)
         let subtitle = alias.map { localizer.text("picker.alias", ["name": $0]) }
-            ?? CarrierPickerSearch.countryLine(definition.countries ?? []) {
+            ?? CarrierPickerSearch.carrierLine(definition) {
                 TrackingLocation.countryName($0, language: localizer.language)
             }
         let selected = selection == carrier
@@ -403,7 +427,7 @@ struct CarrierPickerView: View {
         .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
     }
 
-    /// A carrier's name, and its countries or the other name it was found by.
+    /// A carrier's name, and its Latin name and countries or the other name it was found by.
     @ViewBuilder private func nameLines(_ name: String, highlight: Range<Int>?, subtitle: String) -> some View {
         Text(highlighted(name, highlight))
             .foregroundStyle(Brand.ink)

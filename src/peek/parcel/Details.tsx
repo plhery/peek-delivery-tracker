@@ -27,7 +27,7 @@ import { useNotScannedShown } from '../../lib/notScannedShown';
 import { awaitedCarrier } from '../../lib/parcelStatus';
 import { returnShop } from '../../lib/shopReturn';
 import { currentEvent, heldReturn, isFinal, returnInProgress, returnStart, returnTold } from '../../lib/stages';
-import { trackingLinkNote, trackingLinksByNumber, type CarrierPageLink } from '../../lib/trackingRows';
+import { numberLabel, trackingLinkNote, trackingLinksByNumber, type CarrierPageLink, type TrackingNumberRow } from '../../lib/trackingRows';
 import type { ApiDeliveryRequest } from '../../generated/apiContract';
 import type { CarrierId, ParcelWithEvents, Stage } from '../../types';
 import { maskedNumber, parcelLinkErrorKey, type ParcelLinkError, type ParcelLinkView } from '../links';
@@ -111,9 +111,7 @@ export function NumberSection({ view, links, onVisit }: {
 
   /** Each carrier names its own number once there are several; the one the carrier tracks the parcel by says so. */
   const several = numbers.filter((entry) => !entry.tracksAs && !entry.merged).length > 1;
-  const label = ({ carrier, tracksAs, merged }: { carrier: CarrierId; tracksAs?: boolean; merged?: boolean }) => merged
-    ? t('detail.mergedNumber') : tracksAs ? t('detail.tracksAs', { carrier: carrierInfo(carrier, locale).name })
-      : several ? carrierInfo(carrier, locale).name : t('detail.trackingNumber');
+  const label = (entry: Omit<TrackingNumberRow, 'number'>) => numberLabel(entry, several, t, locale);
 
   if (!numbers.length && !numberHint && !links.length) return null;
   return <section className="peekp-number">
@@ -129,7 +127,7 @@ export function NumberSection({ view, links, onVisit }: {
       {pages(own, true)}
     </Fragment>; })}
     {!numbers.length && numberHint && <div className="peekp-number__row">
-      <div><span>{t('detail.trackingNumber')}</span><strong>{maskedNumber(numberHint)}</strong></div>
+      <div><span>{label({ carrier: activeTrackingCarrierId(parcel) })}</span><strong>{maskedNumber(numberHint)}</strong></div>
     </div>}
     {pages(loose, false)}
     {failed && <p className="peekp-number__error" role="alert">{t('detail.copyUnavailable')}</p>}

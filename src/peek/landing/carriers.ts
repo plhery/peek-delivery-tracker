@@ -1,7 +1,7 @@
 import { LANDING_CARRIERS, type LandingCarrierId } from '../../generated/landingCarriers';
 import type { CarrierInfo } from '../../lib/carriers';
 import { nameList } from '../../lib/format';
-import { catalogLanguage, tagLocale } from '../../lib/locale';
+import { catalogLanguage, tagLocale, type Locale } from '../../lib/locale';
 
 export type { LandingCarrierId };
 
@@ -14,9 +14,9 @@ export type LandingCarrier = Pick<CarrierInfo, 'id' | 'name' | 'color'>;
  */
 export function landingCarrier(id: LandingCarrierId, locale?: string): LandingCarrier {
   const { color, names } = LANDING_CARRIERS[id];
-  const language = locale ? tagLocale(locale) : null;
-  const catalog = language ? catalogLanguage(language) : 'en';
-  return { id, name: (names as Partial<Record<string, string>>)[catalog] ?? names.en, color };
+  const language = (locale && tagLocale(locale)) || 'en';
+  const named: Partial<Record<Locale, string>> = names;
+  return { id, name: named[language] ?? named[catalogLanguage(language)] ?? names.en, color };
 }
 
 /** Carriers' names as a list in the reader's language: "DHL, UPS and Swiss Post". */

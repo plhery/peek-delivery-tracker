@@ -6,7 +6,10 @@
  *   adapter as none;
  * - a link rule's `www.` domain, when the same rules hold the domain without it: an app matches a link's host by
  *   suffix and ranks rules by the longest domain that matches, which drops by 4 for every rule that matched alike;
- * - an alias equal to the carrier's name, which has no names in other languages: the picker tries the name first.
+ * - an alias equal to the carrier's name, unless Peek translates that name: the picker tries the name first.
+ * A carrier's names in its readers' own writing (中通快递 for ZTO Express) go under `localNames`: an app that took them for
+ * `displayNames` without knowing them would give each Chinese character a section in its picker, and no longer find the
+ * carrier by its Latin name.
  */
 
 /** The adapters the apps' code names: the help line under an optional postcode, and the universal providers. */
@@ -21,6 +24,8 @@ export interface CatalogCarrier {
   [field: string]: unknown;
   displayName: string;
   displayNames?: Record<string, string>;
+  /** Served alone: the `displayNames` of a carrier that has a name of its own in some languages. */
+  localNames?: Record<string, string>;
   aliases?: string[];
   tracking: { [field: string]: unknown; adapter?: string | null };
   linkRules: CatalogLinkRule[];
@@ -48,8 +53,13 @@ export function servedCarriers(carriers: Readonly<Record<string, CatalogCarrier>
     if (carrier.linkRules.some((rule) => rule.domains.some(repeated))) {
       entry.linkRules = carrier.linkRules.map((rule) => ({ ...rule, domains: rule.domains.filter((domain) => !repeated(domain)) }));
     }
-    const localized = Object.values(carrier.displayNames ?? {}).some((name) => name !== carrier.displayName);
-    if (carrier.aliases?.includes(carrier.displayName) && !localized) {
+    // A name Peek translates, as the unknown carrier's, is given in English too (`latinNameBeside`).
+    if (carrier.displayNames && !carrier.displayNames.en) {
+      entry.localNames = carrier.displayNames;
+      delete entry.displayNames;
+    }
+    const translated = Object.values(entry.displayNames ?? {}).some((name) => name !== carrier.displayName);
+    if (carrier.aliases?.includes(carrier.displayName) && !translated) {
       const aliases = carrier.aliases.filter((alias) => alias !== carrier.displayName);
       if (aliases.length) entry.aliases = aliases;
       else delete entry.aliases;

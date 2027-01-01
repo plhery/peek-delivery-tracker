@@ -385,12 +385,18 @@ extension Parcel {
     }
 
     /// What a number is called beside it: the carrier's name once there are several, what the carrier tracks the
-    /// parcel as for the number it resolved the typed one to, and the other number for one merged in.
+    /// parcel as for the number it resolved the typed one to, and the other number for one merged in. The carrier's Latin
+    /// name stands beside it where the page says another, as the carrier's own site and its staff abroad may know it by
+    /// that one alone.
     @MainActor func trackingNumberLabel(_ entry: ParcelNumber, localizer: Localizer) -> String {
         if entry.merged { return localizer.text("detail.mergedNumber") }
-        let name = CarrierCatalog.shared.info(for: entry.carrier, language: localizer.language).displayName
-        if entry.tracksAs { return localizer.text("detail.tracksAs", ["carrier": name]) }
-        return trackingNumbers.filter { !$0.tracksAs && !$0.merged }.count > 1 ? name : localizer.text("detail.trackingNumber")
+        let carrier = CarrierCatalog.shared.info(for: entry.carrier, language: localizer.language)
+        if entry.tracksAs { return localizer.text("detail.tracksAs", ["carrier": carrier.displayName]) }
+        return Self.numberLabel(of: carrier, several: trackingNumbers.filter { !$0.tracksAs && !$0.merged }.count > 1, localizer: localizer)
+    }
+
+    @MainActor static func numberLabel(of carrier: CarrierDefinition, several: Bool, localizer: Localizer) -> String {
+        [several ? carrier.displayName : localizer.text("detail.trackingNumber"), carrier.latinName].compactMap(\.self).joined(separator: " · ")
     }
 
     /// A parcel merged into this one as the same parcel: its line, with Undo, stays a week unless closed first.
@@ -1213,6 +1219,11 @@ enum NotScannedLine: String, CaseIterable {
 /// and Android while it runs.
 @MainActor let StepNameShown = ShownOnceADay("parcel-step-name-shown")
 
+/// Counts `parcel-local-name-shown` as a parcel's page names its carrier in the reader's own writing
+/// (`CarrierDefinition.latinName`): at most once a day for each parcel while the app runs, as the web counts it on a page
+/// load and Android while it runs.
+@MainActor let LocalNameShown = ShownOnceADay("parcel-local-name-shown")
+
 /// Counts `parcel-written-ahead-shown` as a card's flag or a parcel's page says the carrier posts a schedule, not real
 /// scans, with no planned step past the scans (`Parcel.writtenAheadOnly`): at most once a day for each parcel while the
 /// app runs, as the web counts it on a page load and Android while it runs.
@@ -1435,18 +1446,20 @@ enum ParcelOrganizer {
         carrier: CarrierID?,
         sort: ParcelSort,
         now: Date = Date(),
-        catalog: CarrierCatalog = .shared
+        catalog: CarrierCatalog = .shared,
+        language: AppLanguage? = nil
     ) -> [Parcel] {
         let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         let compact = trimmed.replacingOccurrences(of: "[\\s.-]", with: "", options: .regularExpression)
         let matching = parcels
             .filter { parcel in
                 guard !trimmed.isEmpty else { return true }
-                let carrierName = catalog.info(for: parcel.carrier).displayName.lowercased()
+                let carrier = catalog.info(for: parcel.carrier, language: language)
                 let compactTracking = parcel.trackingNumber.lowercased()
                     .replacingOccurrences(of: "[\\s.-]", with: "", options: .regularExpression)
                 return parcel.searchText.contains(trimmed)
-                    || carrierName.contains(trimmed)
+                    || carrier.displayName.lowercased().contains(trimmed)
+                    || carrier.latinName?.lowercased().contains(trimmed) == true
                     || (!compact.isEmpty && compactTracking.contains(compact))
             }
             .filter { parcel in
@@ -1460,7 +1473,7 @@ enum ParcelOrganizer {
                 }
             }
             .filter { carrier == nil || $0.carrier == carrier }
-        return sorted(matching, by: sort, now: now, catalog: catalog)
+        return sorted(matching, by: sort, now: now, catalog: catalog, language: language)
     }
 
     /// The day a parcel's card expects it (`Parcel.liveEstimate`), where the reader is. Nil once that day has passed.
@@ -1474,8 +1487,9 @@ enum ParcelOrganizer {
     }
 
     /// Reads each parcel's sort fields once, instead of twice per comparison.
-    static func sorted(_ parcels: [Parcel], by sort: ParcelSort, now: Date = Date(), catalog: CarrierCatalog = .shared) -> [Parcel] {
-        parcels.map { SortKey($0, sort: sort, now: now, catalog: catalog) }
+    static func sorted(_ parcels: [Parcel], by sort: ParcelSort, now: Date = Date(), catalog: CarrierCatalog = .shared,
+                       language: AppLanguage? = nil) -> [Parcel] {
+        parcels.map { SortKey($0, sort: sort, now: now, catalog: catalog, language: language) }
             .sorted { $0.precedes($1) }
             .map(\.parcel)
     }
@@ -1530,15 +1544,18 @@ enum ParcelOrganizer {
         let expected: String
         let updated: String
         let carrierName: String
+        /// Carriers' names are in Peek's language, and so is their order.
+        let locale: Locale
 
-        init(_ parcel: Parcel, sort: ParcelSort, now: Date, catalog: CarrierCatalog) {
+        init(_ parcel: Parcel, sort: ParcelSort, now: Date, catalog: CarrierCatalog, language: AppLanguage? = nil) {
             self.parcel = parcel
             self.sort = sort
             expected = sort == .eta ? expectedDay(parcel, now: now) ?? "9999-99-99" : ""
             updated = sort == .eta || sort == .updated
                 ? parcel.currentEvent?.occurredAt ?? parcel.createdAt
                 : ""
-            carrierName = sort == .carrier ? catalog.info(for: parcel.carrier).displayName : ""
+            carrierName = sort == .carrier ? catalog.info(for: parcel.carrier, language: language).displayName : ""
+            locale = language?.locale ?? .current
         }
 
         func precedes(_ other: SortKey) -> Bool {
@@ -1553,7 +1570,7 @@ enum ParcelOrganizer {
                     ? other.updated.compare(updated)
                     : expected.compare(other.expected)
             case .carrier:
-                comparison = carrierName.localizedCaseInsensitiveCompare(other.carrierName)
+                comparison = carrierName.compare(other.carrierName, options: .caseInsensitive, locale: locale)
             }
             if comparison != .orderedSame { return comparison == .orderedAscending }
             let label = parcel.label.localizedCaseInsensitiveCompare(other.parcel.label)
@@ -2108,10 +2125,11 @@ struct DeliveryListLayout {
         featuresNext: Bool,
         frozen: Set<UUID> = [],
         now: Date = Date(),
-        catalog: CarrierCatalog = .shared
+        catalog: CarrierCatalog = .shared,
+        language: AppLanguage? = nil
     ) {
         visible = ParcelOrganizer.visible(
-            parcels, query: query, status: status, carrier: carrier, sort: sort, now: now, catalog: catalog
+            parcels, query: query, status: status, carrier: carrier, sort: sort, now: now, catalog: catalog, language: language
         )
         active = visible.filter(\.isActive)
         // A copy no longer updated (`frozen`) never leads the list, and asks nothing of its reader any more.

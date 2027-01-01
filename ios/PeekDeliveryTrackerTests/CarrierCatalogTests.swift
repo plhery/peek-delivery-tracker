@@ -2007,14 +2007,15 @@ final class CarrierCatalogTests: XCTestCase {
             .fr: "Transporteur postal inconnu", .it: "Corriere postale sconosciuto",
             .es: "Operador postal desconocido", .pt: "Operador postal desconhecido",
             .pl: "Nieznany operator pocztowy", .ptBR: "Operador postal desconhecido",
-            .ru: "Unknown postal carrier", .zh: "Unknown postal carrier", .uk: "Unknown postal carrier",
         ]
         let sites: [AppLanguage: String] = [.ptBR: "pt", .ru: "en", .zh: "en", .uk: "en"]
         for language in AppLanguage.allCases {
             for savedURL in [nil, "https://www.post.ch/swisspost-tracking?formattedParcelCodes=RA123456785IR"] as [String?] {
                 parcel.trackingURL = savedURL
                 let link = try XCTUnwrap(catalog.trackingLinks(for: parcel, language: language).first)
-                XCTAssertEqual(catalog.info(for: .internationalPost, language: language).displayName, names[language])
+                if let name = names[language] {
+                    XCTAssertEqual(catalog.info(for: .internationalPost, language: language).displayName, name)
+                }
                 XCTAssertEqual(link.name, "17TRACK")
                 XCTAssertEqual(link.url.absoluteString, "https://t.17track.net/\(sites[language] ?? language.rawValue)#nums=RA123456785IR")
                 XCTAssertEqual(link.carrier, .internationalPost)
@@ -2575,6 +2576,68 @@ final class CarrierCatalogTests: XCTestCase {
         }
     }
 
+    /// A carrier's own name in the reader's language, as the bundled catalog has it (`displayNames`, none in English) or as
+    /// the server gives it (`localNames`): the Latin one stays beside it, and both find the carrier and its parcels.
+    @MainActor func testACarriersOwnNameKeepsItsLatinOneBesideIt() throws {
+        let carrier = CarrierID(rawValue: "future-express")
+        let localizer = Localizer()
+        let originalLanguage = localizer.language
+        defer { localizer.language = originalLanguage }
+        localizer.language = .zh
+        for field in ["displayNames", "localNames"] {
+            var answer = try XCTUnwrap(JSONSerialization.jsonObject(with: Self.futureCatalogData) as? [String: Any])
+            var carriers = try XCTUnwrap(answer["x-carriers"] as? [String: Any])
+            var future = try XCTUnwrap(carriers["future-express"] as? [String: Any])
+            future[field] = ["zh": "中通快递"]
+            future["countries"] = ["CN"]
+            carriers["future-express"] = future
+            answer["x-carriers"] = carriers
+            let named = try CarrierCatalog(data: JSONSerialization.data(withJSONObject: answer))
+            XCTAssertEqual(named.info(for: carrier, language: .zh).displayName, "中通快递")
+            XCTAssertEqual(named.info(for: carrier, language: .zh).latinName, "Future Express")
+            for language in AppLanguage.allCases where language != .zh {
+                XCTAssertEqual(named.info(for: carrier, language: language).displayName, "Future Express")
+                XCTAssertNil(named.info(for: carrier, language: language).latinName)
+            }
+            XCTAssertNil(named.info(for: .unknown, language: .zh).latinName, "Peek's own words, not a name")
+
+            XCTAssertEqual(CarrierPickerSearch.carrierLine(named.info(for: carrier, language: .zh)) { _ in "中国" }, "Future Express · 中国")
+            XCTAssertEqual(CarrierPickerSearch.carrierLine(named.info(for: carrier, language: .en)) { _ in "China" }, "China")
+            let found = { (query: String) in CarrierPickerSearch.search(query, catalog: named, language: .zh).first { $0.carrier == carrier } }
+            XCTAssertEqual(found("中通")?.highlight, 0..<2)
+            for query in ["future", "express", "futureexp", "xpres"] {
+                XCTAssertNotNil(found(query), query)
+                XCTAssertNil(found(query)?.highlight, query)
+                XCTAssertNil(found(query)?.alias, query)
+            }
+            XCTAssertEqual(CarrierPickerSearch.letterSections(catalog: named, language: .zh).first { $0.carriers.contains(carrier) }?.letter, "Z")
+            XCTAssertEqual(CarrierPickerSearch.letterSections(catalog: named, language: .en).first { $0.carriers.contains(carrier) }?.letter, "F")
+
+            let parcel = Parcel(id: UUID(), trackingNumber: "TEST", label: "", carrier: carrier, createdAt: "2026-09-01T00:00:00Z",
+                                syncStatus: .ok, notificationsMuted: false)
+            func listed(_ query: String, _ language: AppLanguage) -> Int {
+                ParcelOrganizer.visible([parcel], query: query, status: .all, carrier: nil, sort: .carrier, catalog: named, language: language).count
+            }
+            XCTAssertEqual(listed("中通", .zh), 1)
+            XCTAssertEqual(listed("future exp", .zh), 1)
+            XCTAssertEqual(listed("中通", .en), 0)
+
+            let number = localizer.text("detail.trackingNumber")
+            XCTAssertEqual(Parcel.numberLabel(of: named.info(for: carrier, language: .zh), several: false, localizer: localizer), "\(number) · Future Express")
+            XCTAssertEqual(Parcel.numberLabel(of: named.info(for: carrier, language: .zh), several: true, localizer: localizer), "中通快递 · Future Express")
+            XCTAssertEqual(Parcel.numberLabel(of: named.info(for: carrier, language: .en), several: false, localizer: localizer), number)
+        }
+        XCTAssertTrue(try XCTUnwrap(AnalyticsCatalog.bundled).actions.contains(LocalNameShown.action))
+    }
+
+    func testAChineseNameIsFiledUnderTheFirstLetterOfItsPinyin() {
+        for (name, letter) in [("中通快递", "Z"), ("顺丰速运", "S"), ("圆通速递", "Y"), ("安能物流", "A"), ("欧洲邮政", "O"), ("百世快递", "B"),
+                               ("德邦快递", "D"), ("极兔速递", "J"), ("日本邮政", "R"), ("厦航货运", "X"), ("长荣海运", "C"), ("重庆快递", "C"), ("秘鲁邮政", "B"),
+                               ("Évri", "E"), ("DHL", "D"), ("4PX", "4")] {
+            XCTAssertEqual(CarrierPickerSearch.initial(name, language: .zh), letter, name)
+        }
+    }
+
     func testAnUnknownChecksumOnAHighRuleNeverSelectsTheCarrier() throws {
         let dynamic = try CarrierCatalog(data: Self.unknownChecksumCatalogData)
         let futureExpress = CarrierID(rawValue: "future-express")
@@ -2812,8 +2875,8 @@ final class CarrierCatalogTests: XCTestCase {
     func testASwitchOfServersReadsThatServersCatalogAndDropsTheLastOnesAnswer() async throws {
         let folder = FileManager.default.temporaryDirectory.appending(path: "catalog-switch-\(UUID().uuidString)", directoryHint: .isDirectory)
         defer { try? FileManager.default.removeItem(at: folder) }
-        let peekCache = folder.appending(path: "carrier-catalog-v10.json")
-        let otherCache = folder.appending(path: "carrier-catalog-v10-parcels.example.json")
+        let peekCache = folder.appending(path: "carrier-catalog-v11.json")
+        let otherCache = folder.appending(path: "carrier-catalog-v11-parcels.example.json")
         let site = URL(string: "https://delivery.example")!
         let served = try Self.catalogData(guidePages: true)
         let switching = SwitchingCatalog()

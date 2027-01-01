@@ -18,12 +18,12 @@ import { localizedDeliveryWindow, stageLabel, useI18n, type MessageKey } from '.
 import { trackAction } from '../lib/analytics';
 import { useFirstResult, useParcelCheck, useSweepInStep } from '../lib/parcelCheck';
 import { useCollectByShown } from '../lib/collectByShown';
-import { useLongWaitShown, useRefusalShown, useReturningShown, useReturnReasonShown } from '../lib/returningShown';
+import { useLocalNameShown, useLongWaitShown, useRefusalShown, useReturningShown, useReturnReasonShown } from '../lib/returningShown';
 import { notScannedLine } from '../lib/notScanned';
 import { useNotScannedShown } from '../lib/notScannedShown';
 import { useRoundOverShown } from '../lib/roundOverShown';
 import { useWrittenAheadShown } from '../lib/writtenAheadShown';
-import { activeTrackingCarrierId, carrierInfo, tracksAutomatically } from '../lib/carrierAnswers';
+import { activeTrackingCarrierId, carrierInfo, latinName, tracksAutomatically } from '../lib/carrierAnswers';
 import { carrierBrand } from '../lib/carrierBrand';
 import { linksBesideTrouble } from '../lib/carrierTrouble';
 import { writeCarrierHandoff } from '../lib/carrierHandoff';
@@ -219,6 +219,7 @@ export function ParcelPage({ linkId, entrance, standing = false, state, view, on
   }, wording);
   const unscanned = notScannedLine(parcel, now);
   useNotScannedShown(parcel.id, unscanned && cardLines.includes(t(unscanned.key, { carrier: displayed.name })) ? unscanned.reason : null);
+  useLocalNameShown(parcel.id, !!latinName(displayed.id, locale));
   useReturnReasonShown(parcel.id, cardLines.some((note) => typeof note === 'object' && 'reason' in note));
   const notes = cardLines.map((note) => typeof note === 'string' ? note : 'reason' in note ? returnReasonLine(note.reason, { t, locale, languageTag, now })
     : <EstimatesNote key="estimates" carrier={note.estimates} askOnly={note.askOnly} />);

@@ -128,8 +128,8 @@ export function ParcelViewControls({
                 onChange={(event) => onCarrierChange(event.target.value as CarrierId | '')}
               >
                 <option value="">{t('view.allCarriers')}</option>
-                {carriers.map((carrierId) => (
-                  <option key={carrierId} value={carrierId}>{carrierInfo(carrierId, locale).name}</option>
+                {carriers.map((carrierId) => carrierInfo(carrierId, locale)).sort((first, second) => first.name.localeCompare(second.name, locale)).map(({ id, name }) => (
+                  <option key={id} value={id}>{name}</option>
                 ))}
               </select>
             </label>

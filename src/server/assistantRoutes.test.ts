@@ -22,6 +22,7 @@ import { POST as token } from '../../app/oauth/token/route';
 import { CARRIER_CAPABILITIES } from '../generated/apiContract';
 import { guideHref } from '../guides/guideLookup';
 import { AMAZON_ACCOUNT_MESSAGE } from '../lib/amazon';
+import { localCarrierNames } from '../lib/carriers';
 import { amazonAccountMessage } from './amazonGuide';
 import { forgetAccountRequests } from './assistants/mcp';
 import { newClientId, newSecret, pkceChallenge, secretDigest, type Scope } from './assistants/settings';
@@ -901,6 +902,10 @@ describe('the MCP endpoint', () => {
     expect(await listed({ search: 'example shop' })).toMatchObject({ total: 0 });
     expect(await listed({ search: 'LAMP' })).toMatchObject({ ids: [12] });
     expect(await listed({ search: 'lamp', status: 'active' })).toMatchObject({ total: 0, ids: [] });
+    // By the name Peek shows the carrier under in the user's language, too.
+    vi.mocked(service.listAccountPackages).mockResolvedValue([...parcels, stored(18, 'in_transit', { carrier: 'unknown' })]);
+    expect(await listed({ search: '未知快递' })).toMatchObject({ total: 1, ids: [18] });
+    vi.mocked(service.listAccountPackages).mockResolvedValue(parcels);
     expect((await listed({ status: 'all', sort: 'delivered' })).ids.slice(0, 2)).toEqual([12, 11]);
     expect((await listed({ sort: 'updated' })).ids).toEqual([13, 16, 15, 14]);
     expect((await call(secret, 'list_parcels', { sort: 'cheapest' })).result).toMatchObject({ isError: true });
@@ -2775,6 +2780,10 @@ describe('the MCP endpoint', () => {
     };
 
     expect((await found({ search: 'Colissimo' })).carriers[0]).toMatchObject({ id: 'la-poste' });
+    // By the name Peek shows a carrier under in another writing, too.
+    for (const id of ['swiss-post', 'fedex', 'zto'] as const) {
+      for (const name of localCarrierNames(id)) expect((await found({ search: name })).carriers.map((carrier) => carrier.id), name).toContain(id);
+    }
     expect((await found({ trackingNumber: UPS })).carriers).toEqual([expect.objectContaining({ id: 'ups', fitsNumber: true })]);
     const german = await found({ search: 'Germany' });
     expect(german.carriers.length).toBeLessThanOrEqual(10);

@@ -167,9 +167,9 @@ export function writtenAheadOnly(parcel: ParcelWithEvents): boolean {
  * stopped checking the parcel (`checksStoppedAt`) while a written step reaches past the scans, as the page's second line
  * says it, "Yusuda’s schedule, not real scans · Peek stopped checking".
  */
-export function writtenAheadFlag(parcel: ParcelWithEvents, t: Translate): string {
+export function writtenAheadFlag(parcel: ParcelWithEvents, t: Translate, locale?: string): string {
   const stopped = parcel.checksStoppedAt && writtenAheadStep(parcel);
-  return t(stopped ? 'attention.writtenAheadStopped' : 'attention.writtenAhead', { carrier: carrierInfo(parcel.writtenAheadBy!).name });
+  return t(stopped ? 'attention.writtenAheadStopped' : 'attention.writtenAhead', { carrier: carrierInfo(parcel.writtenAheadBy!, locale).name });
 }
 
 /**
@@ -177,8 +177,8 @@ export function writtenAheadFlag(parcel: ParcelWithEvents, t: Translate): string
  * planned steps and their days stand in the history alone. Once Peek stopped checking the parcel, a second line says so
  * (`detail.checksStopped`).
  */
-export function writtenAheadLine(parcel: ParcelWithEvents, t: Translate): string {
-  return t('detail.writtenAhead', { carrier: carrierInfo(parcel.writtenAheadBy!).name });
+export function writtenAheadLine(parcel: ParcelWithEvents, t: Translate, locale?: string): string {
+  return t('detail.writtenAhead', { carrier: carrierInfo(parcel.writtenAheadBy!, locale).name });
 }
 
 /**
@@ -213,7 +213,7 @@ export function writtenAheadStep(parcel: ParcelWithEvents): PlannedEvent | null 
 export function attentionLabel(flag: ParcelAttention, parcel: ParcelWithEvents, t: Translate, languageTag: string, now = Date.now()): string {
   // A carrier that wrote its route ahead, past the scans or with nothing confirmed past the order's registration: the
   // flag says it posts a schedule.
-  if ((flag === 'stalled' || flag === 'not_announced') && (writtenAheadStep(parcel) || writtenAheadOnly(parcel))) return writtenAheadFlag(parcel, t);
+  if ((flag === 'stalled' || flag === 'not_announced') && (writtenAheadStep(parcel) || writtenAheadOnly(parcel))) return writtenAheadFlag(parcel, t, languageTag);
   const current = flag === 'stalled' ? currentEvent(parcel.events, parcel.returnHeld) : null;
   // A round that is over names its day in the status line: the flag says only what is missing.
   if (current?.stage === 'out_for_delivery') return t('attention.noDeliveryYet');

@@ -1146,9 +1146,11 @@ extension ParcelRouteTests {
             for (index, item) in shown.enumerated() {
                 let parcel = try XCTUnwrap(parcels.first { $0.id == item.id })
                 let card = DeliveryWidgetPictures.card(for: parcel, localizer: localizer)
+                // FedEx by its Chinese name, also with a bundled catalog that does not have it yet.
+                let carrier = language == .zh && item.carrier == "FedEx" ? "联邦快递" : item.carrier
                 sample.append(DeliveryWidgetParcel(
                     id: try XCTUnwrap(UUID(uuidString: "00000000-0000-4000-8000-00000000000\(index)")), label: item.label,
-                    carrier: item.carrier, trackingNumber: item.trackingNumber, detail: item.detail, day: item.day,
+                    carrier: carrier, trackingNumber: item.trackingNumber, detail: item.detail, day: item.day,
                     isOutForDelivery: item.isOutForDelivery,
                     card: DeliveryWidgetCard(surface: card.surface, ink: card.ink, status: card.status, pictures: "sample-\(index)",
                                              scale: DeliveryWidgetPictures.scale),

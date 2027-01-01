@@ -94,7 +94,7 @@ abstract class PeekAppFunctions : AppFunctionService() {
             val sort = if (filter in ON_THE_WAY) ParcelSort.Eta else ParcelSort.Updated
             // The list's search, but for the reader's notes, which an assistant gets nothing of.
             val unnoted = parcels(stores).map { it.copy(note = null, files = null) }
-            val matching = ParcelOrganizer.visible(unnoted, query, filter, null, sort, now)
+            val matching = ParcelOrganizer.visible(unnoted, query, filter, null, sort, now, language = stores.localizer.language)
             ParcelList(matching.take(if (limit == 0) LISTED else limit).map { summary(it, stores.localizer, now) }, matching.size)
         }
 

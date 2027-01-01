@@ -76,7 +76,7 @@ private fun ParcelFilterView(state: DeliveriesState, close: () -> Unit, modifier
     val name = { carrier: CarrierId ->
         identities?.displayName(carrier, language) ?: CarrierCatalog.shared.info(carrier, language).displayName
     }
-    val carriers = remember(state.parcels, state.carrierFilter, identities, language) { state.availableCarriers(name) }
+    val carriers = remember(state.parcels, state.carrierFilter, identities, language) { state.availableCarriers(language, name) }
     SheetPage(
         title = localized("view.sortFilter"),
         confirmation = localized("native.done"),

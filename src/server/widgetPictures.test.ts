@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { GET } from '../../app/widgets/pictures/[file]/route';
 import { carrierInfo } from '../lib/carriers';
 import { widgetPalette, widgetPictureFile } from '../lib/widgetPictures';
+import { wordmark } from './carrierDrawings';
 import { drawWidgetPicture, surfaceTint } from './widgetPictures';
 
 const dhl = carrierInfo('dhl');
@@ -17,6 +18,11 @@ describe("the Windows widget's pictures, drawn", () => {
   it('draws a truck, and a surface at twice its size, as PNGs sharp on the board', async () => {
     expect(size(await drawWidgetPicture({ kind: 'truck', carrier: dhl, theme: 'dark' }))).toEqual([96, 63]);
     expect(size(await drawWidgetPicture({ kind: 'surface', carrier: dhl, theme: 'light', width: 268, height: 116, radius: 14 }))).toEqual([536, 232]);
+  });
+
+  it("writes a carrier's Chinese name, or its Latin one where the face lacks a character of it", () => {
+    expect(wordmark({ ...carrierInfo('zto'), name: '中通快递' }).name).toBe('中通快递');
+    expect(wordmark({ ...carrierInfo('slkd'), name: '昇隆国际' }).name).toBe('SLKD');
   });
 
   it("tints a surface for a board that doesn't say its theme closer to the carrier's colours than the board is", () => {

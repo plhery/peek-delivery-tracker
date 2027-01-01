@@ -29,6 +29,11 @@ export function useStepNameShown(parcelId: string, shown: boolean): void {
   useShownToday('parcel-step-name-shown', parcelId, shown);
 }
 
+/** Counts `parcel-local-name-shown` when a parcel's page names its carrier in the reader's own writing (`latinName`). */
+export function useLocalNameShown(parcelId: string, shown: boolean): void {
+  useShownToday('parcel-local-name-shown', parcelId, shown);
+}
+
 /** Counts `parcel-return-reason-shown` when a parcel's page says why it goes or went back to its sender (`returnReason`). */
 export function useReturnReasonShown(parcelId: string, shown: boolean): void {
   useShownToday('parcel-return-reason-shown', parcelId, shown);

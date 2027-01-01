@@ -747,6 +747,7 @@ struct ParcelDetailView: View {
                     .countsLongWait(parcel, shown: !frozen && localizer.parcelLongWait(parcel) != nil)
                     .countsReturning(parcel)
                     .countsReturnReason(parcel)
+                    .countsLocalName(parcel, language: localizer.language)
                     .countsWrittenAhead(parcel, shown: frozen ? nil : parcel.writtenAheadLine)
                     .countsPeekAiDoubt(parcel, shown: doubted)
                     // A label a day old or more: the sender still has the parcel, and the carrier can tell nothing until they hand it over,

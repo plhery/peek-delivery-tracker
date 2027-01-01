@@ -9,6 +9,7 @@ import {
   carrierChoiceSections,
   inReaderCountryFirst,
   carrierChoiceTags,
+  carrierLine,
   carrierNameList,
   countryLine,
   foldForSearch,
@@ -112,6 +113,27 @@ describe('carrier sections', () => {
     expect(numbered?.carriers.map((carrier) => carrier.id).filter((id) => known.includes(id))).toEqual(known);
     expect(sections.find((section) => section.letter === 'C')?.carriers.map((carrier) => carrier.name))
       .toContain('Colis Privé');
+  });
+
+  it('files a Chinese name under the first letter of its pinyin, among the Latin names', () => {
+    const named = (name: string) => ({ ...carrierInfo('zto'), name });
+    const sections = alphabetSections(['中通快递', '顺丰速运', '圆通速递', '安能物流', 'DHL', '德邦快递', '韵达快递', 'ZTO', '4PX', '百世快递', '欧洲邮政', '厦航货运', '长荣海运', '重庆快递', '秘鲁邮政'].map(named), 'zh');
+    expect(sections.map(({ letter, carriers }) => [letter, ...carriers.map(({ name }) => name)])).toEqual([
+      ['A', '安能物流'], ['B', '百世快递', '秘鲁邮政'], ['C', '重庆快递', '长荣海运'], ['D', '德邦快递', 'DHL'], ['O', '欧洲邮政'], ['S', '顺丰速运'], ['X', '厦航货运'], ['Y', '圆通速递', '韵达快递'],
+      ['Z', '中通快递', 'ZTO'], ['#', '4PX'],
+    ]);
+  });
+
+  it("gives the Latin name of a carrier named in the reader's own writing, and finds the carrier by it", () => {
+    const zto = { ...carrierInfo('zto'), name: '中通快递', latinName: 'ZTO Express', aliases: [] };
+    const name = (code: string) => countryName(code, 'zh');
+    expect(carrierLine(zto, name)).toBe('ZTO Express · 中国');
+    expect(carrierLine(carrierInfo('swiss-post'), name)).toBe(countryLine(carrierInfo('swiss-post').countries, name));
+    const find = (query: string) => searchCarriers(query, [carrierInfo('swiss-post'), zto], {
+      languageTag: 'zh', countryNames, preferred: new Set(), pages: carrierPages,
+    }).map(({ carrier, highlight, alias }) => ({ id: carrier.id, highlight, alias }));
+    expect(find('中通')).toEqual([{ id: 'zto', highlight: [0, 2], alias: undefined }]);
+    for (const query of ['zto', 'express', 'ztoexp', 'xpres']) expect(find(query), query).toEqual([{ id: 'zto', highlight: undefined, alias: undefined }]);
   });
 
   it('shows up to two countries, and none for a network across many', () => {

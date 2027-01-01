@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, onTestFinished } from 'vitest';
+import { answerFromCatalog, LIGHT_ANSWERS } from './carrierAnswers';
 import {
   DEFAULT_PARCEL_SORT,
   PARCEL_SORTS,
@@ -43,6 +44,23 @@ describe('parcel view', () => {
     expect(parcelMatchesSearch(item, 'swiss post')).toBe(true);
     expect(parcelMatchesSearch(item, 'härkingen')).toBe(true);
     expect(parcelMatchesSearch(item, 'shoes')).toBe(false);
+  });
+
+  it("searches and sorts carriers by the name the reader sees, and finds the Latin one too", () => {
+    onTestFinished(() => answerFromCatalog(LIGHT_ANSWERS));
+    answerFromCatalog({
+      ...LIGHT_ANSWERS,
+      carrierInfo: (id, locale) => ({ id, name: id === 'zto' && locale === 'zh' ? '中通快递' : LIGHT_ANSWERS.carrierInfo(id).name, color: '' }),
+      latinName: (id, locale) => (id === 'zto' && locale === 'zh' ? 'ZTO Express' : undefined),
+    });
+    const zto = parcel('alpha', 'in_transit', 'zto');
+    for (const query of ['中通', 'zto express']) expect(parcelMatchesSearch(zto, query, 'zh'), query).toBe(true);
+    expect(parcelMatchesSearch(zto, '中通', 'en')).toBe(false);
+    const sorted = (locale: string) => viewParcels([zto, parcel('beta', 'in_transit', 'dhl')], {
+      query: '', status: 'all', sort: 'carrier', now: NOW, locale,
+    }).map(({ carrier }) => carrier);
+    expect(sorted('en')).toEqual(['dhl', 'zto']);
+    expect(sorted('zh')).toEqual(['zto', 'dhl']);
   });
 
   it('searches the private note’s words and its files’ names', () => {

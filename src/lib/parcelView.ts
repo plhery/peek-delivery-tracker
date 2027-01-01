@@ -1,4 +1,4 @@
-import { carrierInfo } from './carrierAnswers';
+import { carrierInfo, latinName } from './carrierAnswers';
 import { noteSearchText } from './parcelNote';
 import {
   compareParcelPriority,
@@ -33,24 +33,27 @@ export interface ParcelViewOptions {
   carrier?: CarrierId;
   sort: ParcelSort;
   now?: number;
+  /** The reader's language, whose carrier names are searched and sorted by. */
+  locale?: string;
 }
 
-function searchText(parcel: ParcelWithEvents): string {
+function searchText(parcel: ParcelWithEvents, locale?: string): string {
   const events = parcel.events.flatMap((event) => [event.description, event.location ?? '']);
   return [
     parcel.label,
     parcel.trackingNumber,
-    carrierInfo(parcel.carrier).name,
+    carrierInfo(parcel.carrier, locale).name,
+    latinName(parcel.carrier, locale) ?? '',
     parcel.lastStatusText ?? '',
     ...events,
     noteSearchText(parcel.note, parcel.files?.map((file) => file.name)),
   ].join(' ').toLocaleLowerCase();
 }
 
-export function parcelMatchesSearch(parcel: ParcelWithEvents, query: string): boolean {
+export function parcelMatchesSearch(parcel: ParcelWithEvents, query: string, locale?: string): boolean {
   const trimmed = query.trim().toLocaleLowerCase();
   if (!trimmed) return true;
-  if (searchText(parcel).includes(trimmed)) return true;
+  if (searchText(parcel, locale).includes(trimmed)) return true;
   const compactQuery = trimmed.replace(/[\s.-]/g, '');
   const compactTracking = parcel.trackingNumber.toLocaleLowerCase().replace(/[\s.-]/g, '');
   return compactQuery.length > 0
@@ -104,6 +107,7 @@ export function sortPastParcels(
 export function parcelComparator(
   sort: ParcelSort,
   now = Date.now(),
+  locale?: string,
 ): (first: ParcelWithEvents, second: ParcelWithEvents) => number {
   return (first, second) => {
     let compared = 0;
@@ -118,8 +122,8 @@ export function parcelComparator(
         compared = compareParcelPriority(first, second, now);
         break;
       case 'carrier':
-        compared = carrierInfo(first.carrier).name.localeCompare(
-          carrierInfo(second.carrier).name,
+        compared = carrierInfo(first.carrier, locale).name.localeCompare(
+          carrierInfo(second.carrier, locale).name, locale,
         );
         break;
     }
@@ -135,8 +139,8 @@ export function viewParcels(
 ): ParcelWithEvents[] {
   const now = options.now ?? Date.now();
   return parcels
-    .filter((parcel) => parcelMatchesSearch(parcel, options.query))
+    .filter((parcel) => parcelMatchesSearch(parcel, options.query, options.locale))
     .filter((parcel) => parcelMatchesStatus(parcel, options.status, now))
     .filter((parcel) => !options.carrier || parcel.carrier === options.carrier)
-    .sort(parcelComparator(options.sort, now));
+    .sort(parcelComparator(options.sort, now, options.locale));
 }

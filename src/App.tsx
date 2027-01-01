@@ -135,7 +135,7 @@ export default function App({
   /** Shows the landing: at its own address for an account, at `/` for the demo of a visitor. */
   onOpenLanding?: () => void;
 } = {}) {
-  const { languageTag, t, use24HourTime, distanceUnit } = useI18n();
+  const { locale, languageTag, t, use24HourTime, distanceUnit } = useI18n();
   const {
     parcels,
     loading,
@@ -517,8 +517,9 @@ export default function App({
       carrier: carrierFilter || undefined,
       sort,
       now: viewNow,
+      locale,
     }),
-    [listed, query, statusFilter, carrierFilter, sort, viewNow],
+    [listed, query, statusFilter, carrierFilter, sort, viewNow, locale],
   );
   // The orders without a tracking number and the waits for a shop to ship are searched and filtered as the parcels are.
   // The search and the filters stand with the parcels: with none, every order shows.
@@ -541,8 +542,8 @@ export default function App({
   );
   const nextParcel = useMemo(() => hasCustomView ? null : nextPriorityParcel(listed, viewNow), [listed, viewNow, hasCustomView]);
   const prioritized = useMemo(
-    () => prioritizeActiveParcels(activeParcels.filter((parcel) => parcel.id !== nextParcel?.id), viewNow, parcelComparator(sort, viewNow)),
-    [activeParcels, nextParcel, sort, viewNow],
+    () => prioritizeActiveParcels(activeParcels.filter((parcel) => parcel.id !== nextParcel?.id), viewNow, parcelComparator(sort, viewNow, locale)),
+    [activeParcels, nextParcel, sort, viewNow, locale],
   );
   const deliveredParcels = useMemo(
     () => sortPastParcels(visibleParcels.filter((p) => !p.archivedAt && isDelivered(p.events))),

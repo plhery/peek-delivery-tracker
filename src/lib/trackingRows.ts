@@ -1,4 +1,6 @@
 import type { CarrierId } from '../types';
+import { carrierInfo, latinName } from './carrierAnswers';
+import type { Translate } from './messages';
 import { namedDeliveryCarrier, type NamedDelivery } from './deliveringCarrier';
 
 /** A carrier's or a tracking service's own page of a parcel, as the parcel's page lists it. */
@@ -60,6 +62,18 @@ export function trackingNumberRows<Parcel extends NumberedParcel>(rules: NumberR
   const merged = parcel.mergedParcel?.trackingNumber;
   if (merged && !listed(merged)) numbers.push({ carrier: numbers[0]!.carrier, number: merged, merged: true });
   return numbers;
+}
+
+/**
+ * What stands over a number: "Tracking number", or its carrier once a parcel has `several`, each with the carrier's Latin
+ * name where the page says another, as the carrier's own site and its staff abroad may know it by that one alone; the
+ * carrier that tracks the parcel by it (`tracksAs`); or that it is the other number of a merged parcel.
+ */
+export function numberLabel({ carrier, tracksAs, merged }: Omit<TrackingNumberRow, 'number'>, several: boolean, t: Translate, locale: string): string {
+  if (merged) return t('detail.mergedNumber');
+  const { name } = carrierInfo(carrier, locale);
+  if (tracksAs) return t('detail.tracksAs', { carrier: name });
+  return [several ? name : t('detail.trackingNumber'), latinName(carrier, locale)].filter(Boolean).join(' · ');
 }
 
 /** The followed carrier's page first, and then the named delivering carrier's, for its own number. */

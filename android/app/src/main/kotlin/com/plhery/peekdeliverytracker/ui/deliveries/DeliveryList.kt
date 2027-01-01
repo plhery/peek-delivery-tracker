@@ -102,6 +102,7 @@ import com.plhery.peekdeliverytracker.core.NotScannedShown
 import com.plhery.peekdeliverytracker.core.DeliveriesArrangement
 import com.plhery.peekdeliverytracker.core.ExperimentalPalette
 import com.plhery.peekdeliverytracker.core.LittleWords
+import com.plhery.peekdeliverytracker.core.LocalNameShown
 import com.plhery.peekdeliverytracker.core.LongWaitShown
 import com.plhery.peekdeliverytracker.core.ReturnReasonShown
 import com.plhery.peekdeliverytracker.core.ReturningShown
@@ -122,6 +123,7 @@ import com.plhery.peekdeliverytracker.core.WrittenAheadShown
 import com.plhery.peekdeliverytracker.core.WrittenAheadStepShown
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.badgeShop
+import com.plhery.peekdeliverytracker.core.displayedCarrier
 import com.plhery.peekdeliverytracker.core.goesToPickupPoint
 import com.plhery.peekdeliverytracker.core.isArchived
 import com.plhery.peekdeliverytracker.core.isDelivered
@@ -153,6 +155,7 @@ import com.plhery.peekdeliverytracker.ui.draw.symbol
 import com.plhery.peekdeliverytracker.ui.symbols.PeekSymbol
 import com.plhery.peekdeliverytracker.ui.tabs.tabContentPadding
 import com.plhery.peekdeliverytracker.ui.theme.IosTextStyle
+import com.plhery.peekdeliverytracker.ui.theme.LocalCarrierIdentities
 import com.plhery.peekdeliverytracker.ui.theme.MaterialBackdrop
 import com.plhery.peekdeliverytracker.ui.theme.Motion
 import com.plhery.peekdeliverytracker.ui.passport.NewStampLine
@@ -1498,6 +1501,19 @@ internal fun ReturningCounted(parcel: Parcel, action: (String) -> Unit) {
     }
     LaunchedEffect(parcel.id, shown) {
         if (shown != null && shown.take(parcel.id, now())) action(shown.action)
+    }
+}
+
+/**
+ * Counts a parcel's page naming its carrier in the reader's own writing (`CarrierDefinition.latinName`): once a day for
+ * each parcel ([LocalNameShown]), as the web and the iPhone count theirs.
+ */
+@Composable
+internal fun LocalNameCounted(parcel: Parcel, action: (String) -> Unit) {
+    val now = LocalNow.current
+    val shown = LocalCarrierIdentities.current?.catalog?.info(parcel.displayedCarrier, LocalLanguage.current)?.latinName != null
+    LaunchedEffect(parcel.id, shown) {
+        if (shown && LocalNameShown.take(parcel.id, now())) action(LocalNameShown.action)
     }
 }
 

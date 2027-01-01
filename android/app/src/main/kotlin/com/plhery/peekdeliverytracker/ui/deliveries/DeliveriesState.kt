@@ -52,6 +52,7 @@ import com.plhery.peekdeliverytracker.core.ParcelAddition
 import com.plhery.peekdeliverytracker.core.ParcelLinkRoute
 import com.plhery.peekdeliverytracker.core.ParcelLookupCountry
 import com.plhery.peekdeliverytracker.core.ParcelMenuItem
+import com.plhery.peekdeliverytracker.core.ParcelOrganizer
 import com.plhery.peekdeliverytracker.core.ParcelSectionKind
 import com.plhery.peekdeliverytracker.core.ParcelShareModel
 import com.plhery.peekdeliverytracker.core.ParcelSort
@@ -643,7 +644,7 @@ internal class DeliveriesState(
      */
     private fun arrange(parcels: List<Parcel>) = DeliveryListLayout(
         parcels, query = query, status = statusFilter, carrier = carrierFilter, sort = sort, featuresNext = !hasCustomView,
-        now = clock(), frozen = parcels.filter(source::isFrozen).mapTo(HashSet()) { it.id },
+        now = clock(), frozen = parcels.filter(source::isFrozen).mapTo(HashSet()) { it.id }, language = localizer?.language,
     )
 
     /**
@@ -657,8 +658,9 @@ internal class DeliveriesState(
      * and the one filtered on, whose parcels may all have gone since, so that the picker shows it chosen as its chip
      * does.
      */
-    fun availableCarriers(name: (CarrierId) -> String): List<CarrierId> =
-        (parcels.map { it.carrier } + listOfNotNull(carrierFilter)).distinct().sortedWith(compareBy(DisplayNameOrder) { name(it) })
+    fun availableCarriers(language: AppLanguage, name: (CarrierId) -> String): List<CarrierId> =
+        (parcels.map { it.carrier } + listOfNotNull(carrierFilter)).distinct()
+            .sortedWith(compareBy(ParcelOrganizer.carrierNameOrder(language)) { name(it) })
 
     /** The parcel whose card is marked as the one shown beside the list. */
     val selectedCard: UUID? get() = if (arrangement == DeliveriesArrangement.SideBySide) navigator.navigation.shown else null
@@ -3456,12 +3458,6 @@ internal data class CarrierPickRequest(val pageId: UUID, val reason: String, val
         }
     }
 }
-
-/**
- * Swift's `<` on the carriers' names: code unit by code unit, near enough to Swift's comparison of their Unicode
- * scalars for the names of carriers.
- */
-private val DisplayNameOrder = Comparator<String> { a, b -> a.compareTo(b) }
 
 /**
  * A card's key in the list: its parcel within the group that draws it (Next up, the flagged, the others on their way,

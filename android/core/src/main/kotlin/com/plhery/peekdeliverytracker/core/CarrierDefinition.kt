@@ -180,6 +180,10 @@ data class GivenPostcode(
 data class CarrierDefinition(
     val displayName: String,
     val displayNames: Map<String, String>? = null,
+    /** Its names in its readers' own writing (中通快递 for ZTO Express), which the server gives apart (`servedCarriers`). */
+    val localNames: Map<String, String>? = null,
+    /** Its Latin name, where [displayName] is one of those ([CarrierCatalog.info]). Never in the catalog itself. */
+    @Transient val latinName: String? = null,
     /** Other names the carrier is known by, searched by the carrier picker. */
     val aliases: List<String>? = null,
     /** Where it delivers under its own name, home country first. */

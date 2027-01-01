@@ -132,6 +132,9 @@ are virtual names, never real URLs.
   A history that names a scan's step above words in another language ("In transit" above a line in Chinese) counts
   `parcel-step-name-shown` the same way. The dashboard's "Step's name above a scan in another language" table counts, per
   platform, the sessions that then opened the carrier's page or told Peek that something is wrong.
+  A page that gives the parcel's carrier under the name it has in the reader's language ("中通快递" for ZTO Express in Chinese)
+  counts `parcel-local-name-shown` the same way. The dashboard's "Carrier's name in the reader's language" table counts, per
+  platform, the sessions that then opened the carrier's page or told Peek that something is wrong.
   A parcel on its way back to its sender ("Return in progress") counts `parcel-returning-shown` the same way, and one its
   carrier sent back without ever saying when it gets there ("Sent back") `parcel-sent-back-shown`. A page that says why it
   goes or went back, with the scan of the problem before the return ("Fri 12 Dec · Delivery attempted, recipient

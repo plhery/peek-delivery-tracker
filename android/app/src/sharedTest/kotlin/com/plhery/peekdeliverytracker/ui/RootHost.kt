@@ -21,6 +21,7 @@ import com.plhery.peekdeliverytracker.ui.deliveries.FakeDeliveries
 import com.plhery.peekdeliverytracker.ui.deliveries.LabelScanner
 import com.plhery.peekdeliverytracker.ui.deliveries.NoLabelScanner
 import com.plhery.peekdeliverytracker.ui.deliveries.ParcelLinkSource
+import com.plhery.peekdeliverytracker.ui.deliveries.chineseNamedIdentities
 import com.plhery.peekdeliverytracker.ui.theme.CarrierIdentities
 import com.plhery.peekdeliverytracker.ui.theme.PeekTheme
 import java.time.Instant
@@ -50,7 +51,7 @@ fun RootHost(
     onView: (String) -> Unit = {},
     source: FakeDeliveries? = null,
     inbox: DeliveriesInbox? = null,
-    identities: CarrierIdentities = DemoCards.identities,
+    identities: CarrierIdentities = if (language == AppLanguage.Zh) chineseNamedIdentities else DemoCards.identities,
     reduceTransparency: Boolean = false,
     browserCheck: TurnstileSheet? = null,
     scanner: LabelScanner = NoLabelScanner,

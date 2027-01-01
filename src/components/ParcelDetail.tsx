@@ -12,7 +12,8 @@ import { useHouseNumberShown } from '../lib/houseNumberAsk';
 import { announcedLong, goneQuiet, notScannedLine } from '../lib/notScanned';
 import { useNotScannedShown } from '../lib/notScannedShown';
 import { useDigitsAskShown } from '../lib/phoneDigitsAsk';
-import { useLongWaitShown, useRefusalShown, useReturningShown, useReturnReasonShown } from '../lib/returningShown';
+import { numberLabel, type TrackingNumberRow } from '../lib/trackingRows';
+import { useLocalNameShown, useLongWaitShown, useRefusalShown, useReturningShown, useReturnReasonShown } from '../lib/returningShown';
 import { usePostcodeRefusedShown } from '../lib/postcodeRefusedShown';
 import { returnReason } from '../lib/returnReason';
 import { useRoundOverShown } from '../lib/roundOverShown';
@@ -33,6 +34,7 @@ import {
   deliveringCarrierId,
   deliveryLineKey,
   formatTrackingNumber,
+  latinName,
   normalizeTrackingNumber,
   parcelTrackingLinks,
   parcelTrackingNumbers,
@@ -346,6 +348,7 @@ export function ParcelDetail({
   useRefusalShown(parcel.id, outage?.refused === true);
   const reason = returnReason(parcel);
   useReturnReasonShown(parcel.id, reason !== null);
+  useLocalNameShown(parcel.id, !!latinName(displayedCarrier.id, locale));
   const backSince = returning ? returningSince(parcel, { t, languageTag }) : null;
   // Peek AI's doubt on the carrier's date: a "?" after it here, and its card under this one says how often.
   const doubt = usePeekAiDoubt(parcel.id, useParcelPeekAi(parcel), !completionDate && !!estimate);
@@ -361,9 +364,7 @@ export function ParcelDetail({
   // Each carrier names its own number once there are several; the one the carrier tracks the parcel by says so.
   // A number merged in as the same parcel is the other number.
   const severalNumbers = trackingNumbers.filter((entry) => !entry.tracksAs && !entry.merged).length > 1;
-  const numberLabel = ({ carrier: numberCarrier, tracksAs, merged }: { carrier: CarrierId; tracksAs?: boolean; merged?: boolean }) => merged
-    ? t('detail.mergedNumber') : tracksAs ? t('detail.tracksAs', { carrier: carrierInfo(numberCarrier, locale).name })
-      : severalNumbers ? carrierInfo(numberCarrier, locale).name : t('detail.trackingNumber');
+  const labelOf = (entry: TrackingNumberRow) => numberLabel(entry, severalNumbers, t, locale);
   // When the carrier last answered: a check no source answered is no news of the parcel.
   const checkedAt = parcel.checkedAt ?? parcel.lastSyncedAt;
   const lastChecked = checkedAt
@@ -990,7 +991,7 @@ export function ParcelDetail({
         <p className="sr-only" role="status">{rechecking === 'none' ? firstResult
           : t(rechecking === 'failed' ? 'check.noAnswer' : rechecking === 'slow' ? 'check.still' : 'check.with', { carrier: displayedCarrier.name })}</p>
         {roundOver && <p className="detail__arrival detail__arrival--passed">{t('attention.noDeliveryYet')}</p>}
-        {(writtenStep || writtenOnly) && <p className="detail__arrival detail__arrival--passed">{writtenAheadLine(parcel, t)}</p>}
+        {(writtenStep || writtenOnly) && <p className="detail__arrival detail__arrival--passed">{writtenAheadLine(parcel, t, locale)}</p>}
         {writtenStep && parcel.checksStoppedAt && <p className="detail__arrival detail__arrival--passed">{t('detail.checksStopped')}</p>}
         {backSince && <p className="detail__arrival">{backSince}</p>}
         {stageNote && <p className="detail__handover">{stageNote}</p>}
@@ -1055,13 +1056,13 @@ export function ParcelDetail({
         <div className="detail__shipment">
           {trackingNumbers.map((entry) => { const { carrier: numberCarrier, number, links } = entry; return <Fragment key={number}>
             <div className="detail__tracking-ticket">
-              <span className="detail__tracking-label">{numberLabel(entry)}</span>
+              <span className="detail__tracking-label">{labelOf(entry)}</span>
               <strong>{formatTrackingNumber(number, numberCarrier)}</strong>
               <button
                 type="button"
                 className="detail__tracking-copy"
                 onClick={() => void copyTrackingNumber(number, numberCarrier)}
-                aria-label={trackingNumbers.length > 1 ? `${t('detail.copyTracking')} — ${numberLabel(entry)}` : t('detail.copyTracking')}
+                aria-label={trackingNumbers.length > 1 ? `${t('detail.copyTracking')} — ${labelOf(entry)}` : t('detail.copyTracking')}
               >
                 <svg aria-hidden="true" viewBox="0 0 24 24"><path d={copyStatus === 'copied' && copiedNumber === number ? 'm5 12 4 4L19 6' : 'M9 9h11v12H9V9ZM5 15H3V3h12v2'} /></svg>
                 <span className="sr-only" aria-live="polite">{copyStatus === 'copied' && copiedNumber === number ? t('detail.copied') : ''}</span>

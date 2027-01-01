@@ -233,8 +233,12 @@ class CarrierCatalog private constructor(
     fun info(carrier: CarrierId, language: AppLanguage? = null): CarrierDefinition {
         val definition = definitions[carrier] ?: definitions[CarrierId.Unknown] ?: fallbackDefinitions.getValue(CarrierId.Unknown)
         // In the reader's own language where the catalog has it, as the unknown carrier's name.
-        val name = language?.let { definition.displayNames?.run { get(it.rawValue) ?: get(it.catalogLanguage.rawValue) } } ?: return definition
-        return definition.copy(displayName = name)
+        val names = definition.displayNames ?: definition.localNames ?: return definition
+        val name = language?.let { names[it.rawValue] ?: names[it.catalogLanguage.rawValue] }
+        if (name == null || name == definition.displayName) return definition
+        // A name Peek translates is given in English too. Any other is the carrier's own in that language, and the reader
+        // may also know the Latin one.
+        return definition.copy(displayName = name, latinName = if ("en" in names) null else definition.displayName)
     }
 
     val selectableCarriers: List<CarrierId>
@@ -2420,7 +2424,7 @@ class CarrierCatalog private constructor(
          * the name when one is added. Each server's catalog is its own: `suffix` is its
          * [AppConfiguration.storageSuffix]. */
         fun cacheFile(cachesDirectory: File, suffix: String = ""): File =
-            File(File(cachesDirectory, "delivery-tracker"), "carrier-catalog-v11$suffix.json")
+            File(File(cachesDirectory, "delivery-tracker"), "carrier-catalog-v12$suffix.json")
 
         /** Reads the catalog a refresh cached in `cacheFile`, or the bundled one where it holds none. */
         fun stored(cacheFile: File?): Stored =

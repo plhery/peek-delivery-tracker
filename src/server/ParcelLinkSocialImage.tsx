@@ -2,19 +2,18 @@ import { ImageResponse } from 'next/og';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createElement } from 'react';
-import { CARRIER_PALETTES, CARRIER_TRUCK, carrierBrand, carrierBrandFamily, carrierDecal, mix, type CarrierPalette, type TruckDecalShape } from '../brand';
+import { CARRIER_PALETTES, CARRIER_TRUCK, carrierBrand, carrierDecal, mix, type CarrierPalette, type TruckDecalShape } from '../brand';
 import { CARRIER_LIVERIES } from './liveries';
 import mark from '../brand/mark.json';
 import type { CarrierInfo } from '../lib/carriers';
 import type { Locale } from '../lib/locale';
+import { wordmark } from './carrierDrawings';
 import type { ParcelLinkPreview } from './parcelLinkPreview';
 import { PICTURE_FACES, PICTURE_FONTS, writable } from './pictureFont';
 import { siteName } from './siteSettings';
 
 const HEADERS = { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' };
 const INK = '#20251e';
-/** The wordmarks the app sets by hand, by brand family. */
-const WORDMARKS: Record<string, string> = { dhl: 'DHL', gls: 'GLS', ups: 'UPS' };
 /** The parcel's 300 × 310 frame, as the app draws Pip. */
 const BOX = {
   backFlap: '150,95 245,142 197.5,166 102.5,118.5',
@@ -144,7 +143,7 @@ export function parcelLinkSocialImage(preview: ParcelLinkPreview, host: string |
   if (!headline) return genericSocialImage(locale);
   const detail = written(preview.detail);
   const note = written(preview.note ?? null);
-  const name = written(carrier && (WORDMARKS[carrierBrandFamily(carrier.id)] ?? carrier.name));
+  const name = carrier && wordmark(carrier).name;
   const site = written(host);
   const product = written(siteName());
   const palette = carrier ? carrierBrand(carrier.color, CARRIER_PALETTES[carrier.id]) : null;

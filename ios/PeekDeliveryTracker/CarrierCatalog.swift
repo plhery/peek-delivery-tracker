@@ -328,6 +328,10 @@ struct CarrierDefinition: Codable, Sendable {
 
     var displayName: String
     let displayNames: [String: String]?
+    /// Its names in its readers' own writing (中通快递 for ZTO Express), which the server gives apart (`servedCarriers`).
+    var localNames: [String: String]? = nil
+    /// Its Latin name, where `displayName` is one of those (`info(for:language:)`). Never in the catalog itself.
+    var latinName: String? = nil
     /// Other names the carrier is known by, searched by the carrier picker.
     var aliases: [String]? = nil
     /// Where it delivers under its own name, home country first.
@@ -356,7 +360,7 @@ struct CarrierDefinition: Codable, Sendable {
     var namedOnlyRules: [DetectionRule]? = nil
 
     enum CodingKeys: String, CodingKey {
-        case displayName, displayNames, aliases, countries, trackingSiteName, color, selectable, timezone, tracking
+        case displayName, displayNames, localNames, aliases, countries, trackingSiteName, color, selectable, timezone, tracking
         case linkRules, detectionRules, namedOnlyRules, hidesDestinationLeg, pageLanguages
         case trackingURLTemplate = "trackingUrlTemplate"
         case postcodeTrackingURLTemplate = "postcodeTrackingUrlTemplate"
@@ -870,7 +874,11 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     func info(for carrier: CarrierID, language: AppLanguage? = nil) -> CarrierDefinition {
         var definition = definitions[carrier] ?? definitions[.unknown] ?? Self.fallbackDefinitions[.unknown]!
         // In the reader's own language where the catalog has it, as the unknown carrier's name.
-        if let language, let name = definition.displayNames?[language.rawValue] ?? definition.displayNames?[language.catalogLanguage.rawValue] {
+        let names = definition.displayNames ?? definition.localNames
+        if let language, let name = names?[language.rawValue] ?? names?[language.catalogLanguage.rawValue], name != definition.displayName {
+            // A name Peek translates is given in English too. Any other is the carrier's own in that language, and the
+            // reader may also know the Latin one.
+            if names?["en"] == nil { definition.latinName = definition.displayName }
             definition.displayName = name
         }
         return definition
@@ -5265,7 +5273,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     static func defaultCacheURL(suffix: String = "") -> URL? {
         FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first?
             .appending(path: "delivery-tracker", directoryHint: .isDirectory)
-            .appending(path: "carrier-catalog-v10\(suffix).json")
+            .appending(path: "carrier-catalog-v11\(suffix).json")
     }
 
     static let emptyMatch = TrackingInputMatch(

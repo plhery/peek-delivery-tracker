@@ -2,6 +2,7 @@ package com.plhery.peekdeliverytracker.core
 
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.Parcel
+import java.util.Locale
 
 // The logic of CarrierPicker.swift that the carrier catalog's tests cover.
 
@@ -54,8 +55,7 @@ object CarrierPickerSearch {
                 Entry(
                     carriers[position],
                     ranks[position],
-                    Characters(fold(definition.displayName)),
-                    Characters(compact(definition.displayName)),
+                    listOfNotNull(definition.displayName, definition.latinName).map { Characters(fold(it)) to Characters(compact(it)) },
                     aliases,
                     aliases.map { Characters(fold(it)) },
                     aliases.map { Characters(compact(it)) },
@@ -72,8 +72,8 @@ object CarrierPickerSearch {
     internal class Entry(
         val carrier: CarrierId,
         val rank: Int,
-        val name: Characters,
-        val compactName: Characters,
+        /** Its name, then the Latin one that stands under a name in the reader's own writing: each folded, then compact. */
+        val names: List<Pair<Characters, Characters>>,
         val aliases: List<String>,
         val foldedAliases: List<Characters>,
         val compactAliases: List<Characters>,
@@ -162,17 +162,21 @@ object CarrierPickerSearch {
     private fun match(entry: Entry, folded: Characters, squeezed: Characters, bonus: Double): Result? {
         fun lit(start: Int, score: Double) = Result(entry.carrier, score - bonus, start until start + folded.count, null)
         fun plain(score: Double, alias: String? = null) = Result(entry.carrier, score - bonus, null, alias)
-        val name = entry.name
         val aliases = entry.aliases.indices
-        if (name.startsWith(folded)) return lit(0, 0.0)
-        offset(folded, name, startingWord = true)?.let { word -> if (word > 0) return lit(word, 1.0) }
-        if (squeezed.count > 0 && entry.compactName.startsWith(squeezed)) return plain(1.5)
+        entry.names.forEachIndexed { index, (name, compactName) ->
+            fun found(start: Int, score: Double) = if (index == 0) lit(start, score) else plain(score)
+            if (name.startsWith(folded)) return found(0, 0.0)
+            offset(folded, name, startingWord = true)?.let { word -> if (word > 0) return found(word, 1.0) }
+            if (squeezed.count > 0 && compactName.startsWith(squeezed)) return plain(1.5)
+        }
         aliases.firstOrNull {
             offset(folded, entry.foldedAliases[it], startingWord = true) != null ||
                 (squeezed.count > 0 && entry.compactAliases[it].startsWith(squeezed))
         }?.let { return plain(2.0, alias = entry.aliases[it]) }
-        offset(folded, name, startingWord = false)?.let { inside -> if (inside > 0) return lit(inside, 3.0) }
-        if (squeezed.count > 1 && entry.compactName.contains(squeezed)) return plain(3.5)
+        entry.names.forEachIndexed { index, (name, compactName) ->
+            offset(folded, name, startingWord = false)?.let { inside -> if (inside > 0) return if (index == 0) lit(inside, 3.0) else plain(3.0) }
+            if (squeezed.count > 1 && compactName.contains(squeezed)) return plain(3.5)
+        }
         aliases.firstOrNull { entry.foldedAliases[it].contains(folded) }?.let { return plain(4.0, alias = entry.aliases[it]) }
         val inCountry = entry.countryNames.any { offset(folded, it, startingWord = true) != null }
         return if (inCountry) plain(5.0) else null
@@ -241,31 +245,56 @@ object CarrierPickerSearch {
         if (local == english) listOf(local) else listOf(local, english)
     }
 
-    /** Carriers by initial, in the reader's alphabet; names starting with a digit come last under "#". */
+    /** The first Chinese character of each Latin letter, as pinyin orders them: no syllable starts with I, U or V. */
+    private val pinyinStarts = listOf(
+        "A" to "吖", "B" to "丷", "C" to "嚓", "D" to "咑", "E" to "妸", "F" to "发", "G" to "旮", "H" to "哈", "J" to "丌",
+        "K" to "咔", "L" to "垃", "M" to "呣", "N" to "拏", "O" to "喔", "P" to "妑", "Q" to "七", "R" to "呥", "S" to "仨",
+        "T" to "他", "W" to "屲", "X" to "夕", "Y" to "丫", "Z" to "帀",
+    )
+    private val pinyin by lazy { LocalizedComparison.Plain.comparator(Locale.forLanguageTag("zh-Hans-u-co-pinyin")) }
+
+    /**
+     * Characters that open carriers' names with another reading than their usual one: 厦门 is Xiamen, 长江 Changjiang, 重庆
+     * Chongqing, 秘鲁 Bilu (Peru).
+     */
+    private val readInNames = mapOf("厦" to "X", "廈" to "X", "长" to "C", "長" to "C", "重" to "C", "秘" to "B")
+
+    /**
+     * The letter a name is filed under: its first, without accents, and for a Chinese character the first of its pinyin
+     * (中 under Z).
+     */
+    fun initial(name: String, language: AppLanguage): String {
+        val first = name.characterPrefix(1)
+        readInNames[first]?.let { return it }
+        val chinese = first.isNotEmpty() && Character.UnicodeScript.of(first.codePointAt(0)) == Character.UnicodeScript.HAN
+        if (!chinese) return fold(first).uppercase(language.locale)
+        return pinyinStarts.lastOrNull { (_, start) -> pinyin.compare(start, first) <= 0 }?.first ?: "A"
+    }
+
+    /**
+     * Carriers by initial, in the reader's alphabet; names starting with a digit come last under "#". Chinese names stand
+     * among the Latin ones, each under the letter its pinyin starts with.
+     */
     fun letterSections(catalog: CarrierCatalog, language: AppLanguage): List<LetterSection> =
         letterSections(Index(catalog, language))
 
     /** [letterSections] in the order an [Index] has already sorted. */
     fun letterSections(index: Index): List<LetterSection> {
         // `compare(options: [.caseInsensitive, .diacriticInsensitive, .numeric], locale:)`, the index's order.
-        val sections = mutableListOf<Pair<String, MutableList<CarrierId>>>()
+        val sections = mutableMapOf<String, MutableList<CarrierId>>()
         val other = mutableListOf<CarrierId>()
         for (position in index.alphabetical) {
             val carrier = index.carrier(position)
-            val letter = fold(index.displayName(position).characterPrefix(1)).uppercase(index.language.locale)
-            if (letter.characterCount != 1 || !letter.isLetterCharacter) {
-                other += carrier
-                continue
-            }
-            val last = sections.lastOrNull()
-            if (last?.first == letter) last.second += carrier else sections += letter to mutableListOf(carrier)
+            val letter = initial(index.displayName(position), index.language)
+            if (letter.characterCount == 1 && letter.isLetterCharacter) sections.getOrPut(letter) { mutableListOf() } += carrier else other += carrier
         }
-        val letters = sections.map { (letter, carriers) -> LetterSection(letter, carriers) }
+        val letters = sections.toSortedMap(LocalizedComparison.Plain.comparator(index.language.locale))
+            .map { (letter, carriers) -> LetterSection(letter, carriers) }
         return if (other.isEmpty()) letters else letters + LetterSection("#", other)
     }
 
     /**
-     * The countries line under a carrier: its first two countries, with how many more. Networks across many
+     * A carrier's countries: its first two countries, with how many more. Networks across many
      * countries (Amazon) show none; the line would not tell them apart.
      */
     fun countryLine(countries: List<String>, name: (String) -> String): String {
@@ -290,11 +319,15 @@ object CarrierPickerSearch {
 
     /**
      * The line under a carrier's name in the picker (`row(_:highlight:alias:)`): the other name it was found by, or
-     * its countries in the reader's language ([countryLine]).
+     * its Latin name where the name above is in the reader's own writing, then its countries in the reader's language
+     * ([countryLine]).
      */
     fun subtitle(definition: CarrierDefinition, alias: String?, localizer: Localizer): String =
         alias?.let { localizer.text("picker.alias", mapOf("name" to it)) }
-            ?: countryLine(definition.countries ?: emptyList()) { TrackingLocation.countryName(it, localizer.language) }
+            ?: listOf(
+                definition.latinName.orEmpty(),
+                countryLine(definition.countries ?: emptyList()) { TrackingLocation.countryName(it, localizer.language) },
+            ).filter { it.isNotEmpty() }.joinToString(" · ")
 
     /** What a carrier's row reads after its name (its `accessibilityValue`): its subtitle, then its tag. */
     fun accessibilityValue(subtitle: String, tag: String?): String =

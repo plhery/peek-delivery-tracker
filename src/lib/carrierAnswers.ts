@@ -18,6 +18,8 @@ interface CarriedParcel {
 /** What the rules of a parcel's status and card ask about carriers. */
 export interface CarrierAnswers {
   carrierInfo(id: CarrierId, locale?: string): CardCarrier;
+  /** Its Latin name, where the reader sees another (`latinNameBeside`). */
+  latinName(id: CarrierId, locale?: string): string | undefined;
   /** The catalog has the carrier. */
   isCarrier(id: CarrierId): boolean;
   /** Peek follows its parcels, and doesn't only link to it. */
@@ -53,6 +55,17 @@ function row(id: CarrierId) {
   return found;
 }
 
+/**
+ * A carrier's Latin name (`displayName`), where `shown` is the name it has in the reader's own writing: ZTO Express for
+ * 中通快递. None for a name that Peek translates, as the unknown carrier's: that one is given in English too.
+ */
+export function latinNameBeside(shown: string, { displayName, displayNames }: {
+  displayName: string;
+  displayNames?: Readonly<Partial<Record<string, string>>>;
+}): string | undefined {
+  return shown === displayName || !displayNames || displayNames.en ? undefined : displayName;
+}
+
 /** Only the reader's own Amazon account shows the parcel. */
 export const onlyAmazonShows = (carrier: CarrierId, trackingNumber = '') => carrier !== 'amazon-shipping'
   && (carrier === 'amazon-logistics' || AMAZON_NUMBER.test(trackingNumber.replace(/[\s.-]/g, '').toUpperCase()));
@@ -67,6 +80,10 @@ export const LIGHT_ANSWERS: CarrierAnswers = {
     const [name, color, more] = row(id);
     const language = locale ? tagLocale(locale) : null;
     return { id, name: (language && (more?.names?.[language] ?? more?.names?.[catalogLanguage(language)])) || name, color };
+  },
+  latinName(id, locale) {
+    const { name } = this.carrierInfo(id, locale);
+    return id === 'unknown' || name === row(id)[0] ? undefined : row(id)[0];
   },
   isCarrier: (id) => !!row(id),
   tracksAutomatically: (id) => !row(id)[2]?.linkOnly,
@@ -100,6 +117,7 @@ export function answerFromCatalog(catalog: CarrierAnswers): void {
  * while the catalog is on its way (docs/ARCHITECTURE.md). `landingScripts.test.ts` holds everything else to it.
  */
 export const carrierInfo: CarrierAnswers['carrierInfo'] = (id, locale) => answers.carrierInfo(id, locale);
+export const latinName: CarrierAnswers['latinName'] = (id, locale) => answers.latinName(id, locale);
 export const isCarrier: CarrierAnswers['isCarrier'] = (id) => answers.isCarrier(id);
 export const tracksAutomatically: CarrierAnswers['tracksAutomatically'] = (id) => answers.tracksAutomatically(id);
 export const inChinaAlone: CarrierAnswers['inChinaAlone'] = (id) => answers.inChinaAlone(id);

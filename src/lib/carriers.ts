@@ -23,10 +23,10 @@ import {
   type TrackingInputMatch,
   validTrackingNumber,
 } from 'universal-parcel-scraper';
-import { answerFromCatalog } from './carrierAnswers';
+import { answerFromCatalog, latinNameBeside } from './carrierAnswers';
 import { tagLocale } from './locale';
 import type { MessageKey } from './messages';
-import { answerParcelsFromCatalog, catalogLocale } from './parcelAnswers';
+import { answerParcelsFromCatalog, catalogLocale, underShownName } from './parcelAnswers';
 import { trackingNumberRows, trackingPageLinks, type NumberRules } from './trackingRows';
 import type { DeliveryAddress } from '../types';
 import {
@@ -69,8 +69,8 @@ export function isCatalogCarrier(id: string): id is CarrierId {
  * The carriers a reader can choose from. The app asks this function and `isCatalogCarrier`, not the scraper's `CARRIERS`
  * and `SELECTABLE_CARRIERS`: a table read anywhere in it, on the server too, is built each time a browser loads the catalog.
  */
-export function selectableCarriers(locale?: string): CarrierInfo[] {
-  return CARRIER_IDS.filter((id) => CARRIER_DEFINITIONS[id].selectable).map((id) => carrierInfo(id, locale));
+export function selectableCarriers(locale?: string): ListedCarrier[] {
+  return CARRIER_IDS.filter((id) => CARRIER_DEFINITIONS[id].selectable).map((id) => listedCarrier(id, locale));
 }
 
 /** A carrier, named in the reader's own language where the catalog has it, as the unknown carrier's name, else as `catalogLocale` says. */
@@ -79,9 +79,29 @@ export function carrierInfo(id: CarrierId, locale?: string) {
   return own === scraperCarrierInfo(id) ? scraperCarrierInfo(id, catalogLocale(locale)) : own;
 }
 
+/** The carrier's Latin name, where a reader of `locale` sees its name in their own writing: "ZTO Express" for 中通快递. */
+export function latinName(id: CarrierId, locale?: string): string | undefined {
+  return latinNameBeside(carrierInfo(id, locale).name, CARRIER_DEFINITIONS[id]);
+}
+
+/** Its names in every language that has one of its own. */
+export const localCarrierNames = (id: CarrierId): string[] => Object.values(CARRIER_DEFINITIONS[id]?.displayNames ?? {});
+
+/** A carrier as the pickers list and search it, with its `latinName` where it has one. */
+export interface ListedCarrier extends CarrierInfo {
+  latinName?: string;
+}
+
+export function listedCarrier(id: CarrierId, locale?: string): ListedCarrier {
+  const carrier = carrierInfo(id, locale);
+  const latin = latinName(id, locale);
+  return latin ? { ...carrier, latinName: latin } : carrier;
+}
+
 // A parcel's status and card ask about carriers through `carrierAnswers.ts`: from here on, the catalog answers them.
 answerFromCatalog({
   carrierInfo,
+  latinName,
   isCarrier: (id) => scraperCarrierInfo(id).id === id,
   tracksAutomatically,
   inChinaAlone: (id) => scraperCarrierInfo(id).countries.join() === 'CN',
@@ -460,7 +480,7 @@ export const parcelTrackingNumbers = (parcel: Parameters<typeof trackingNumberRo
 
 /** The followed carrier's page first, and then the named delivering carrier's, for its own number. */
 export const parcelTrackingLinks = (parcel: NumberedParcel & Parameters<typeof trackingNumberRows>[1], locale?: string): ParcelTrackingLink[] =>
-  trackingPageLinks(SCRAPER_RULES, parcel, catalogLocale(locale));
+  trackingPageLinks(SCRAPER_RULES, parcel, catalogLocale(locale)).map(underShownName(locale));
 
 // A parcel's page asks the rest through `parcelAnswers.ts`, which draws without the catalog too.
 answerParcelsFromCatalog({

@@ -301,7 +301,7 @@ export function pageTools(source: () => PageToolSource, words: PageToolWords): M
         const now = Date.now();
         // The list's own order; and its search, but for the reader's notes, which `parcelsOf` leaves out.
         const sort = ON_THE_WAY.includes(filter) ? 'eta' : 'updated';
-        const matching = viewParcels(await parcelsOf(source(), signalOf(options)), { query, status: filter, sort, now });
+        const matching = viewParcels(await parcelsOf(source(), signalOf(options)), { query, status: filter, sort, now, locale: words.locale });
         return { parcels: matching.slice(0, limit).map((parcel) => pageParcel(parcel, words, now)), total: matching.length };
       }),
     },

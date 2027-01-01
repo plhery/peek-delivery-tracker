@@ -446,14 +446,20 @@ val Parcel.trackingNumbers: List<ParcelTrackingNumber>
 
 /**
  * What a number is called beside it: the carrier's name once there are several, what the carrier tracks the
- * parcel as for the number it resolved the typed one to, and the other number for one merged in.
+ * parcel as for the number it resolved the typed one to, and the other number for one merged in. The carrier's Latin
+ * name stands beside it where the page says another, as the carrier's own site and its staff abroad may know it by that
+ * one alone.
  */
 fun Parcel.trackingNumberLabel(entry: ParcelTrackingNumber, localizer: Localizer): String {
     if (entry.merged) return localizer.text("detail.mergedNumber")
-    val name = CarrierCatalog.shared.info(entry.carrier, localizer.language).displayName
-    if (entry.tracksAs) return localizer.text("detail.tracksAs", mapOf("carrier" to name))
-    return if (trackingNumbers.count { !it.tracksAs && !it.merged } > 1) name else localizer.text("detail.trackingNumber")
+    val carrier = CarrierCatalog.shared.info(entry.carrier, localizer.language)
+    if (entry.tracksAs) return localizer.text("detail.tracksAs", mapOf("carrier" to carrier.displayName))
+    return carrier.numberLabel(several = trackingNumbers.count { !it.tracksAs && !it.merged } > 1, localizer)
 }
+
+/** What a number of the carrier's is called beside it ([trackingNumberLabel]), alone or as one of `several`. */
+fun CarrierDefinition.numberLabel(several: Boolean, localizer: Localizer): String =
+    listOfNotNull(if (several) displayName else localizer.text("detail.trackingNumber"), latinName).joinToString(" · ")
 
 /** How long the line of a parcel merged into another as the same parcel stays, with its Undo: a week. */
 const val MERGED_LINE_MILLIS = 7 * 24 * 60 * 60 * 1000L
@@ -842,6 +848,13 @@ object LongWaitShown : ShownOnceADay("parcel-long-wait-shown")
  * ([Localizer.stepsAbove]): at most once a day for each parcel while the app runs, as the web counts it on a page load.
  */
 object StepNameShown : ShownOnceADay("parcel-step-name-shown")
+
+/**
+ * Counts `parcel-local-name-shown` as a parcel's page names its carrier in the reader's own writing
+ * ([CarrierDefinition.latinName]): at most once a day for each parcel while the app runs, as the web counts it on a page
+ * load.
+ */
+object LocalNameShown : ShownOnceADay("parcel-local-name-shown")
 
 /**
  * Counts `carrier-refusal-shown` as a card or a parcel's page says its carrier can't be checked, which refuses every
@@ -1464,16 +1477,18 @@ object ParcelOrganizer {
         sort: ParcelSort,
         now: Instant = AppClock.now(),
         catalog: CarrierCatalog = CarrierCatalog.shared,
+        language: AppLanguage? = null,
     ): List<Parcel> {
         val trimmed = query.trimmingWhitespacesAndNewlines().lowercase()
         val compact = trimmed.replace(separators, "")
         val matching = parcels
             .filter { parcel ->
                 if (trimmed.isEmpty()) return@filter true
-                val carrierName = catalog.info(parcel.carrier).displayName.lowercase()
+                val named = catalog.info(parcel.carrier, language)
                 val compactTracking = parcel.trackingNumber.lowercase().replace(separators, "")
                 parcel.searchText.contains(trimmed) ||
-                    carrierName.contains(trimmed) ||
+                    named.displayName.lowercase().contains(trimmed) ||
+                    named.latinName?.lowercase()?.contains(trimmed) == true ||
                     (compact.isNotEmpty() && compactTracking.contains(compact))
             }
             .filter { parcel ->
@@ -1487,7 +1502,7 @@ object ParcelOrganizer {
                 }
             }
             .filter { carrier == null || it.carrier == carrier }
-        return sorted(matching, sort, now, catalog)
+        return sorted(matching, sort, now, catalog, language)
     }
 
     /** The day a parcel's card expects it ([liveEstimate]), where the reader is. Null once that day has passed. */
@@ -1500,9 +1515,11 @@ object ParcelOrganizer {
     /** Reads each parcel's sort fields once, instead of twice per comparison. */
     fun sorted(
         parcels: List<Parcel>, by: ParcelSort, now: Instant = AppClock.now(), catalog: CarrierCatalog = CarrierCatalog.shared,
+        language: AppLanguage? = null,
     ): List<Parcel> {
         val collator = caseInsensitiveCollator()
-        return parcels.map { SortKey(it, by, now, catalog, collator) }
+        val names = language?.let(::carrierNameOrder) ?: collator
+        return parcels.map { SortKey(it, by, now, catalog, collator, language, names) }
             .sortedWith { left, right -> if (left.precedes(right)) -1 else if (right.precedes(left)) 1 else 0 }
             .map { it.parcel }
     }
@@ -1564,18 +1581,23 @@ object ParcelOrganizer {
     private fun caseInsensitiveCollator(): Comparator<String> =
         LocalizedComparison.CaseInsensitive.comparator(Locale.getDefault())
 
+    /** The order of carriers' names: that of Peek's language, which they are in. */
+    fun carrierNameOrder(language: AppLanguage): Comparator<String> = LocalizedComparison.CaseInsensitive.comparator(language.locale)
+
     private class SortKey(
         val parcel: Parcel,
         val sort: ParcelSort,
         now: Instant,
         catalog: CarrierCatalog,
         private val collator: Comparator<String>,
+        language: AppLanguage? = null,
+        private val names: Comparator<String> = collator,
     ) {
         /** The day the parcel is expected ([expectedDay]). None comes last, and so does one that has passed. */
         val expected: String = if (sort == ParcelSort.Eta) expectedDay(parcel, now) ?: "9999-99-99" else ""
         val updated: String =
             if (sort == ParcelSort.Eta || sort == ParcelSort.Updated) parcel.currentEvent?.occurredAt ?: parcel.createdAt else ""
-        val carrierName: String = if (sort == ParcelSort.Carrier) catalog.info(parcel.carrier).displayName else ""
+        val carrierName: String = if (sort == ParcelSort.Carrier) catalog.info(parcel.carrier, language).displayName else ""
 
         fun precedes(other: SortKey): Boolean {
             val comparison = when (sort) {
@@ -1583,7 +1605,7 @@ object ParcelOrganizer {
                 ParcelSort.Newest -> other.parcel.createdAt.compareTo(parcel.createdAt)
                 ParcelSort.Eta ->
                     if (expected.compareTo(other.expected) == 0) other.updated.compareTo(updated) else expected.compareTo(other.expected)
-                ParcelSort.Carrier -> collator.compare(carrierName, other.carrierName)
+                ParcelSort.Carrier -> names.compare(carrierName, other.carrierName)
             }
             if (comparison != 0) return comparison < 0
             val label = collator.compare(parcel.label, other.parcel.label)
@@ -2119,8 +2141,9 @@ class DeliveryListLayout(
     now: Instant = AppClock.now(),
     catalog: CarrierCatalog = CarrierCatalog.shared,
     frozen: Set<UUID> = emptySet(),
+    language: AppLanguage? = null,
 ) {
-    val visible: List<Parcel> = ParcelOrganizer.visible(parcels, query, status, carrier, sort, now, catalog)
+    val visible: List<Parcel> = ParcelOrganizer.visible(parcels, query, status, carrier, sort, now, catalog, language)
     val active: List<Parcel> = visible.filter { it.isActive }
     val next: Parcel? = if (featuresNext) ParcelOrganizer.nextDelivery(active.filter { it.id !in frozen }, now) else null
     val attention: List<Parcel>

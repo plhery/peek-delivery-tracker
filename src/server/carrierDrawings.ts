@@ -4,6 +4,7 @@ import { CARRIER_TRUCK, carrierBrandFamily, carrierDecal, litEdge, mix, type Car
 import { PARCEL, flapPoints } from '../components/Icon';
 import { PIP_FRAME } from '../components/map/pipGeometry';
 import type { CardCarrier } from '../lib/carrierAnswers';
+import { carrierInfo } from '../lib/carriers';
 import { CARRIER_LIVERIES } from './liveries';
 import { PICTURE_FACES, writable } from './pictureFont';
 
@@ -42,10 +43,10 @@ export function truckSvg(carrier: CardCarrier, palette: CarrierPalette, dark = f
     + '</svg>';
 }
 
-/** The carrier's name as its mark writes it, when the picture's face can. */
+/** The carrier's name as its mark writes it, or its Latin one where the picture's face lacks a character of it. */
 export function wordmark(carrier: CardCarrier): { family: string; name: string | null } {
   const family = carrierBrandFamily(carrier.id);
-  return { family, name: writable(WORDMARKS[family] ?? carrier.name, ...PICTURE_FACES) };
+  return { family, name: writable(WORDMARKS[family] ?? carrier.name, ...PICTURE_FACES) ?? writable(carrierInfo(carrier.id).name, ...PICTURE_FACES) };
 }
 
 /**

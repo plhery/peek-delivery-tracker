@@ -7,7 +7,7 @@ import type { CarrierPages } from 'universal-parcel-scraper/pages';
 import type { ApiCarrierDetectionResponse } from '../generated/apiContract';
 import type { Translate } from '../i18n';
 import type { CarrierId } from '../types';
-import { carrierInfo, notTrackingNumber, parseTrackingInput, recognitionAskedCarriers, type CarrierDetection, type CarrierInfo } from './carriers';
+import { carrierInfo, notTrackingNumber, parseTrackingInput, recognitionAskedCarriers, type CarrierDetection, type ListedCarrier } from './carriers';
 import { deviceRegion } from './postcodeExample';
 import { nameList } from './format';
 
@@ -71,7 +71,7 @@ function codePointIndex(text: string, query: string): number {
 }
 
 export interface CarrierSearchResult {
-  carrier: CarrierInfo;
+  carrier: ListedCarrier;
   /** Code point range of the query in the name, when the name itself matched. */
   highlight?: readonly [number, number];
   /** The other name that matched, when only that name did. */
@@ -88,13 +88,11 @@ interface Query {
   length: number;
 }
 
-function matchCarrier(
-  carrier: CarrierInfo,
-  query: Query,
-  countryNames: (code: string) => readonly string[],
-): Omit<CarrierSearchResult, 'carrier'> | null {
-  const { text, compact: squeezed, length } = query;
-  const { text: name, compact: compactName } = folded(carrier.name);
+type Match = Omit<CarrierSearchResult, 'carrier'>;
+
+/** The query at the start of a name or of a word in it. */
+function matchStart(written: string, { text, compact: squeezed, length }: Query): Match | null {
+  const { text: name, compact: compactName } = folded(written);
   const lit = (start: number, score: number) => ({ highlight: [start, start + length] as const, score });
   // A query that is the name's whole first word, punctuation aside, comes before one that only
   // starts it: "jt" lists J&T before JTL Express.
@@ -104,15 +102,38 @@ function matchCarrier(
   if (squeezed && compactName.startsWith(squeezed)) {
     return { score: compact(name.split(/\s/u)[0] ?? '') === squeezed ? 0 : 1.5 };
   }
+  return null;
+}
+
+/** The query anywhere in a name. */
+function matchInside(written: string, { text, compact: squeezed, length }: Query): Match | null {
+  const { text: name, compact: compactName } = folded(written);
+  const inside = codePointIndex(name, text);
+  if (inside > 0) return { highlight: [inside, inside + length], score: 3 };
+  return squeezed.length > 1 && compactName.includes(squeezed) ? { score: 3.5 } : null;
+}
+
+function matchCarrier(
+  carrier: ListedCarrier,
+  query: Query,
+  countryNames: (code: string) => readonly string[],
+): Match | null {
+  const { text, compact: squeezed } = query;
+  // The Latin name, which stands under a name in the reader's own writing, is searched like that name.
+  const named = (match: typeof matchStart) => {
+    const latin = carrier.latinName ? match(carrier.latinName, query) : null;
+    return match(carrier.name, query) ?? (latin && { score: latin.score });
+  };
+  const start = named(matchStart);
+  if (start) return start;
   for (const alias of carrier.aliases) {
     const other = folded(alias);
     if (wordStart(other.text, text) >= 0 || (squeezed && other.compact.startsWith(squeezed))) {
       return { alias, score: 2 };
     }
   }
-  const inside = codePointIndex(name, text);
-  if (inside > 0) return lit(inside, 3);
-  if (squeezed.length > 1 && compactName.includes(squeezed)) return { score: 3.5 };
+  const inside = named(matchInside);
+  if (inside) return inside;
   const alias = carrier.aliases.find((candidate) => folded(candidate).text.includes(text));
   if (alias) return { alias, score: 4 };
   const country = carrier.countries.some((code) =>
@@ -135,10 +156,10 @@ const ADDRESS = /^(?:https?:\/\/)?((?:[\p{L}\p{N}-]+\.)+\p{L}{2,})(?::\d+)?(?:[/
 const bareHost = (host: string) => host.toLowerCase().replace(/^www\./, '');
 
 type PagesOf = (id: CarrierId) => CarrierPages;
-const hostsOf = new WeakMap<readonly CarrierInfo[], { pages: PagesOf; hosts: ReadonlyMap<CarrierId, readonly string[]> }>();
+const hostsOf = new WeakMap<readonly ListedCarrier[], { pages: PagesOf; hosts: ReadonlyMap<CarrierId, readonly string[]> }>();
 
 /** The hosts of each carrier's own pages: its tracking page, the page to type a number in and its help page. */
-function carrierHosts(carriers: readonly CarrierInfo[], carrierPages: PagesOf): ReadonlyMap<CarrierId, readonly string[]> {
+function carrierHosts(carriers: readonly ListedCarrier[], carrierPages: PagesOf): ReadonlyMap<CarrierId, readonly string[]> {
   const kept = hostsOf.get(carriers);
   let hosts = kept?.pages === carrierPages ? kept.hosts : undefined;
   if (!hosts) {
@@ -157,7 +178,7 @@ function carrierHosts(carriers: readonly CarrierInfo[], carrierPages: PagesOf): 
  * The carriers whose site a pasted address is on: the one a tracking page's address names, then the ones with a page
  * on that very host, then on another of the same site ("dpd.de" for "tracking.dpd.de").
  */
-function carriersAtAddress(query: string, carriers: readonly CarrierInfo[], pages: PagesOf): CarrierSearchResult[] {
+function carriersAtAddress(query: string, carriers: readonly ListedCarrier[], pages: PagesOf): CarrierSearchResult[] {
   const host = bareHost(ADDRESS.exec(query)?.[1] ?? '');
   if (!host) return [];
   const linked = parseTrackingInput(query).carrier;
@@ -178,7 +199,7 @@ function carriersAtAddress(query: string, carriers: readonly CarrierInfo[], page
  */
 export function searchCarriers(
   query: string,
-  carriers: readonly CarrierInfo[],
+  carriers: readonly ListedCarrier[],
   options: {
     languageTag: string;
     /** Every name a country is searched by, such as its local and English names. */
@@ -209,29 +230,48 @@ export function searchCarriers(
 
 export interface AlphabetSection {
   letter: string;
-  carriers: CarrierInfo[];
+  carriers: ListedCarrier[];
 }
 
-/** Carriers by initial, in the reader's alphabet; names starting with a digit come last under "#". */
-export function alphabetSections(carriers: readonly CarrierInfo[], languageTag: string): AlphabetSection[] {
-  const compare = collator(languageTag);
-  const sections: AlphabetSection[] = [];
-  const other: AlphabetSection = { letter: '#', carriers: [] };
-  for (const carrier of [...carriers].sort((left, right) => compare.compare(left.name, right.name))) {
-    const letter = foldForSearch(Array.from(carrier.name)[0] ?? '').toLocaleUpperCase(languageTag);
-    if (!/^\p{L}$/u.test(letter)) {
-      other.carriers.push(carrier);
-      continue;
-    }
-    const last = sections.at(-1);
-    if (last?.letter === letter) last.carriers.push(carrier);
-    else sections.push({ letter, carriers: [carrier] });
-  }
-  return other.carriers.length ? [...sections, other] : sections;
+/** The first Chinese character of each Latin letter, as pinyin orders them: no syllable starts with I, U or V. */
+const PINYIN_STARTS = [
+  ['A', '吖'], ['B', '丷'], ['C', '嚓'], ['D', '咑'], ['E', '妸'], ['F', '发'], ['G', '旮'], ['H', '哈'], ['J', '丌'], ['K', '咔'],
+  ['L', '垃'], ['M', '呣'], ['N', '拏'], ['O', '喔'], ['P', '妑'], ['Q', '七'], ['R', '呥'], ['S', '仨'], ['T', '他'], ['W', '屲'],
+  ['X', '夕'], ['Y', '丫'], ['Z', '帀'],
+] as const;
+
+/** Characters that open carriers' names with another reading than their usual one: 厦门 is Xiamen, 长江 Changjiang, 重庆 Chongqing, 秘鲁 Bilu (Peru). */
+const READ_IN_NAMES: Readonly<Record<string, string>> = { 厦: 'X', 廈: 'X', 长: 'C', 長: 'C', 重: 'C', 秘: 'B' };
+
+/** The letter a name is filed under: its first, without accents, and for a Chinese character the first of its pinyin (中 under Z). */
+function initial(name: string, languageTag: string): string {
+  const first = Array.from(name)[0] ?? '';
+  if (!/^\p{Script=Han}$/u.test(first)) return foldForSearch(first).toLocaleUpperCase(languageTag);
+  const pinyin = collator('zh-Hans-u-co-pinyin');
+  return READ_IN_NAMES[first] ?? PINYIN_STARTS.filter(([, start]) => pinyin.compare(start, first) <= 0).at(-1)?.[0] ?? 'A';
 }
 
 /**
- * The countries line under a carrier: its first two countries, with how many
+ * Carriers by initial, in the reader's alphabet; names starting with a digit come last under "#". Chinese names stand
+ * among the Latin ones, each under the letter its pinyin starts with.
+ */
+export function alphabetSections(carriers: readonly ListedCarrier[], languageTag: string): AlphabetSection[] {
+  const compare = collator(languageTag);
+  const sections = new Map<string, ListedCarrier[]>();
+  const other: AlphabetSection = { letter: '#', carriers: [] };
+  for (const carrier of [...carriers].sort((left, right) => compare.compare(left.name, right.name))) {
+    const letter = initial(carrier.name, languageTag);
+    const section = /^\p{L}$/u.test(letter) ? sections.get(letter) : other.carriers;
+    if (section) section.push(carrier);
+    else sections.set(letter, [carrier]);
+  }
+  const lettered = [...sections].map(([letter, listed]) => ({ letter, carriers: listed }))
+    .sort((left, right) => compare.compare(left.letter, right.letter));
+  return other.carriers.length ? [...lettered, other] : lettered;
+}
+
+/**
+ * A carrier's countries: its first two countries, with how many
  * more. Networks across many countries (Amazon) show none; the line would not
  * tell them apart.
  */
@@ -239,6 +279,11 @@ export function countryLine(countries: readonly string[], name: (code: string) =
   if (countries.length === 0 || countries.length > 5) return '';
   const names = countries.slice(0, 2).map(name).join(' · ');
   return countries.length > 2 ? `${names} +${countries.length - 2}` : names;
+}
+
+/** The line under a carrier's name: its Latin name where the name above is in the reader's own writing, then its countries. */
+export function carrierLine({ latinName, countries }: Pick<ListedCarrier, 'latinName' | 'countries'>, name: (code: string) => string): string {
+  return [latinName, countryLine(countries, name)].filter(Boolean).join(' · ');
 }
 
 /** The carriers of someone's latest parcels, newest first, each once. */

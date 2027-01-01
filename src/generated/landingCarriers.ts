@@ -1,7 +1,7 @@
 // Generated from Universal Parcel Scraper's catalog by scripts/generate-landing-carriers.mjs. Do not edit.
-import type { GuideLanguage } from '../lib/locale';
+import type { Locale } from '../lib/locale';
 
-/** The carriers the landing's sections show: their colour, and their name in each catalog language that differs from English. */
+/** The carriers the landing's sections show: their colour, and their name in each language that differs from English. */
 export const LANDING_CARRIERS = {
   "swiss-post": {
     "color": "#ffcc00",
@@ -99,6 +99,6 @@ export const LANDING_CARRIERS = {
       "en": "Quickpac"
     }
   }
-} as const satisfies Record<string, { color: string; names: { en: string } & Partial<Record<GuideLanguage, string>> }>;
+} as const satisfies Record<string, { color: string; names: { en: string } & Partial<Record<Locale, string>> }>;
 
 export type LandingCarrierId = keyof typeof LANDING_CARRIERS;

@@ -48,6 +48,19 @@ internal fun pageIdentities(vararg pages: Pair<String, Map<String, String?>>): C
 }
 
 /**
+ * The bundled catalog with the demo's posts and FedEx under their Chinese names, as the server serves them
+ * (`localNames`), whether the bundled one holds them yet or not.
+ */
+internal val chineseNamedIdentities: CarrierIdentities by lazy {
+    val root = JSONObject(SharedResources.text("CarrierCatalog.json"))
+    val carriers = root.getJSONObject("x-carriers")
+    for ((id, name) in listOf("swiss-post" to "瑞士邮政", "la-poste" to "法国邮政", "spring-gds" to "荷兰邮政", "an-post" to "爱尔兰邮政", "fedex" to "联邦快递")) {
+        carriers.getJSONObject(id).put("localNames", JSONObject().put("zh", name))
+    }
+    CarrierIdentities(CarrierCatalog(root.toString().toByteArray()))
+}
+
+/**
  * The bundled catalog with DHL as it names where a parcel waits to a reader who gives the delivery postcode, which it
  * lists for nothing else (`pickupInput`).
  */

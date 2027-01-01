@@ -337,7 +337,7 @@ export const SEARCH_FROM = 5;
 function found(recent: RecentParcel, files: readonly DeviceNoteFile[], query: string, t: Translate, locale: Locale): boolean {
   const { parcel } = recent.snapshot;
   const note = noteSearchText(recent.note, deviceNoteFilesOf(files, recent.id).map((file) => file.name));
-  return parcelMatchesSearch({ ...parcel, label: recent.name ?? '', lastStatusText: parcelStatusLabel(parcel, t, locale), note }, query);
+  return parcelMatchesSearch({ ...parcel, label: recent.name ?? '', lastStatusText: parcelStatusLabel(parcel, t, locale), note }, query, locale);
 }
 
 /** An order's page, open out of its card. */

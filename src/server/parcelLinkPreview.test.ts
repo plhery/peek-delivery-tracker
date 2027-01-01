@@ -395,8 +395,8 @@ describe('the link preview image', () => {
     const yamato: CarrierInfo = { ...carrierInfo('yamato', 'en'), name: 'ヤマト運輸 🐈' };
     const drawn = parcelLinkSocialImage(preview({ carrier: yamato, detail: 'Αύριο ⏰' }), 'παράδειγμα.example 🌐');
     expect(await size(drawn.clone())).toEqual([1200, 630]);
-    // What the face cannot write is left out; the truck in the carrier's livery stays.
-    expect(await same(drawn, parcelLinkSocialImage(preview({ carrier: { ...yamato, name: '' }, detail: null }), null))).toBe(true);
+    // What the face cannot write is left out, and the carrier goes by its Latin name.
+    expect(await same(drawn, parcelLinkSocialImage(preview({ carrier: carrierInfo('yamato', 'en'), detail: null }), null))).toBe(true);
     expect(await same(parcelLinkSocialImage(preview({ carrier: yamato }), null), parcelLinkSocialImage(preview(), null))).toBe(false);
     // A status it cannot write gets Peek's own picture.
     for (const headline of ['配達完了', 'Παραδόθηκε', 'Delivered ✅', ' ']) {

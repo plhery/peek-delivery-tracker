@@ -143,6 +143,7 @@ import com.plhery.peekdeliverytracker.core.isOver
 import com.plhery.peekdeliverytracker.core.linksBesideTrouble
 import com.plhery.peekdeliverytracker.core.masked
 import com.plhery.peekdeliverytracker.core.notScannedLine
+import com.plhery.peekdeliverytracker.core.numberLabel
 import com.plhery.peekdeliverytracker.core.paymentLink
 import com.plhery.peekdeliverytracker.core.quotedWords
 import com.plhery.peekdeliverytracker.core.reason
@@ -1066,6 +1067,7 @@ private fun SharedParcelCard(
     val longWait = if (gift) null else localizer.parcelLongWait(parcel, now())
     LongWaitCounted(parcel, named = longWait != null, source::action)
     ReturningCounted(parcel, source::action)
+    LocalNameCounted(parcel, source::action)
     if (!gift) ReturnReasonCounted(parcel) { source.action(it) }
     NotScannedCounted(parcel.id, parcel.notScannedLine(now()).takeIf { !gift }) { name, line -> source.action(name, line) }
     // Peek AI's doubt on the carrier's date: a "?" after the date the card gives, and its card under this one says how often.
@@ -1745,7 +1747,8 @@ private fun SharedParcelNumber(
         // A hidden number cannot be copied; the carrier's page takes one typed in.
         Column(Modifier.fillMaxWidth()) {
             Column(Modifier.semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(localized("detail.trackingNumber"), color = colors.secondaryText, style = type.caption2.sfLines())
+                val label = identities.catalog.info(parcel.activeTrackingCarrier, language).numberLabel(several = false, LocalLocalizer.current)
+                Text(label, color = colors.secondaryText, style = type.caption2.sfLines())
                 Text(hint.masked, color = colors.label, style = type.style(IosTextStyle.Caption, design = FontDesign.Monospaced).sfLines())
             }
             CarrierLinks(parcel, listOfNotNull(identities.catalog.searchLink(parcel, language)), own = true, tint, onLink, padded = false)

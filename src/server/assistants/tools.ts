@@ -15,7 +15,7 @@ import { searchCarriers, shapeCarrier } from '../../lib/carrierPicker';
 import { tagLocale } from '../../lib/locale';
 import { translateMessage, type Translate } from '../../lib/messages';
 import {
-  carrierInfo, carrierRequirements, detectCarrierMatch, displayedCarrierId, normalizeTrackingNumber, postcodeInputs, selectableCarriers,
+  carrierInfo, carrierRequirements, detectCarrierMatch, displayedCarrierId, localCarrierNames, normalizeTrackingNumber, postcodeInputs, selectableCarriers,
 } from '../../lib/carriers';
 import { isActiveParcel, parcelAttention, parcelOnDeliveryRound } from '../../lib/parcelPriority';
 import { orderMatchesSearch, orderNumberKey, shopWaitMatchesSearch } from '../../lib/orderView';
@@ -294,7 +294,8 @@ export async function listParcels(
   }))
     .filter((parcel) => hasStatus(parcel, status, now, days))
     .filter((parcel) => !words || parcelMatchesSearch(parcel, words)
-      || [parcel.senderName, parcel.fromShop?.name].some((name) => (name ?? '').toLocaleLowerCase().includes(words))
+      // An answer gives the carrier's Latin name, but a user may ask by the one Peek shows them in their language.
+      || [parcel.senderName, parcel.fromShop?.name, ...localCarrierNames(parcel.carrier)].some((name) => (name ?? '').toLocaleLowerCase().includes(words))
       || noteMatches(notes.get(parcel.id), words))
     .sort(sort === 'expected' ? byExpectedDay(reader.timeZone, now) : ORDERS[sort]);
   return {
@@ -369,7 +370,11 @@ function carrierChoice(id: CarrierId, trackingNumber: string, fits: ReadonlySet<
 }
 
 const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
-const CHOICES = selectableCarriers();
+/** Found by the names Peek shows its readers too, in any language: an assistant may be given one of those. */
+const CHOICES = selectableCarriers().map((carrier) => {
+  const local = localCarrierNames(carrier.id).filter((name) => name !== carrier.name && !carrier.aliases.includes(name));
+  return local.length ? { ...carrier, aliases: [...carrier.aliases, ...local] } : carrier;
+});
 const VALID_CARRIER_IDS: ReadonlySet<string> = new Set(CHOICES.map((carrier) => carrier.id));
 
 /**

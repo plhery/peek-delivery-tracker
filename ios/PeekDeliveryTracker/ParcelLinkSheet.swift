@@ -720,6 +720,7 @@ private struct SharedParcelCard: View {
                 .countsCollectBy(parcel, shown: localizer.parcelCollectBy(parcel) != nil)
                 .countsLongWait(parcel, shown: !gift && localizer.parcelLongWait(parcel) != nil)
                 .countsReturning(parcel)
+                .countsLocalName(parcel, language: localizer.language)
         }
         .padding(18)
         .coordinateSpace(.named(Self.cardSpace))
@@ -1057,7 +1058,8 @@ private struct SharedParcelNumber: View {
         if let hint {
             // A hidden number cannot be copied; the carrier's page takes one typed in.
             VStack(alignment: .leading, spacing: 0) {
-                row(title: localizer.text("detail.trackingNumber"), number: hint.masked)
+                row(title: Parcel.numberLabel(of: catalog.info(for: parcel.activeTrackingCarrier, language: localizer.language),
+                                              several: false, localizer: localizer), number: hint.masked)
                     .accessibilityElement(children: .combine)
                 carrierLinks(catalog.searchLink(for: parcel, language: localizer.language).map { [$0] } ?? [], own: true)
             }

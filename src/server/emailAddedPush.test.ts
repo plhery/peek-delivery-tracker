@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { carrierInfo } from '../lib/carriers';
 import { EmailAddedPushService, EmailAddedPushWorker, emailAddedNotification } from './emailAddedPush';
 import * as observability from './observability';
 import { fcmData } from './push';
@@ -27,9 +28,11 @@ describe('"Added from your email"', () => {
     ['zh-CN', '已从你的邮件添加'], ['unknown', 'Added from your email'],
   ])('names the parcel and its carrier in the device\'s language, and opens the parcel: %s', (locale, title) => {
     const payload = emailAddedNotification({ ...row, locale, tracking_number: 'PRIVATE', email: 'PRIVATE' });
-    expect(payload.web).toMatchObject({ title, body: 'Example Shop · La Poste / Colissimo', badge: '/icons/badge-96.png', tag: `parcel-${parcelID}` });
+    // The carrier by the name the catalog has in that language, as the apps show it.
+    const body = `Example Shop · ${carrierInfo('la-poste', locale).name}`;
+    expect(payload.web).toMatchObject({ title, body, badge: '/icons/badge-96.png', tag: `parcel-${parcelID}` });
     expect(payload.web.data).toEqual({ url: `/?parcel=${parcelID}`, kind: 'email-added' });
-    expect(payload.native).toEqual({ aps: { alert: { title, body: 'Example Shop · La Poste / Colissimo' }, sound: 'default', badge: 1, 'thread-id': parcelID }, parcel_id: parcelID, push_kind: 'email-added' });
+    expect(payload.native).toEqual({ aps: { alert: { title, body }, sound: 'default', badge: 1, 'thread-id': parcelID }, parcel_id: parcelID, push_kind: 'email-added' });
     expect(JSON.stringify(payload)).not.toContain('PRIVATE');
   });
 

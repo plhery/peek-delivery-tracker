@@ -81,6 +81,10 @@ function pageLinks(parcel: LinkedParcel, locale: string | undefined): CarrierPag
   return [{ carrier: { id: 'unknown' }, name: provider, role: 'active' }, ...links.filter(({ role }) => role !== 'active')];
 }
 
+/** A carrier's page goes by the name its reader sees the carrier under (`displayNames`); a page with a name of its own keeps it. */
+export const underShownName = (locale?: string) => <Link extends CarrierPageLink>(page: Link): Link =>
+  page.name === carrierInfo(page.carrier.id, catalogLocale(locale)).name ? { ...page, name: carrierInfo(page.carrier.id, locale).name } : page;
+
 const LIGHT_RULES: NumberRules<LinkedParcel, CarrierPageLink> = {
   normalizeTrackingNumber: kept,
   trackingNumbers(parcel) {
@@ -119,7 +123,7 @@ export const LIGHT_PARCEL_ANSWERS: ParcelAnswers = {
     if (canonical && rows.some(({ number, tracksAs }) => !tracksAs && digits(number) === digits(canonical))) throw new CatalogNeeded('whether two numbers are one');
     return rows;
   },
-  parcelTrackingLinks: (parcel, locale) => trackingPageLinks(LIGHT_RULES, parcel, catalogLocale(locale)),
+  parcelTrackingLinks: (parcel, locale) => trackingPageLinks(LIGHT_RULES, parcel, catalogLocale(locale)).map(underShownName(locale)),
 };
 
 let answers = LIGHT_PARCEL_ANSWERS;

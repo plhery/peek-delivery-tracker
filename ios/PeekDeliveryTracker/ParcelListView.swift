@@ -1903,7 +1903,8 @@ private struct DeliveryListView: View {
             status: statusFilter,
             carrier: carrierFilter,
             sort: sort,
-            catalog: catalog
+            catalog: catalog,
+            language: localizer.language
         )
     }
 
@@ -1921,7 +1922,9 @@ private struct DeliveryListView: View {
 
     private var availableCarriers: [CarrierID] {
         Array(Set(store.parcels.map(\.carrier))).sorted {
-            catalog.info(for: $0, language: localizer.language).displayName < catalog.info(for: $1, language: localizer.language).displayName
+            catalog.info(for: $0, language: localizer.language).displayName.compare(
+                catalog.info(for: $1, language: localizer.language).displayName, options: .caseInsensitive, locale: localizer.language.locale
+            ) == .orderedAscending
         }
     }
 
@@ -2089,7 +2092,8 @@ private struct DeliveryListView: View {
     private func arrangement(of parcels: [Parcel]) -> DeliveryListLayout {
         DeliveryListLayout(
             parcels: parcels, query: query, status: statusFilter,
-            carrier: carrierFilter, sort: sort, featuresNext: !hasCustomView, frozen: store.frozenOnTheirWay
+            carrier: carrierFilter, sort: sort, featuresNext: !hasCustomView, frozen: store.frozenOnTheirWay,
+            language: localizer.language
         )
     }
 
@@ -4707,6 +4711,14 @@ extension View {
         let shown = parcel.returnReason != nil
         return onAppear { ReturnReasonShown.count(parcel.id, shown) }
             .onChange(of: shown) { _, now in ReturnReasonShown.count(parcel.id, now) }
+    }
+
+    /// Counts a parcel's page naming its carrier in the reader's own writing (`CarrierDefinition.latinName`): once a day for
+    /// each parcel (`LocalNameShown`), as the web and Android count theirs.
+    func countsLocalName(_ parcel: Parcel, language: AppLanguage) -> some View {
+        let shown = CarrierCatalog.shared.info(for: parcel.displayedCarrier, language: language).latinName != nil
+        return onAppear { LocalNameShown.count(parcel.id, shown) }
+            .onChange(of: shown) { _, now in LocalNameShown.count(parcel.id, now) }
     }
 
     /// Counts a parcel's page saying what is known of one no carrier has scanned (`NotScannedShown`): once a day for each

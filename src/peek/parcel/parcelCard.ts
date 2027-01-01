@@ -159,7 +159,7 @@ export function cardNotes(view: ParcelLinkView, card: ParcelCard, { checking, pr
     // A delivery its carrier writes on a schedule, or wrote in advance and its site now shows: those are estimates, and
     // the seller or the carrier is who to ask. A return the carrier still scans on its way back stays returned, and Peek
     // keeps following it.
-    !flagSaysWritten && (writtenStep || writtenOnly) ? writtenAheadLine(parcel, t) : null,
+    !flagSaysWritten && (writtenStep || writtenOnly) ? writtenAheadLine(parcel, t, locale) : null,
     // Once Peek stopped checking it on its own, the card's flag says so too.
     !flagSaysWritten && writtenStep && parcel.checksStoppedAt ? t('detail.checksStopped') : null,
     // On its way back, none of what a parcel on its way to its reader waits for.

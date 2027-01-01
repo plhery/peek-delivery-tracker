@@ -40,6 +40,7 @@ import { checkedAt } from './checkedAt';
 import { withCountryLine } from './countryLine';
 import { destinationPlace } from './destinationPlace';
 import { withPickupPlace } from './pickupPlace';
+import { countPointAhead } from './pointAhead';
 import { servedPlannedSteps, servedWrittenAhead, servedWrittenSteps, writtenDeliveryChecksStop } from './plannedSteps';
 import { PLACEHOLDER_NUMBER, placeholderNumber } from './trackingFailure';
 import { withReceivedBy } from './receivedBy';
@@ -850,7 +851,8 @@ function placeLenders(row: JsonObject, copyScans: ReadonlyMap<string, ReadonlySe
  * gazetteer finds, such as an office, takes the place of a left-out copy of it (`placeLenders`). A placeholder
  * number's parcel is served without what was stored from it (`withoutPlaceholderAnswers`). A parcel that waits at a
  * pickup point is placed in the town of its address (pickupPlace.ts), unless the caller hides the point
- * (`pickupPlace: false`: a wrapped gift). The steps its carrier
+ * (`pickupPlace: false`: a wrapped gift), and one on its way to the point its carrier names counts as shown with it
+ * (pointAhead.ts) where the country line does. The steps its carrier
  * listed before they happen and that are still ahead are served apart from the scans, each with its place
  * (`planned_events`, plannedSteps.ts and `placedSteps`), and so is the carrier that writes the timeline in advance
  * (`written_ahead_by`, `servedWrittenAhead`), with the steps it wrote whose time has passed (`written_ahead_events`,
@@ -919,6 +921,7 @@ export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, de
   const ai = marked || back || !withPeekAi || ahead || planned.some((step) => DELIVERY_STEPS.has(String(step.stage))) ? null
     : peekAi(row, request ? { ...served, delivery_request: request as unknown as JsonObject } : served, withPeekAi !== 'uncounted');
   const town = withDestination && !back ? destinationPlace(row, served) : null;
+  if (line === true && !marked && !back && !sentBack) countPointAhead(served, answered.current_stage);
   // Last: a round's clock and an estimate read where the carrier's own words put a scan.
   const drawn = line && !back && !sentBack ? withCountryLine(row, served, shown, line !== 'uncounted') : served;
   if (!planned.length && !ahead && !outage && !refusal && !passed && !round && !toPoint && !lastDay && !waiting && !hours && !request && !back && !sentBack && !why && !needed && !pickupAsk && !refusedPostcode && !ai && !town) return drawn;

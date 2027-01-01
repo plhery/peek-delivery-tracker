@@ -13615,6 +13615,70 @@
       }
     },
     {
+      "type": "timeseries",
+      "id": 1990,
+      "title": "Parcels on their way shown with their pickup point, per day, by carrier",
+      "description": "Parcels Peek sent to an app or a parcel's link, while still on their way, with the pickup point their carrier says they go to, each once a day (from midnight UTC). The page names the point in its details, a line without a button, so nothing counts as used. The directions to it, offered once the parcel waits there, are in Umami: parcel-pickup-directions. From pickup_point_ahead_served_total.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${prometheus}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 873,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "A",
+          "expr": "sum by (carrier) (increase(pickup_point_ahead_served_total[1d] offset -1d))",
+          "legendFormat": "{{carrier}}",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "spanNulls": true,
+            "axisSoftMin": 0,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            },
+            "barAlignment": 1
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "interval": "1d"
+    },
+    {
       "type": "table",
       "id": 190,
       "title": "Waiting at the pickup point for three weeks: shown and what readers did next, per week",
@@ -13625,7 +13689,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 873,
+        "y": 881,
         "w": 24,
         "h": 8
       },
@@ -13715,7 +13779,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 881,
+        "y": 889,
         "w": 24,
         "h": 8
       },
@@ -13821,7 +13885,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 889,
+        "y": 897,
         "w": 24,
         "h": 8
       },
@@ -13879,7 +13943,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 897,
+        "y": 905,
         "w": 24,
         "h": 8
       },
@@ -13969,7 +14033,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 905,
+        "y": 913,
         "w": 24,
         "h": 8
       },
@@ -14033,7 +14097,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 913,
+        "y": 921,
         "w": 24,
         "h": 8
       },
@@ -14119,7 +14183,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 921,
+        "y": 929,
         "w": 24,
         "h": 1
       },
@@ -14136,7 +14200,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 922,
+        "y": 930,
         "w": 24,
         "h": 4
       },
@@ -14248,7 +14312,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 926,
+        "y": 934,
         "w": 12,
         "h": 8
       },
@@ -14369,7 +14433,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 926,
+        "y": 934,
         "w": 12,
         "h": 8
       },
@@ -14445,7 +14509,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 934,
+        "y": 942,
         "w": 12,
         "h": 8
       },
@@ -14536,7 +14600,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 934,
+        "y": 942,
         "w": 12,
         "h": 8
       },
@@ -14627,7 +14691,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 942,
+        "y": 950,
         "w": 24,
         "h": 8
       },
@@ -14681,7 +14745,7 @@
       "collapsed": true,
       "gridPos": {
         "x": 0,
-        "y": 950,
+        "y": 958,
         "w": 24,
         "h": 1
       },

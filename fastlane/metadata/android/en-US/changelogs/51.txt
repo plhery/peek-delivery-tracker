@@ -1,0 +1,5 @@
+The Parcels widget is now easier to read when it’s narrow and tall. On Android 12, archived parcels no longer stay in it.
+When you travel, notifications and emails switch to local time once you open Peek there.
+Tracking numbers copied with long dashes, quotes or a bullet are now read correctly.
+When you import from a shop, its Google, Facebook or Apple sign-in now opens in Peek.
+Peek now says why a parcel goes back to the sender, if the carrier gave a reason.

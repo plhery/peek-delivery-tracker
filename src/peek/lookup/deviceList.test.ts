@@ -239,6 +239,31 @@ describe('watchDeviceParcels', () => {
     stop();
   });
 
+  it('reads a few parcels at once, in the list’s order, and begins no other after one that fails', async () => {
+    const ids = ['a', 'b', 'c', 'd', 'e', 'f', 'g'].map((letter) => `q7Qm2xHd9R3${letter}`);
+    for (const id of ids) rememberParcel({ id, key: OWNER_KEY, view: testView({ id }), now: Date.now() - HOUR });
+    const answers = new Map<string, { answer: (view: unknown) => void; fail: (error: unknown) => void }>();
+    mocks.read.mockImplementation((id: string) => new Promise((answer, fail) => { answers.set(id, { answer, fail }); }));
+    const stop = watchDeviceParcels(() => ids.map(recentFor).filter((recent) => recent !== null));
+    onTestFinished(stop);
+    await pass(0);
+    expect([...answers.keys()]).toEqual(ids.slice(0, 4));
+    // The next begins as soon as one has answered, whichever that is, and each answer shows as it comes.
+    answers.get(ids[2]!)!.answer(testView({ id: ids[2]!, stages: ['registered', 'in_transit', 'out_for_delivery'] }));
+    await pass(0);
+    expect([...answers.keys()]).toEqual(ids.slice(0, 5));
+    expect(recentFor(ids[2]!)?.stage).toBe('out_for_delivery');
+    answers.get(ids[0]!)!.fail(new ParcelLinkError('server'));
+    answers.get(ids[1]!)!.answer(testView({ id: ids[1]!, stages: ['registered', 'in_transit', 'out_for_delivery'] }));
+    for (const id of [ids[3]!, ids[4]!]) answers.get(id)!.answer(testView({ id }));
+    await pass(0);
+    expect(answers.size).toBe(5);
+    expect(recentFor(ids[1]!)?.stage).toBe('out_for_delivery');
+    // The next round, a minute later, reads what this one left.
+    await pass(MINUTE);
+    expect(mocks.read.mock.calls.slice(5).map(([id]) => id)).toEqual([ids[0], ids[5], ids[6]]);
+  });
+
   it('keeps watching after a round that ran into trouble', async () => {
     rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView(), now: Date.now() - 60 * MINUTE });
     mocks.read.mockRejectedValueOnce(new ParcelLinkError('offline'));
@@ -413,6 +438,47 @@ describe('refreshDeviceParcelsNow', () => {
     const failed = expect(waited).rejects.toBeInstanceOf(RefreshTimeoutError);
     await pass(61_000);
     await failed;
+  });
+
+  it('goes on saying the server is down when a read beside the one that found so was answered', async () => {
+    const answers: (() => void)[] = [];
+    for (const id of [LINK_ID, OTHER_LINK_ID]) rememberParcel({ id, key: OWNER_KEY, view: testView({ id, stages: ['registered', 'in_transit'] }), now: Date.now() - 2 * HOUR });
+    mocks.read.mockImplementation((id: string) => id === LINK_ID
+      ? Promise.reject(new ParcelLinkError('server', { down: { planned: false, backAround: null } }))
+      : new Promise((resolve) => { answers.push(() => resolve(testView({ id }))); }));
+    const refresh = expect(refreshDeviceParcelsNow(listed())).rejects.toBeInstanceOf(ParcelLinkError);
+    await pass(0);
+    answers.shift()!();
+    await refresh;
+    expect(deviceListDown()).not.toBeNull();
+    forgetDeviceChecks();
+    expect(deviceListDown()).toBeNull();
+    const stop = watchDeviceParcels(listed);
+    onTestFinished(stop);
+    await pass(0);
+    answers.shift()!();
+    await pass(0);
+    expect(deviceListDown()).not.toBeNull();
+  });
+
+  it('waits for the checks of every parcel it asked about, and keeps what others answered beside one that failed', async () => {
+    const stages: Stage[] = ['registered', 'in_transit'];
+    for (const id of [LINK_ID, OTHER_LINK_ID, THIRD_LINK_ID]) rememberParcel({ id, key: OWNER_KEY, view: testView({ id, stages }), now: Date.now() });
+    mocks.read.mockImplementation(async (id: string, { advance }: { advance: boolean }) => ({ ...testView({ id, stages }), checkQueued: advance && id !== OTHER_LINK_ID }));
+    const landed = refreshDeviceParcelsNow(listed());
+    await pass(2_000);
+    await expect(landed).resolves.toBe(false);
+    expect(mocks.read.mock.calls.map(([id, { advance }]) => [id, advance])).toEqual([
+      [LINK_ID, true], [OTHER_LINK_ID, true], [THIRD_LINK_ID, true], [LINK_ID, false], [THIRD_LINK_ID, false],
+    ]);
+
+    const failed = new ParcelLinkError('server');
+    mocks.read.mockImplementation(async (id: string) => {
+      if (id === LINK_ID) throw failed;
+      return testView({ id, stages: [...stages, 'out_for_delivery'] });
+    });
+    await expect(refreshDeviceParcelsNow(listed())).rejects.toBe(failed);
+    expect(recentFor(OTHER_LINK_ID)?.stage).toBe('out_for_delivery');
   });
 
   it('stops at the first trouble, saying when the server is down for maintenance', async () => {

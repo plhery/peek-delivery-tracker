@@ -21,6 +21,8 @@ const FIRST_CHECK_MS = 2_000;
 const FIRST_CHECK_MAX_MS = 10_000;
 /** Otherwise a list in sight looks for stale parcels every minute. */
 const PASS_MS = 60_000;
+/** How many parcels a round reads at once. */
+const AT_ONCE = 4;
 /** When the list last asked about each parcel, so coming back to the door does not ask again. */
 const checkedAt = new Map<string, number>();
 /** Parcels a push told of news for: the next round reads them, fresh or not. */
@@ -85,8 +87,29 @@ export function leadParcel(recents: readonly RecentParcel[], now = Date.now()): 
 }
 
 /**
+ * Runs `read` for each parcel, in the list's order and a few at once. Once one says false or fails, no other begins;
+ * those on their way end first. Rejects with the first failure.
+ */
+async function readEach(recents: readonly RecentParcel[], read: (recent: RecentParcel) => Promise<boolean | void>): Promise<void> {
+  const failures: unknown[] = [];
+  let next = 0;
+  const reader = async () => {
+    while (next < recents.length) {
+      try {
+        if (await read(recents[next++]) === false) next = recents.length;
+      } catch (error) {
+        failures.push(error);
+        next = recents.length;
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: AT_ONCE }, reader));
+  if (failures.length) throw failures[0];
+}
+
+/**
  * Brings the device's parcels up to date, quietly: each stale one is read
- * through its link, one after the other; an archived one waits until it is
+ * through its link, a few at once; an archived one waits until it is
  * opened. A lookup of this device's own that
  * the server no longer has stays, no longer updated and never read again;
  * any other parcel it no longer has leaves the list. Any trouble ends the
@@ -99,28 +122,30 @@ export function leadParcel(recents: readonly RecentParcel[], now = Date.now()): 
  */
 export async function refreshDeviceParcels(recents: readonly RecentParcel[], signal: AbortSignal, now: () => number = Date.now): Promise<boolean> {
   let unanswered = false;
-  for (const recent of recents) {
-    if (signal.aborted || (typeof navigator !== 'undefined' && navigator.onLine === false)) return false;
-    if (recent.frozen || recent.archivedAt) continue;
+  let whole = true;
+  await readEach(recents, async (recent) => {
+    if (signal.aborted || (typeof navigator !== 'undefined' && navigator.onLine === false)) return whole = false;
+    if (recent.frozen || recent.archivedAt) return;
     const seen = Date.parse(recent.lastSeenAt) || 0;
     const settled = recent.stage && isFinal(recent.stage) && !recent.snapshot.parcel.returnHeld;
     const fresh = waiting(recent) ? WAITING_FRESH_MS : settled ? SETTLED_FRESH_MS : FRESH_MS;
     if (!pushed.has(recent.id) && now() - Math.max(seen, checkedAt.get(recent.id) ?? 0) < fresh) {
       unanswered ||= waiting(recent);
-      continue;
+      return;
     }
     try {
       // A parcel its reader marked as delivered is read without asking for a check.
       const read = await readParcelLink(recent.id, { key: recent.key, signal, ...recent.markedDeliveredAt ? { hidden: true } : {} });
-      if (signal.aborted) return false;
+      if (signal.aborted) return whole = false;
       checkedAt.set(recent.id, now());
       pushed.delete(recent.id);
       answeredAt = now();
-      setDown(null);
+      // One that ran into trouble beside it says more of the server now.
+      if (whole) setDown(null);
       // The answer is for the parcel as it was read: one forgotten meanwhile stays gone, and one a move gave its
       // owner key is not frozen by a read without it.
       const current = recentFor(recent.id);
-      if (!current || current.key !== recent.key) continue;
+      if (!current || current.key !== recent.key) return;
       if (read === 'unavailable') freezeRecent(recent.id);
       else {
         rememberParcel({ id: recent.id, view: read, now: seen || now() });
@@ -128,10 +153,10 @@ export async function refreshDeviceParcels(recents: readonly RecentParcel[], sig
       }
     } catch (error) {
       if (!signal.aborted && error instanceof ParcelLinkError && error.down) noteDown(error.down);
-      return false;
+      return whole = false;
     }
-  }
-  return unanswered;
+  });
+  return whole && unanswered;
 }
 
 /** How long the list's refresh waits for the checks it brought forward, reading again after 2 s, then more slowly. */
@@ -147,7 +172,7 @@ const wait = (milliseconds: number, signal: AbortSignal) => new Promise<void>((r
 
 /**
  * The list's refresh, pulled or from its button: each parcel still on its way, archived and no longer updated ones
- * aside, is read at once, one after the other. With its owner key the read asks for a check before it is due
+ * aside, is read at once, a few side by side. With its owner key the read asks for a check before it is due
  * (`refresh=true`), which the server allows every 2 minutes per parcel, 10 times a minute per client and as often as
  * the carrier lets it, and otherwise reads as it is; someone the link was shared with reads it as it is. A parcel whose
  * check is on its way is read again until it lands. Resolves whether a parcel got a new scan, a last day to collect or
@@ -156,12 +181,14 @@ const wait = (milliseconds: number, signal: AbortSignal) => new Promise<void>((r
  */
 export async function refreshDeviceParcelsNow(recents: readonly RecentParcel[], signal: AbortSignal = new AbortController().signal): Promise<boolean> {
   let news = false;
+  let trouble = false;
   // Reads one parcel; says whether its check is still on its way.
   const read = async (recent: RecentParcel, advance: boolean): Promise<boolean> => {
     let answer: Awaited<ReturnType<typeof readParcelLink>>;
     try {
       answer = await readParcelLink(recent.id, { key: recent.key, signal, advance });
     } catch (error) {
+      trouble = true;
       if (!signal.aborted && error instanceof ParcelLinkError && error.down) noteDown(error.down);
       throw error;
     }
@@ -169,7 +196,7 @@ export async function refreshDeviceParcelsNow(recents: readonly RecentParcel[], 
     checkedAt.set(recent.id, Date.now());
     pushed.delete(recent.id);
     answeredAt = Date.now();
-    setDown(null);
+    if (!trouble) setDown(null);
     const current = recentFor(recent.id);
     if (!current || current.key !== recent.key) return false;
     if (answer === 'unavailable') {
@@ -183,15 +210,18 @@ export async function refreshDeviceParcelsNow(recents: readonly RecentParcel[], 
   };
   const due = recents.filter((recent) => !recent.frozen && !recent.archivedAt
     && !(recent.stage && isFinal(recent.stage) && !recent.snapshot.parcel.returnHeld));
-  let queued: RecentParcel[] = [];
-  for (const recent of due) if (await read(recent, true)) queued.push(recent);
+  /** Reads these; gives those whose check is still on its way. */
+  const readAll = async (these: readonly RecentParcel[], advance: boolean): Promise<RecentParcel[]> => {
+    const still = new Set<RecentParcel>();
+    await readEach(these, async (recent) => { if (await read(recent, advance)) still.add(recent); });
+    return these.filter((recent) => still.has(recent));
+  };
+  let queued = await readAll(due, true);
   const deadline = Date.now() + REFRESH_WAIT_MS;
   for (let waits = 0; queued.length; waits += 1) {
     if (Date.now() >= deadline) throw new RefreshTimeoutError();
     await wait(Math.min(FIRST_CHECK_MAX_MS, FIRST_CHECK_MS * 1.5 ** waits, Math.max(0, deadline - Date.now())), signal);
-    const still: RecentParcel[] = [];
-    for (const recent of queued) if (await read(recent, false)) still.push(recent);
-    queued = still;
+    queued = await readAll(queued, false);
   }
   return news;
 }

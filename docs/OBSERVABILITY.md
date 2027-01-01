@@ -1277,8 +1277,11 @@ provider failure in an `AggregateError` so every cause is visible.
   [ARCHITECTURE.md](ARCHITECTURE.md)), so a dispatch with failed deliveries is only logged.
   While every dispatch keeps failing some, it is reported 1, 2, 3, 4, 8, 16… dispatches after
   the first. A UnifiedPush distributor's own failure (5xx, as ntfy's 507 while the phone's app
-  is not connected) is that phone's: it is logged and counted, and never reported. A channel that cannot dispatch at all is reported at once, and so is a dispatch
-  that could not take or keep its lease (`WorkerLeaseLost`).
+  is not connected, or 401 and 403, as an ntfy that lets nobody write to the phone) is that
+  phone's: it is logged and counted, and never reported. A 403 of Peek's relay is this server's
+  signature, and counts. A channel that cannot dispatch at all
+  is reported at once, and so is a dispatch that could not take or keep its lease
+  (`WorkerLeaseLost`).
 - **Input requirements**: requests for a postcode or other tracking input stay in logs
   and breadcrumbs without opening Sentry issues. Each lookup made with a postcode the
   owner supplied for a provider logs `provider_input_lookup` with its result.

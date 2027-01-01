@@ -177,6 +177,25 @@ describe('an account\'s notices to a UnifiedPush device', () => {
     expect(delivered).not.toHaveBeenCalled();
   });
 
+  it.each([[401, true], [403, true], [502, true], [400, false], [413, false], [429, false]])(
+    'count a refusal with %i as the phone\'s own host\'s: %s', async (status, own) => {
+      // An ntfy that lets nobody write answers 403 each time; a message too large or too many of them are this server's.
+      post.mockResolvedValue(status);
+      const summary = await service.dispatch();
+      expect(summary).toMatchObject({ attempted: 1, failed: 1 });
+      expect(summary.distributorFailed).toBe(own ? 1 : undefined);
+    });
+
+  it('count a 403 of Peek\'s relay as this server\'s: its answer to a wrong signature', async () => {
+    vi.mocked(client.listPendingNativePushNotifications).mockResolvedValue([{ ...row, endpoint: 'https://peek.example/api/public/relay/fsynthetic' }]);
+    post.mockResolvedValue(403);
+    expect(await service.dispatch()).toEqual({ attempted: 1, sent: 0, failed: 1, expired: 0 });
+    // The relay that cannot reach the app's push service now is its own matter.
+    clock += 60_000;
+    post.mockResolvedValue(503);
+    expect(await service.dispatch()).toMatchObject({ failed: 1, distributorFailed: 1 });
+  });
+
   it('put the device away once its distributor refused them for a quarter of an hour while the oldest waited half a day', async () => {
     const update = vi.mocked(client.updateNativePushDevice);
     clock = Date.parse('2026-10-03T00:29:00Z');
@@ -249,11 +268,6 @@ describe('an account\'s notices to a UnifiedPush device', () => {
     expect(client.updateNativePushDevice).toHaveBeenLastCalledWith('device-1', expect.objectContaining({
       retry_failures: 1, retry_at: new Date(clock + 60_000).toISOString(),
     }), endpoint);
-  });
-
-  it('count a refusal of the server, as of its VAPID signature, as a failure of its own', async () => {
-    post.mockResolvedValue(403);
-    expect(await service.dispatch()).toEqual({ attempted: 1, sent: 0, failed: 1, expired: 0 });
   });
 
   it('go out once the distributor takes them, and the next refusal waits a minute again', async () => {

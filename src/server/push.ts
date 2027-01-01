@@ -600,8 +600,8 @@ export interface PushSummary {
   /** What each channel that dispatched sent: the composite's count, by the channel names its logs use. */
   sentByChannel?: Partial<Record<PushChannel, number>>;
   /**
-   * The failed sends a UnifiedPush distributor answered with its own failure (5xx: its outage, or ntfy's 507 while the
-   * phone's app is not connected), counted in `failed` too. The phone chose that host: they say nothing of this server.
+   * The failed sends that are a UnifiedPush distributor's own (`distributorsOwn`), counted in `failed` too. The phone
+   * chose that host: they say nothing of this server.
    */
   distributorFailed?: number;
 }
@@ -2231,7 +2231,7 @@ abstract class AppPushNotificationService {
             const wait = Math.min(UNIFIEDPUSH_RETRY_MAX_MS, UNIFIEDPUSH_RETRY_MS * 2 ** Math.min(failures - 1, 10));
             const since = known ? known.since : subscribed.get(deviceId);
             this.#retries.set(deviceId, { failures, at: this.now() * 1_000 + wait, ...since ? { since } : {} });
-            if (error instanceof UnifiedPushError && error.statusCode >= 500) {
+            if (error instanceof UnifiedPushError && distributorsOwn(error.statusCode, asked[0]!)) {
               summary.distributorFailed = (summary.distributorFailed ?? 0) + 1;
             }
             const waiting = this.now() * 1_000 - Date.parse(stringField(events[0]!, 'event_created_at'));
@@ -2472,6 +2472,17 @@ export class UnifiedPushError extends Error {
     this.name = 'UnifiedPushError';
     this.reason = statusCode === 413 ? 'payload_too_large' : '';
   }
+}
+
+/**
+ * Whether a UnifiedPush host's answer is its own matter, not this server's: its outage or ntfy's 507 while the phone's
+ * app is not connected (5xx), or its refusal to take anybody's message for the phone (401 and 403, as an ntfy of the
+ * reader's own that lets nobody write without an account). A wrong signature of this server's would be refused the same
+ * way, but the browsers' push services refuse it too, and those count. Peek's relay answers 403 to a wrong
+ * signature, and a server of one's own may have no browser to show it: there it counts.
+ */
+function distributorsOwn(statusCode: number, endpoint: string): boolean {
+  return statusCode >= 500 || ((statusCode === 401 || statusCode === 403) && !endpoint.includes('/api/public/relay/'));
 }
 
 /**

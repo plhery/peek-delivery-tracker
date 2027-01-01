@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The icon's eyes as AppIcon.png draws them: PeekMarkArtwork's whites, pupils and catchlights in its 512-unit frame,
-     without the tile. The frame fills the 72 dp of the 108 dp canvas that the launcher's mask shows, so the eyes take
+<!-- The icon's eyes as the iPhone's icon draws them: PeekMarkArtwork's whites, pupils and catchlights in its 512-unit
+     frame, without the tile. The frame fills the 72 dp of the 108 dp canvas that the launcher's mask shows, so the eyes take
      the share of the icon they take on the iPhone, well inside the 66 dp every mask keeps. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"

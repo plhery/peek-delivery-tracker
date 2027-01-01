@@ -1,6 +1,7 @@
 {
   "size": 512,
   "tile": { "fill": "#f3cf48", "radius": 116 },
+  "dark": { "tile": "#191612", "whites": "#f3cf48" },
   "shapes": [
     { "tag": "ellipse", "cx": 190, "cy": 262, "rx": 70, "ry": 77, "fill": "#fffaf0" },
     { "tag": "ellipse", "cx": 322, "cy": 262, "rx": 70, "ry": 77, "fill": "#fffaf0" },

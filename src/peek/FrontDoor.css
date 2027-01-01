@@ -322,3 +322,17 @@ html[data-door-wait] .door-hint { visibility: hidden; }
   .door[data-view=device] .door-action { left: 16px; right: 16px; }
   .door[data-view=device] .door-action::before { inset-inline: -16px; }
 }
+/* On a zoomed phone (AppFrame.css) the header's controls take a second line, the one big button pastes, and its words wrap. */
+@media (max-width: 300px) {
+  .door-header { flex-wrap: wrap; gap: 4px; padding: 8px 4px; }
+  .door-header .peek-lockup__tagline { display: none; }
+  .door-header__actions { gap: 4px; margin-inline-start: auto; }
+  .door-settings { margin-inline: 0; }
+  .door-body h1, .door[data-view=device] .door-body h1 { font-size: 29px; letter-spacing: -1.1px; }
+  .door[data-view=first] .door-entry { grid-template-columns: minmax(0, 1fr); }
+  .door[data-view=first] .door-paste { display: none; }
+  .door-action .button { padding-inline: 12px; white-space: normal; }
+}
+@media (max-width: 240px) {
+  .door-pill > svg { display: none; }
+}

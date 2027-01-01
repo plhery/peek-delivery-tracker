@@ -84,6 +84,12 @@
   .landing-journey__map { height: 250px; }
   .landing-journey__text strong { font-size: 24px; }
 }
+/* On a zoomed phone (AppFrame.css) the update's time goes under the carrier's name, and the longest status still fits. */
+@media (max-width: 300px) {
+  .landing-journey__top { flex-wrap: wrap; gap: 4px 12px; }
+  .landing-journey__live { white-space: normal; }
+  .landing-journey__text strong { font-size: 20px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .landing-journey .landing-journey__canvas, .landing-journey__card[data-scan="0"] .landing-journey__canvas svg, .landing-journey__live[data-pulse] i::before, .landing-ping[data-on],
   .landing-stack > [data-on] > .landing-journey__ai > :is(i, .peek-ai-phrase) { animation: none; }

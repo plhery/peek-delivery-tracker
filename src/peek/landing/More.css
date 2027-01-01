@@ -125,6 +125,17 @@
   .landing-passport { flex-direction: column; padding-inline-start: 0; }
   .landing-passport__stamps { padding-inline-start: 46px; }
 }
+/* On a zoomed phone (AppFrame.css) the longest word no longer sets the column's width, and the apps stand one under the other. */
+@media (max-width: 300px) {
+  .landing-more__rest, .landing-more__next, .landing-more__lead { grid-template-columns: minmax(0, 1fr); }
+  .landing-more__lead .button { white-space: normal; }
+  .landing-apps__buttons { display: grid; }
+  .landing-apps__buttons .button { min-width: 0; white-space: normal; }
+  .landing-passport__cover.passport-cover { width: min(100%, 230px); padding: 16px; }
+}
+@media (max-width: 240px) {
+  .landing-passport__stamps { padding-inline-start: 0; }
+}
 @media (prefers-reduced-motion: reduce) {
   .landing-phone[data-rise=go], .landing-list .parcel-card, .landing-list [data-pip] svg, .landing-stamp--new[data-landed] { animation: none; }
 }

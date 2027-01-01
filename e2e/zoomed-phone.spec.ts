@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { fits } from './peek';
+import { fits, track } from './peek';
 
 // Peek's sizes are in px, so a reader who enlarges a page narrows it: a phone of 390 px leaves it these widths.
 const ZOOMS = [['150 %', 260], ['175 %', 223], ['200 %', 195]] as const;
@@ -66,9 +66,31 @@ test('keeps a parcel link’s page inside an enlarged screen, down to its way to
   }
 });
 
-// The longest way out of the demo, and the longest heading of the parcels a reader brings along.
-for (const locale of ['pt-PT', 'de-DE']) test.describe(locale, () => {
+// The longest way out of the demo, the longest heading of the parcels a reader brings along, and the longest button of the front page.
+for (const [locale, words] of [['pt-PT', { field: 'Número ou ligação de seguimento', track: 'Seguir' }], ['de-DE', { field: 'Sendungsnummer oder Link', track: 'Verfolgen' }]] as const) test.describe(locale, () => {
   test.use({ locale });
+  test('keeps the front page inside an enlarged screen, on a first visit and with parcels of the device', async ({ page }) => {
+    for (const [zoom, width] of ZOOMS) {
+      await page.setViewportSize({ width, height: 700 });
+      await page.goto('/');
+      await expect(page.locator('.door-action__paste')).toBeVisible();
+      for (const control of ['.door-signin', '.door-field', '.door-action__paste', '.landing-more__lead .button', '.landing-passport__cover']) expect(await inside(page, control), `${control} at ${zoom}`).toBe(true);
+      expect(await page.locator('.landing-apps__buttons .button').evaluateAll((buttons) => buttons.every((button) => button.scrollWidth <= button.clientWidth)), `the apps at ${zoom}`).toBe(true);
+      expect(await broken(page, '.door-body h1, .door-action__paste, .landing-journey__text strong'), `a first visit at ${zoom}`).toEqual([]);
+    }
+    await page.setViewportSize({ width: 390, height: 700 });
+    await track(page, 'DEMOGLS20260001', words);
+    await track(page, 'DEMOCHOC20260001', words);
+    for (const [zoom, width] of ZOOMS) {
+      await page.setViewportSize({ width, height: 700 });
+      await page.goto('/');
+      await expect(page.locator('.door-device [data-parcel-link]')).toHaveCount(2);
+      for (const control of ['.door-signin', '.door-paste', '.door-device__forget', '.door-nextup__fresh']) expect(await inside(page, control), `${control} at ${zoom}`).toBe(true);
+      expect(await broken(page, '.door-parcel strong, .door-nextup__text strong'), `the device’s parcels at ${zoom}`).toEqual([]);
+      await page.locator('.door-device__forget').click();
+      for (const control of ['.door-device__cancel', '.door-device__confirm']) expect(await inside(page, control), `${control} at ${zoom}`).toBe(true);
+    }
+  });
   test('keeps the demo’s banner and the parcels brought along inside an enlarged screen', async ({ page }) => {
     await page.addInitScript(() => {
       const at = (hours: number) => new Date(Date.now() - hours * 3_600_000).toISOString();

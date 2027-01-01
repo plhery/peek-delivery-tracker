@@ -11,3 +11,8 @@
 .add-ways__links a { min-height: 40px; }
 /* Settings' Import from shops opens the same links under its row, inside the row's box. */
 .settings-box > .settings-shop-apps { flex-wrap: wrap; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
+/* On a zoomed phone (AppFrame.css) a chip's tag goes under its name. */
+@media (max-width: 300px) {
+  .add-ways { grid-template-columns: minmax(0, 1fr); }
+  .add-ways__chip { flex-wrap: wrap; justify-content: center; gap: 2px 6px; max-width: 100%; }
+}

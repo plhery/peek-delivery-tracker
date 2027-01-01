@@ -173,3 +173,14 @@
 @media (max-width: 360px) {
   .door-number { gap: 10px; padding-inline: 12px; }
 }
+/* On a zoomed phone (AppFrame.css) the list's buttons go under its heading, and a card's words take the room of its small
+   route, which is not drawn there (ParcelMap.css). */
+@media (max-width: 300px) {
+  .door-device__heading { flex-wrap: wrap; gap: 0 12px; }
+  .door-device__tools { margin-inline-start: auto; }
+  .door-device__question div { flex-wrap: wrap; justify-content: flex-end; }
+  .door-parcel--route > :is(strong, .parcel-card__sender, .door-parcel__state, .parcel-card__notice) { max-width: none; }
+  .door-nextup__top { flex-wrap: wrap; gap: 0 12px; }
+  .door-nextup__fresh { white-space: normal; }
+  .door-nextup__text strong { font-size: 24px; }
+}

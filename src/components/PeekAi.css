@@ -71,3 +71,8 @@
 /* Its switch in Settings. */
 .settings-peek-ai { display: inline-flex; align-items: center; gap: 5px; }
 .settings-peek-ai .peek-ai-sparkle { width: 12px; height: 12px; }
+/* On a zoomed phone (AppFrame.css) the hours take a second row. */
+@media (max-width: 300px) {
+  .peek-ai-strip__cells { grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(40px, 1fr)); }
+  .peek-ai-strip__key > span { flex-wrap: wrap; }
+}

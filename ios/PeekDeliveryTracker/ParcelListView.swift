@@ -116,11 +116,13 @@ struct ParcelListView: View {
                     .environment(\.marksNewUpdates, store.markNewUpdates)
                     .environment(\.showsPeekAi, store.showPeekAi)
                     .environment(\.parcelChecks, store.parcelChecks)
+                    .sharingTabBarRoom()
             }
 
             Tab(ExperimentalCopy(localizer: localizer).passport, systemImage: "book.closed.fill", value: 1) {
                 PassportView(isSelected: selection == 1)
                     .environment(\.keyboardInFront, inFront(1))
+                    .sharingTabBarRoom()
             }
             // An empty badge is the system's dot, where the passport's own cannot stand.
             .badge(passportDot && !tabDotPlaced ? Text("") : nil)
@@ -131,6 +133,7 @@ struct ParcelListView: View {
                     if session.isGuest { FriendsSignedOutView(isSelected: selection == 2) } else { FriendsView(isSelected: selection == 2) }
                 }
                     .environment(\.keyboardInFront, inFront(2))
+                    .sharingTabBarRoom()
             }
         }
         .background(PassportTabDot(title: ExperimentalCopy(localizer: localizer).passport, shows: passportDot,
@@ -199,6 +202,47 @@ private struct FirstOpenPresence: Equatable {
     let empty: Bool
     let adding: Bool
 }
+
+private extension View {
+    /// On an iPad, a page with a bar of its own shares the top of the window with the tab bar. The tab bar looks for such
+    /// a page only when another tab is chosen or its own safe area changes: that happens at a launch, but not for tabs
+    /// that come later, as after the sign-in page, whose page stood a bar's height too low. This has it look again as the
+    /// page is first laid out, before it is drawn.
+    @ViewBuilder func sharingTabBarRoom() -> some View {
+        #if os(iOS)
+        background(TabBarRoom())
+        #else
+        self
+        #endif
+    }
+}
+
+#if os(iOS)
+private struct TabBarRoom: UIViewRepresentable {
+    func makeUIView(context: Context) -> Anchor { Anchor() }
+    func updateUIView(_ anchor: Anchor, context: Context) {}
+
+    final class Anchor: UIView {
+        private var asked = false
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            asked = false
+            setNeedsLayout()
+        }
+
+        override func layoutSubviews() {
+            super.layoutSubviews()
+            guard window != nil, !asked, traitCollection.userInterfaceIdiom == .pad else { return }
+            let above = sequence(first: self as UIResponder, next: \.next)
+            guard let tabs = above.lazy.compactMap({ $0 as? UITabBarController }).first else { return }
+            asked = true
+            tabs.additionalSafeAreaInsets.top += 1
+            tabs.additionalSafeAreaInsets.top -= 1
+        }
+    }
+}
+#endif
 
 struct DemoModeBar: View {
     @EnvironmentObject private var session: SessionStore
@@ -855,6 +899,9 @@ private struct DeliveryListView: View {
                 .navigationSplitViewStyle(.balanced)
                 #if os(macOS)
                 .toolbar { macAccountToolbar }
+                #else
+                // Its columns keep clear of the status bar themselves. Kept clear of it too, it left a white strip above.
+                .ignoresSafeArea(.container, edges: .top)
                 #endif
                 // A fold turns the window compact a moment before the stack takes over. Folded into one column
                 // on its way out, the split view would leave the parcel on the stack with no way back.

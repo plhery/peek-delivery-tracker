@@ -376,9 +376,10 @@ are virtual names, never real URLs.
   `store-app-open` as it is followed, `reason` the app (`iphone`, `android`, `fdroid`, `mac` or
   `windows`). The App Store links carry `ct=web-more` or `web-footer`, the Microsoft Store's
   `cid=web-landing` or `web-footer`.
-- **Donate** (web): the link in the foot of the landing and of the deliveries, `spot` `landing` or
-  `deliveries`, counts `donate-view` once per page load, after a second on screen, and `donate-open`
-  as it is followed. What PayPal receives is not counted.
+- **Donate** (web, Android): the link in the foot of the landing and of the deliveries, `spot` `landing`
+  or `deliveries`, counts `donate-view` once per page load or app launch, after a second on screen, and
+  `donate-open` as it is followed. What PayPal receives is not counted. The iPhone, iPad and Mac app has
+  none, nor has the landing at `/home`, which that app opens inside itself.
 - **Computer app** (web): on Windows, Linux and ChromeOS, which have no app of their own, the
   landing's apps card and Settings offer the web app, `spot` `landing` or `settings`. Each counts
   `computer-app-view` as it shows (the landing's once per page load, after a second on screen).

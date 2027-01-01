@@ -33,6 +33,7 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertContentDescriptionEquals
+import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.hasAnyAncestor
@@ -45,6 +46,7 @@ import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performScrollToKey
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTouchInput
@@ -666,6 +668,27 @@ class DeliveryListTest {
         assertFalse("No Custom Tab", started.hasExtra(CustomTabsIntent.EXTRA_SESSION))
     }
 
+    /** The link to donate counts once as shown, after a second on screen, however often the foot comes back, and each time it is followed. */
+    @Test
+    fun theLinkToDonateCountsAsShownOnceAndAsFollowed() {
+        fun counted() = source.actions.zip(source.spots).filter { (name, _) -> name.startsWith("donate") }
+        show(width = 380.dp)
+        compose.mainClock.autoAdvance = false
+        compose.onNodeWithTag(PARCEL_LIST).performScrollToKey("foot")
+        compose.mainClock.advanceTimeBy(500)
+        assertEquals(emptyList<Pair<String, String?>>(), counted())
+        compose.mainClock.advanceTimeBy(1_500)
+        assertEquals(listOf("donate-view" to "deliveries"), counted())
+        compose.onNodeWithTag(PARCEL_LIST).performScrollToIndex(0)
+        compose.mainClock.advanceTimeBy(500)
+        compose.onNodeWithTag("$FOOT.donate").assertIsNotDisplayed()
+        compose.onNodeWithTag(PARCEL_LIST).performScrollToKey("foot")
+        compose.mainClock.advanceTimeBy(2_000)
+        compose.onNodeWithTag("$FOOT.donate").performClick()
+        compose.mainClock.advanceTimeBy(500)
+        assertEquals(listOf("donate-view" to "deliveries", "donate-open" to "deliveries"), counted())
+    }
+
     /**
      * A-S23: the foot's links open inside the app, as the list's `SafariPage` sheet: a Custom Tab of the phone's
      * default browser (a made-up one the package manager lists), in the app's appearance.
@@ -693,7 +716,7 @@ class DeliveryListTest {
             appearance.set(AppAppearance.Dark)
             show(width = 600.dp)
             compose.onNodeWithTag(PARCEL_LIST).performScrollToKey("foot")
-            for ((id, url) in listOf("privacy" to "https://example.com/privacy", "source" to AppConfiguration.sourceUrl)) {
+            for ((id, url) in listOf("privacy" to "https://example.com/privacy", "source" to AppConfiguration.sourceUrl, "donate" to AppConfiguration.donateUrl)) {
                 compose.onNodeWithTag("$FOOT.$id").performClick()
                 compose.waitForIdle()
                 val started = shadowOf(app).nextStartedActivity

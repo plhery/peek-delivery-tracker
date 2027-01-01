@@ -458,6 +458,19 @@ internal class DeliveriesState(
     /** The query a search was last counted for, kept with the window so that a rotation doesn't count it again. */
     var countedQuery: String? by views.countedQuery
 
+    /** Whether the foot's link to donate was counted as shown, which it is once. */
+    private var donateCounted = false
+
+    /** The foot's link to donate is on screen. */
+    fun donateShown() {
+        if (donateCounted) return
+        donateCounted = true
+        source.action("donate-view", spot = DONATE_SPOT)
+    }
+
+    /** The foot's link to donate was followed. */
+    fun donateOpened() = source.action("donate-open", spot = DONATE_SPOT)
+
     /** The filters' button's bounds in the window, which their popover points at. */
     var filtersAnchor: Rect by mutableStateOf(Rect.Zero)
 
@@ -3485,6 +3498,9 @@ private class ShopPageUnopened : Exception()
 
 /** Where a link to a number on the site is counted shown and added from (`track-link-shown`, `track-link-add`): Add. */
 private const val TRACK_LINK_SPOT = "add"
+
+/** Where the link to donate is counted shown and followed (`donate-view`, `donate-open`): the foot of the deliveries. */
+private const val DONATE_SPOT = "deliveries"
 
 /** `revealParcelID`'s scroll, `smooth(duration: 0.35)`. */
 private const val REVEAL_DURATION = 0.35

@@ -95,6 +95,9 @@ data class AppConfiguration(
         /** Where Peek's code is published. */
         const val sourceUrl = "https://github.com/plhery/peek-delivery-tracker"
 
+        /** Where a reader who wants to can give to Peek's author. It unlocks nothing. */
+        const val donateUrl = "https://paypal.me/paullouis"
+
         /**
          * Swift's `current`: the configuration from the build's settings, under the iPhone app's Info.plist keys
          * (`SDTUseAPI`, `SDTAPIBaseURL`…), which the app supplies. A setting the build left unset (`$(…)`) is empty.

@@ -389,7 +389,10 @@ class ListFeedbackDeviceShots {
         val stood = standing()
         walk.shot("A-S23-foot")
         val browser = CustomTabsClient.getPackageName(compose.activity, null)
-        val links = listOf("home" to walk.source.homePageUrl, "privacy" to walk.source.privacyUrl, "source" to AppConfiguration.sourceUrl)
+        val links = listOf(
+            "home" to walk.source.homePageUrl, "privacy" to walk.source.privacyUrl, "source" to AppConfiguration.sourceUrl,
+            "donate" to AppConfiguration.donateUrl,
+        )
         for ((id, url) in links) {
             val asked = walk.asked().size
             walk.tap("$FOOT.$id")

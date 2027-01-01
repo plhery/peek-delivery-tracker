@@ -848,7 +848,7 @@ private fun ListItemContent(state: DeliveriesState, item: ListItem) {
         is ListItem.Archive -> ArchiveItem(state, item)
         is ListItem.Header -> SectionHeader(item.kind, item.count, item.change)
         is ListItem.SectionCard -> SectionCard(state, item)
-        is ListItem.Foot -> DeliveriesFoot(item.homePageUrl, item.privacyUrl)
+        is ListItem.Foot -> DeliveriesFoot(item.homePageUrl, item.privacyUrl, { state.listShown }, state::donateShown, state::donateOpened)
         is ListItem.ShopWait -> ShopWaitCard(state, item.wait)
         is ListItem.Order -> OrderCard(state, item.order)
         ListItem.DeviceAccount -> DeviceAccountRow(

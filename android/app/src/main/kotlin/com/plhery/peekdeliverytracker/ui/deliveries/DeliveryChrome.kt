@@ -38,6 +38,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import com.plhery.peekdeliverytracker.ui.theme.ControlHighlight
 import com.plhery.peekdeliverytracker.ui.theme.button
 import kotlin.math.roundToInt
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.withContext
@@ -64,6 +66,7 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -111,6 +114,7 @@ import androidx.compose.ui.layout.MeasureResult
 import androidx.compose.ui.layout.MeasureScope
 import androidx.compose.ui.layout.SubcomposeLayout
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onVisibilityChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalUriHandler
@@ -947,12 +951,19 @@ internal fun NoResults(state: DeliveriesState) {
 }
 
 /**
- * `DeliveriesFoot`: Peek's mark and name, then the site's landing, its privacy notice and the code, side by side where
- * they fit and one under the other otherwise. Each opens inside the app, as the list's `SafariPage` sheet
- * ([SitePage]).
+ * `DeliveriesFoot`: Peek's mark and name, then the site's landing, its privacy notice, the code and, on Android alone, a
+ * way to donate, side by side and over as many lines as they need. Each opens inside the app, as the list's `SafariPage`
+ * sheet ([SitePage]). [onDonateShown] once the last has been on screen for a second with the list shown ([listShown]) and
+ * nothing over the tabs, each time it comes back to it; [onDonate] as it is followed.
  */
 @Composable
-internal fun DeliveriesFoot(homePageUrl: String, privacyUrl: String) {
+internal fun DeliveriesFoot(
+    homePageUrl: String,
+    privacyUrl: String,
+    listShown: () -> Boolean,
+    onDonateShown: () -> Unit,
+    onDonate: () -> Unit,
+) {
     val colors = PeekTheme.colors
     val font = PeekTheme.type.caption
     val context = LocalContext.current
@@ -962,6 +973,18 @@ internal fun DeliveriesFoot(homePageUrl: String, privacyUrl: String) {
     val tagline = localized("native.tagline")
     val home = localized("app.homePage")
     val privacy = localized("auth.privacyLink")
+    val donate = localized("landing.footer.donate")
+    var donateOnScreen by remember { mutableStateOf(false) }
+    val covered by rememberUpdatedState(LocalTabsCovered.current)
+    val inList by rememberUpdatedState(listShown)
+    val donateShown by rememberUpdatedState(onDonateShown)
+    LaunchedEffect(Unit) {
+        snapshotFlow { donateOnScreen && inList() && !covered() }.collectLatest { shown ->
+            if (!shown) return@collectLatest
+            delay(1_000)
+            donateShown()
+        }
+    }
     Column(Modifier.fillMaxWidth().testTag(FOOT), horizontalAlignment = Alignment.CenterHorizontally) {
         Row(
             Modifier.heightIn(min = BUTTON_SIDE).semantics(mergeDescendants = true) {},
@@ -971,26 +994,29 @@ internal fun DeliveriesFoot(homePageUrl: String, privacyUrl: String) {
             PeekMark(18.dp)
             Text("$title · $tagline", Modifier.weight(1f, fill = false), color = colors.secondaryText, style = font, textAlign = TextAlign.Center)
         }
-        val links = @Composable {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(22.dp, Alignment.CenterHorizontally)) {
             FootLink(home, "home") { open(homePageUrl) }
             FootLink(privacy, "privacy") { open(privacyUrl) }
             FootLink("GitHub", "source") { open(AppConfiguration.sourceUrl) }
+            FootLink(
+                donate,
+                "donate",
+                Modifier.onVisibilityChanged(minFractionVisible = 0.5f) { donateOnScreen = it },
+            ) {
+                onDonate()
+                open(AppConfiguration.donateUrl)
+            }
         }
-        FirstThatFits(
-            Modifier,
-            { Row(horizontalArrangement = Arrangement.spacedBy(22.dp)) { links() } },
-            { Column(horizontalAlignment = Alignment.CenterHorizontally) { links() } },
-        )
     }
 }
 
 /** A quiet link, underlined in the tertiary label's grey, with a full-height touch target. */
 @Composable
-private fun FootLink(title: String, id: String, open: () -> Unit) {
+private fun FootLink(title: String, id: String, modifier: Modifier = Modifier, open: () -> Unit) {
     val colors = PeekTheme.colors
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
     Box(
-        Modifier
+        modifier
             .heightIn(min = BUTTON_SIDE)
             .testTag("$FOOT.$id")
             .button(interactionSource = null, indication = PlainPress, role = Role.Button, onClick = open),

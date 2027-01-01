@@ -364,10 +364,10 @@ class ListAccessDeviceTest {
 
     /**
      * A-AX13, A-AX20, A-AX16: the list's foot, found as deliveries.foot, reads the app's name and tagline as one stop,
-     * its mark adding nothing, then its three links, each one button found by its id and read by its words alone.
+     * its mark adding nothing, then its four links, each one button found by its id and read by its words alone.
      */
     @Test
-    fun theFootReadsItsNameOnceThenThreeLinksByTheirIds() {
+    fun theFootReadsItsNameOnceThenFourLinksByTheirIds() {
         walk.show(demo)
         walk.node(PARCEL_LIST).performScrollToKey("foot")
         walk.settle()
@@ -377,7 +377,11 @@ class ListAccessDeviceTest {
             "No stop of the foot reads \"$name\" alone\n${tree.dump(foot)}"
         }
         assertTrue("The foot's name is read as one", tree.oneElement(row))
-        for ((id, words) in listOf("home" to walk.text("app.homePage"), "privacy" to walk.text("auth.privacyLink"), "source" to "GitHub")) {
+        val links = listOf(
+            "home" to walk.text("app.homePage"), "privacy" to walk.text("auth.privacyLink"), "source" to "GitHub",
+            "donate" to walk.text("landing.footer.donate"),
+        )
+        for ((id, words) in links) {
             val link = foot.first { it.viewIdResourceName == "$FOOT.$id" }
             assertTrue(link.isButton)
             assertTrue("The $id link is read as one", tree.oneElement(link))

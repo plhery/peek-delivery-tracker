@@ -549,18 +549,24 @@ test('the landing has an address of its own, and the deliveries end on a foot th
   await expect(page.getByRole('heading', { level: 1, name: 'Where’s my parcel?' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Sign in', exact: true })).toBeEnabled();
   expect(await page.evaluate(() => document.documentElement.dataset.entry)).toBeUndefined();
+  // The apps open this address: it asks for no donation, which the landing at `/` and the deliveries link.
+  const donate = page.getByRole('contentinfo').getByRole('link', { name: 'Donate' });
+  await expect(page.getByRole('contentinfo').getByRole('link', { name: 'GitHub' })).toBeVisible();
+  await expect(donate).toHaveCount(0);
   await page.goto('/');
   await expect(page.locator('.demo-banner')).toBeVisible();
   const foot = page.locator('.app-foot');
   await foot.scrollIntoViewIfNeeded();
   await expect(foot).toContainText('Peek · Universal Parcel Tracker');
   await expect(foot.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy.html');
+  await expect(foot.getByRole('link', { name: 'Donate' })).toHaveAttribute('href', 'https://paypal.me/paullouis');
   // Without an account the landing is at `/`: the link leaves the demo for it.
   await foot.getByRole('link', { name: 'Home page' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Where’s my parcel?' })).toBeVisible();
   expect(path(page)).toBe('/');
   // The landing opens at its top, not as far down as the foot stood.
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(donate).toBeVisible();
 });
 
 test('the foot of the deliveries fits a 320 px phone in every language', async ({ page }) => {

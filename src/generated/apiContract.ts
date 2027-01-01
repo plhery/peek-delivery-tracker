@@ -471,6 +471,11 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^1ST\\d{11}$",
         "confidence": "low"
+      },
+      {
+        "pattern": "^3(?:7[89]|8\\d)\\d{7}$",
+        "confidence": "low",
+        "checksum": "mod7"
       }
     ],
     "aliases": [
@@ -3867,6 +3872,10 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       },
       {
+        "pattern": "^5I(?:VC|UP)\\d{10}$",
+        "confidence": "high"
+      },
+      {
         "pattern": "^JF\\d{11}$",
         "confidence": "high"
       },
@@ -5042,6 +5051,10 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
+        "pattern": "^OC\\d{8}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])\\d{4}$",
+        "confidence": "low"
+      },
+      {
         "pattern": "^311\\d{9}$",
         "confidence": "low",
         "preferred": true
@@ -5157,11 +5170,22 @@ export const CARRIER_CAPABILITIES = {
           "delhivery.com"
         ],
         "path": "^/track(?:-v2)?/package/([^/?#]+)/?$"
+      },
+      {
+        "domains": [
+          "track.delhivery.com"
+        ],
+        "path": "^/p/([^/?#]+)/?$"
       }
     ],
     "detectionRules": [
       {
         "pattern": "^[1-9]\\d{11,12}[0-6]$",
+        "confidence": "low",
+        "servedCountryLookupsOnly": true
+      },
+      {
+        "pattern": "^149\\d{12}[0-6]$",
         "confidence": "low",
         "servedCountryLookupsOnly": true
       }

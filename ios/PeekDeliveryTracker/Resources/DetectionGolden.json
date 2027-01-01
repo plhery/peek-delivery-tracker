@@ -28137,6 +28137,70 @@
     ]
   },
   {
+    "input": "1490000000000019",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl-ecommerce",
+      "tnt",
+      "xcargo"
+    ],
+    "asked": [
+      "tnt",
+      "dhl-ecommerce"
+    ]
+  },
+  {
+    "input": "1490711818486605",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl-ecommerce",
+      "delhivery",
+      "tnt",
+      "xcargo"
+    ],
+    "asked": [
+      "tnt",
+      "dhl-ecommerce"
+    ]
+  },
+  {
+    "input": "1490711860180882",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl-ecommerce",
+      "correos-express",
+      "canada-post",
+      "delhivery",
+      "tnt",
+      "evri-uk",
+      "xcargo"
+    ],
+    "asked": [
+      "correos-express",
+      "canada-post",
+      "tnt",
+      "dhl-ecommerce"
+    ]
+  },
+  {
+    "input": "1490843431871393",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl-ecommerce",
+      "delhivery",
+      "tnt",
+      "xcargo"
+    ],
+    "asked": [
+      "tnt",
+      "dhl-ecommerce"
+    ]
+  },
+  {
     "input": "149189307",
     "carrier": "unknown",
     "confidence": "low",
@@ -59168,6 +59232,61 @@
     "candidates": []
   },
   {
+    "input": "3799999991",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl-express",
+      "aliexpress",
+      "dhl",
+      "mondial-relay",
+      "relais-colis",
+      "estafeta",
+      "packeta",
+      "aramex",
+      "acs-courier",
+      "blue-express",
+      "bosta",
+      "box-now",
+      "dhl-ecommerce-es",
+      "dhl-freight",
+      "dpd-ie",
+      "dpd-uk",
+      "fukuyama",
+      "geniki-taxydromiki"
+    ],
+    "preferred": [
+      "dhl-express"
+    ],
+    "asked": [
+      "dhl-express",
+      "aramex",
+      "aliexpress",
+      "packeta"
+    ]
+  },
+  {
+    "input": "3799999992",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl",
+      "mondial-relay",
+      "relais-colis",
+      "estafeta",
+      "packeta",
+      "bosta",
+      "box-now",
+      "dhl-ecommerce-es",
+      "dhl-freight",
+      "dpd-ie",
+      "dpd-uk"
+    ],
+    "asked": [
+      "packeta"
+    ]
+  },
+  {
     "input": "37DDNQ",
     "carrier": "unknown",
     "confidence": "none",
@@ -59365,6 +59484,7 @@
     "confidence": "low",
     "candidates": [
       "dhl-express",
+      "aliexpress",
       "dhl",
       "mondial-relay",
       "relais-colis",
@@ -59388,6 +59508,7 @@
     "asked": [
       "dhl-express",
       "aramex",
+      "aliexpress",
       "packeta"
     ]
   },
@@ -75223,6 +75344,54 @@
     "asked": [
       "aramex-au",
       "aramex-nz"
+    ]
+  },
+  {
+    "input": "5IUP0321716698",
+    "carrier": "poste-italiane",
+    "confidence": "high",
+    "candidates": [
+      "poste-italiane"
+    ]
+  },
+  {
+    "input": "5IUP0341197359",
+    "carrier": "poste-italiane",
+    "confidence": "high",
+    "candidates": [
+      "poste-italiane"
+    ]
+  },
+  {
+    "input": "5IVC0047411924",
+    "carrier": "poste-italiane",
+    "confidence": "high",
+    "candidates": [
+      "poste-italiane"
+    ]
+  },
+  {
+    "input": "5IVC0050040791",
+    "carrier": "poste-italiane",
+    "confidence": "high",
+    "candidates": [
+      "poste-italiane"
+    ]
+  },
+  {
+    "input": "5IVC0051448075",
+    "carrier": "poste-italiane",
+    "confidence": "high",
+    "candidates": [
+      "poste-italiane"
+    ]
+  },
+  {
+    "input": "5IVC0053373837",
+    "carrier": "poste-italiane",
+    "confidence": "high",
+    "candidates": [
+      "poste-italiane"
     ]
   },
   {
@@ -136882,6 +137051,45 @@
   },
   {
     "input": "O2AgL1Jhi6",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
+    "input": "OC8000012607080004",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "four-px"
+    ],
+    "asked": [
+      "four-px"
+    ]
+  },
+  {
+    "input": "OC9117151805020007",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "four-px"
+    ],
+    "asked": [
+      "four-px"
+    ]
+  },
+  {
+    "input": "OC9410232111290036",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "four-px"
+    ],
+    "asked": [
+      "four-px"
+    ]
+  },
+  {
+    "input": "OC9999992613010001",
     "carrier": "unknown",
     "confidence": "none",
     "candidates": []

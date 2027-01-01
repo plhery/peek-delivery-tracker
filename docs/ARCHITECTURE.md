@@ -1289,8 +1289,10 @@ Key server modules:
   - A parcel added from a shop (`addedBy: shop`, `packages.shop_site`) is followed by its
     carrier when it has a carrier's number, by the server when it has a share link
     (`amazon-order`, `temu-order`), and otherwise by the phone, the only one that can read Amazon's own
-    deliveries. Amazon's shared page names the outside carrier that takes a package once it
-    ships (`delivery_carrier`) but never that carrier's number. While such a parcel is still
+    deliveries: the answer to the add says so at once (`sync_status: unsupported`), before its
+    first check, as the apps send what the page said on that word alone. Amazon's shared page
+    names the outside carrier that takes a package once it ships (`delivery_carrier`) but
+    never that carrier's number. While such a parcel is still
     to come, each read sends what its Track page said, opened again where it may have news
     (above; at each read for a shop other than Amazon), else as it was last read (counted,
     `shop-import-share-read`, by site), and until the server lists a delivery number for it,

@@ -15,7 +15,7 @@ import { queueFirstCheck } from './parcelsFromText';
 import { reviewDemoCarrier } from './reviewDemo';
 import { settleTypedSupportCases } from './reviewQueues';
 import { addedFromShop } from './shopImport/access';
-import { shopFollow } from './shopImport/served';
+import { addedShopParcel, shopFollow } from './shopImport/served';
 import { siteShop } from './shopImport/rules';
 import { clientInputs } from './suggestedInputs';
 import { SupabaseError } from './supabase';
@@ -112,5 +112,6 @@ export async function addAccountParcel(context: ApiContext, orderId?: string): P
   await settleTypedSupportCases(service, values.trackingNumber);
   const jobId = await queueFirstCheck(service, userId, String(parcel.id));
   const jobIds = jobId ? [jobId] : [];
-  return json({ package: await servedOwnParcel(client, parcel, clientInputs(context.request)), jobIds }, 201);
+  const added = shopSite ? addedShopParcel(parcel) : parcel;
+  return json({ package: await servedOwnParcel(client, added, clientInputs(context.request)), jobIds }, 201);
 }

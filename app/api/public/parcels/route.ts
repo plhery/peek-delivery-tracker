@@ -9,7 +9,7 @@ import { noteLookupApp } from '../../../../src/server/lookupApp';
 import { appPlatform } from '../../../../src/server/nativeVerification';
 import { addedFromShop } from '../../../../src/server/shopImport/access';
 import { siteShop } from '../../../../src/server/shopImport/rules';
-import { shopFollow } from '../../../../src/server/shopImport/served';
+import { addedShopParcel, shopFollow } from '../../../../src/server/shopImport/served';
 import { shopName } from '../../../../src/lib/shops';
 import { settleTypedSupportCases } from '../../../../src/server/reviewQueues';
 import { logOperationalEvent } from '../../../../src/server/observability';
@@ -100,7 +100,8 @@ async function lookUp(context: ApiContext, progress: { stage: LookupStage; parce
     // The first read of the link queues the check again.
     if (!(error instanceof SupabaseError)) throw error;
   }
-  return json({ ...publicParcelResponse(created, parcelAlerts(service), { inputs: clientInputs(context.request) }), key } satisfies ApiPublicLookupResponse, 201);
+  const added = shopSite ? { ...created, package: addedShopParcel(created.package) } : created;
+  return json({ ...publicParcelResponse(added, parcelAlerts(service), { inputs: clientInputs(context.request) }), key } satisfies ApiPublicLookupResponse, 201);
 }
 
 /**

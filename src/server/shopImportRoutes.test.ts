@@ -235,6 +235,22 @@ describe('Import from shops', () => {
       expect(vi.mocked(SupabaseServiceClient.prototype.markAddedBy).mock.calls[0]![2]).toMatchObject({ added_by: 'shop' });
     });
 
+    it('answers at once that only the phone follows Amazon\'s own delivery, before its first check says so, and a carrier\'s parcel as stored', async () => {
+      vi.spyOn(SupabaseServiceClient.prototype, 'markShopParcel').mockResolvedValue(undefined);
+      const waiting = { id: packageId, carrier_data: {}, tracking_events: [], sync_status: 'pending', sync_error: null, last_synced_at: null,
+        shop_site: 'amazon.fr', shop_read_at: null, shop_paused: null, shop_updates: null };
+      const said = async (trackingNumber: string, carrier: string) => {
+        vi.mocked(SupabaseUserClient.prototype.getPackage).mockResolvedValue({ ...waiting, tracking_number: trackingNumber, carrier });
+        const answer = await add({ trackingNumber, carrier, addedBy: 'shop', shopSite: 'amazon.fr' });
+        expect(answer.status).toBe(201);
+        return (await answer.json()).package.sync_status;
+      };
+      expect(await said(LOGISTICS, 'amazon-logistics')).toBe('unsupported');
+      expect(await said('1Z999AA10123456784', 'ups')).toBe('pending');
+      // Its first check is queued all the same: it stores what the answer said.
+      expect(SupabaseServiceClient.prototype.enqueueSyncJob).toHaveBeenCalledTimes(2);
+    });
+
     it('is refused from a site it doesn\'t list or that is paused, without its site, and for an account it isn\'t open to', async () => {
       expect((await add({ trackingNumber: LOGISTICS, addedBy: 'shop', shopSite: 'shop.example' })).status).toBe(400);
       vi.stubEnv('SHOP_IMPORT_PAUSED', 'amazon.es');

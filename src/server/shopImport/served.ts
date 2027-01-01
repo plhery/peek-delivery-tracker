@@ -27,6 +27,15 @@ export function shopFollow(parcel: { carrier?: unknown; tracking_number?: unknow
   return requiresAmazonAccount(carrier, String(parcel.tracking_number ?? '')) ? 'phone' : 'carrier';
 }
 
+/**
+ * The stored row of a parcel an app has just added from a shop, as the add answers it. One only the phone follows is
+ * `unsupported` from the start, which its first check stores a little later: the apps send what the shop's page said
+ * of a parcel only where the answer says so, and mark one that arrived as delivered by hand where it doesn't.
+ */
+export function addedShopParcel(row: JsonObject): JsonObject {
+  return shopFollow(row) === 'phone' ? { ...row, sync_status: 'unsupported', sync_error: null } : row;
+}
+
 /** A uuid made from a phone update's id, so the apps see the same id at each serving. */
 function updateUuid(id: string): string {
   const hex = createHash('sha256').update(id).digest('hex');

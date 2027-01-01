@@ -57,7 +57,8 @@ are virtual names, never real URLs.
   landing's foot is an action. A carrier's page counts the same way
   (`carriers/fr`, `carriers/fr/<id>`), under the language it is written in, including one
   with pages alone (`carriers/nl/<id>`), and so does the page on connecting an assistant
-  (`assistants/fr`).
+  (`assistants/fr`). The pages on the tracking API for shops are in English alone, and count as
+  `developers`, `developers/docs` and `developers/carriers`.
 - **Auth**: sign-in attempts and results, sign-out, demo entry/exit. In both apps a sign-in with
   Apple, Google or OIDC that the reader closes or declines on the provider's page ends with outcome `cancelled`,
   not `error`. In the iPhone, iPad and Mac app a failed

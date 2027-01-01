@@ -57,7 +57,8 @@ async function caller(request: NextRequest, store: ShopApiStore): Promise<{ cust
 
 function refusal(error: unknown): ShopApiError {
   if (error instanceof ShopApiError) return error;
-  if (error instanceof HttpError && error.status < 500) return new ShopApiError(error.status === 413 ? 413 : 400, 'invalid_body', `${error.message.replace(/\.$/, '')}.`);
+  if (error instanceof HttpError && error.status === 413) return new ShopApiError(413, 'too_large', `That was more than ${MOST_BODY / 1_024} KB. Send fewer parcels in one call.`);
+  if (error instanceof HttpError && error.status < 500) return new ShopApiError(400, 'invalid_body', `${error.message.replace(/\.$/, '')}.`);
   if (error instanceof SupabaseError || (error instanceof HttpError && error.status === 503)) {
     return new ShopApiError(503, 'unavailable', 'Peek can\'t answer right now. Try again in a minute.', { headers: { 'Retry-After': '30' }, cause: error });
   }

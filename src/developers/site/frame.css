@@ -1,0 +1,62 @@
+/* What the three public pages on the tracking API share: their head and foot, and the parts both the first page and the docs are made of. */
+.dev-page { --dev-width: 1148px; overflow-x: clip; }
+.dev-page--docs { --dev-width: 1228px; }
+.dev-page :is(h1, h2, h3, p, ul, ol, figure, fieldset) { margin: 0; }
+.dev-page :is(ul, ol) { padding: 0; list-style: none; }
+.dev-skip:focus { position: fixed; z-index: 200; top: 12px; left: 20px; padding: 12px 20px; border-radius: 12px; background: var(--yellow); color: var(--on-yellow); }
+
+.dev-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: min(100%, var(--dev-width)); min-height: 104px; margin: 0 auto; padding: 0 24px; }
+.dev-top .peek-lockup { min-height: 44px; text-decoration: none; }
+.dev-top nav { display: flex; align-items: center; gap: 6px; }
+.dev-top__links { display: flex; align-items: center; gap: 2px; }
+.dev-top__links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 12px; color: var(--ink-soft); font-size: 13px; font-weight: 500; text-decoration: none; }
+.dev-top__links a:is(:hover, [aria-current]) { color: var(--ink); }
+.dev-top__links a[aria-current] { font-weight: 650; }
+
+.dev-button--paper { min-height: 44px; padding: 0 16px; border-color: var(--line); border-radius: 12px; background: var(--paper); font-size: 13px; }
+.dev-button--ink { min-height: 48px; background: var(--ink); color: var(--canvas); }
+
+.dev-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 20px; margin-top: 72px; padding: 0 24px 56px; color: var(--ink-soft); font-size: 12px; }
+.dev-foot a { display: inline-flex; align-items: center; min-height: 44px; }
+.dev-foot__name { gap: 8px; text-decoration: none; }
+
+/* A text link, tall enough for a finger without moving the words around it. */
+.dev-link { position: relative; color: var(--ink); font-size: 14px; font-weight: 550; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.dev-link::after { content: ''; position: absolute; inset: 50% 0 auto; height: 44px; translate: 0 -50%; }
+.dev-page :not(pre) > code { padding: 2px 6px; border-radius: 7px; background: var(--control); color: var(--ink); font: 500 .9em ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+.dev-mark { padding: 1px 5px; border-radius: 6px; background: var(--yellow-soft); color: light-dark(#3d3000, #fff3cf); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* A white card that holds something, its line at the edge; a panel is one that stands by itself, with no line. */
+.dev-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: var(--paper); }
+.dev-panel { border-radius: 28px; background: var(--paper); box-shadow: var(--card-edge); }
+.dev-card__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 54px; padding: 0 10px 0 22px; border-bottom: 1px solid var(--line); }
+.dev-card__head h3 { font-size: 14px; font-weight: 650; letter-spacing: -.01em; }
+.dev-copy { position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 10px; border-radius: 10px; background: none; color: var(--ink-soft); font-size: 12px; font-weight: 550; white-space: nowrap; }
+.dev-copy::after { content: ''; position: absolute; inset: -5px 0; }
+.dev-copy:hover { background: var(--control); color: var(--ink); }
+.dev-copy svg { width: 14px; height: 14px; }
+.dev-address { min-width: 0; font: 500 12.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+.dev-address > span { color: var(--ink-soft); }
+.dev-signed { display: inline-flex; align-items: center; gap: 6px; padding-right: 10px; color: var(--ink-soft); font-size: 12px; font-weight: 550; }
+.dev-signed svg { width: 14px; height: 14px; }
+
+.dev-switch { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 16px; background: var(--dev-switch-ground, var(--control)); }
+.dev-switch button { position: relative; min-height: 40px; padding: 0 14px; border-radius: 12px; background: none; color: var(--ink-soft-on-tint); font-size: 13px; font-weight: 550; line-height: 1.2; }
+.dev-switch button::after { content: ''; position: absolute; inset: -2px 0; }
+.dev-switch button:hover { color: var(--ink); }
+.dev-switch button[aria-pressed=true] { background: var(--dev-switch-knob, var(--raised)); color: var(--ink); font-weight: 650; box-shadow: 0 1px 4px rgb(0 0 0 / 9%); }
+/* In the dark a ground brighter than the page would outshine what stands on it. */
+:root[data-appearance=dark] .dev-switch { --dev-switch-ground: var(--paper); --dev-switch-knob: var(--control); box-shadow: inset 0 0 0 1px var(--line); }
+@media (prefers-color-scheme: dark) {
+  :root[data-appearance=system] .dev-switch { --dev-switch-ground: var(--paper); --dev-switch-knob: var(--control); box-shadow: inset 0 0 0 1px var(--line); }
+}
+
+/* A carrier's truck on its own colours. */
+.dev-truck { display: inline-grid; flex: none; place-items: center; width: var(--dev-truck); height: var(--dev-truck); border-radius: 30%; background: light-dark(var(--carrier-surface-light), var(--carrier-surface-dark)); }
+.dev-truck .carrier-truck svg { width: calc(var(--dev-truck) * .62); height: auto; }
+
+@media (max-width: 700px) { .dev-top__links { display: none; } }
+@media (hover: none) { .dev-copy:hover { background: none; } }
+@media (forced-colors: active) {
+  .dev-switch button[aria-pressed=true] { outline: 2px solid Highlight; outline-offset: -3px; }
+}

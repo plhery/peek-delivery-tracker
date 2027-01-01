@@ -1,4 +1,4 @@
-import { useEffect, useState, type RefObject } from 'react';
+import { useEffect, useState, useSyncExternalStore, type RefObject } from 'react';
 
 /** Whether `share` of an element is within `margin` of the screen. Without a way to tell, it is not. */
 export function useInView(target: RefObject<Element | null>, margin: string, share: number, once: boolean): boolean {
@@ -23,4 +23,25 @@ export function useInView(target: RefObject<Element | null>, margin: string, sha
  */
 export function useNear(target: RefObject<Element | null>, margin = '600px'): boolean {
   return useInView(target, margin, 0, true);
+}
+
+const subscribeToTab = (notify: () => void) => {
+  document.addEventListener('visibilitychange', notify);
+  return () => document.removeEventListener('visibilitychange', notify);
+};
+const tabShown = () => document.visibilityState !== 'hidden';
+
+/** Whether the tab is the one being looked at. A page still on the server is not. */
+export function useTabShown(): boolean {
+  return useSyncExternalStore(subscribeToTab, tabShown, () => false);
+}
+
+/**
+ * Whether a loop may run: its element is on screen, in a tab someone is
+ * looking at. Off screen or in a background tab it is paused. `share` is how
+ * much of the element has to show: any of it, unless a sliver tells nothing.
+ */
+export function useLive(target: RefObject<Element | null>, share = 0): boolean {
+  const inView = useInView(target, '0px', share, false);
+  return useTabShown() && inView;
 }

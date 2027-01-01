@@ -89,12 +89,12 @@ export function TruckDefinitions({ id }: { id: string }) {
   </svg>;
 }
 
-function Truck({ decal, shared }: { decal: CarrierDecal; shared?: string }) {
+function Truck({ decal, shared, all = shared !== undefined }: { decal: CarrierDecal; shared?: string; all?: boolean }) {
   const { viewBox } = CARRIER_TRUCK;
   return <svg className="carrier-mark__truck" viewBox={`0 0 ${n(viewBox.width)} ${n(viewBox.height)}`} fill="none" aria-hidden="true">
     {shared ? <>
       <use href={`#${shared}-body`} />
-      <TruckDecals decal={decal} all />
+      <TruckDecals decal={decal} all={all} />
       <use href={`#${shared}-wheels`} />
     </> : <TruckArt decal={decal} />}
   </svg>;
@@ -110,11 +110,11 @@ export function CarrierMark({ carrier }: { carrier: Pick<CarrierInfo, 'id' | 'na
 
 /**
  * The carrier's truck alone, in its own livery, beside a name written elsewhere. In a long list, `shared` is the id
- * of the list's `TruckDefinitions`.
+ * of the list's `TruckDefinitions`, and the liveries come from the one file that holds them all unless `all` is false.
  */
-export function CarrierTruck({ carrier, shared }: { carrier: Pick<CarrierInfo, 'id' | 'name' | 'color'>; shared?: string }) {
+export function CarrierTruck({ carrier, shared, all }: { carrier: Pick<CarrierInfo, 'id' | 'name' | 'color'>; shared?: string; all?: boolean }) {
   const { decal, style } = carrierBrand(carrier);
-  return <span className="carrier-truck" style={style} aria-hidden="true"><Truck decal={decal} shared={shared} /></span>;
+  return <span className="carrier-truck" style={style} aria-hidden="true"><Truck decal={decal} shared={shared} all={all} /></span>;
 }
 
 /** A shop's truck alone, in its own colours, beside its name written elsewhere. */

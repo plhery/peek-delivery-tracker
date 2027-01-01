@@ -1,6 +1,6 @@
-import { createElement, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { COUNTED_LISTINGS } from '../assistants/setups';
-import mark from '../brand/mark.json';
+import { Mark } from '../brand/Mark';
 import { carrierListPath } from '../carriers/paths';
 import { documentLanguage, guideLanguage, hrefLanguage, languagePath, PAGE_LANGUAGES, type Locale, type PageAddresses, type PageLanguage } from '../lib/locale';
 import type { Translate } from '../lib/messages';
@@ -8,14 +8,6 @@ import type { Site } from '../lib/site';
 import { GuideAnalytics } from './GuideAnalytics';
 import { guidePath } from './paths';
 import './guides.css';
-
-/** Peek's mark, drawn without the app around it. */
-function Mark({ size }: { size: number }) {
-  return <svg className="peek-mark" viewBox={`0 0 ${mark.size} ${mark.size}`} style={{ width: size, height: size }} aria-hidden="true">
-    <rect width={mark.size} height={mark.size} rx={mark.tile.radius} fill={mark.tile.fill} />
-    {mark.shapes.map(({ tag, ...attributes }, index) => createElement(tag, { key: index, ...attributes }))}
-  </svg>;
-}
 
 /**
  * What stands around every guides page: the name and the way to the tracker

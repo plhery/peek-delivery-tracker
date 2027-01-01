@@ -1,0 +1,209 @@
+/* The first page on the tracking API. */
+.dev-main { width: min(100%, var(--dev-width)); margin: 0 auto; padding: 12px 24px 0; }
+.dev-main h2 { font-size: clamp(31px, 3.5vw, 44px); line-height: 1.08; letter-spacing: -.035em; font-weight: 650; }
+.dev-section { margin-top: clamp(56px, 7vw, 90px); padding-top: clamp(52px, 6.3vw, 80px); border-top: 1px solid var(--line); }
+.dev-section--bare { padding-top: 0; border-top: 0; }
+.dev-section p { color: var(--ink-soft); }
+.dev-section__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 22px 40px; }
+.dev-section__head > div:first-child { display: grid; flex: 1 1 320px; gap: 16px; max-width: 600px; }
+.dev-section__head p { font-size: 16px; line-height: 1.6; }
+.dev-section--centred { text-align: center; }
+.dev-section--centred .dev-section__head { justify-content: center; }
+.dev-section--centred .dev-section__head > div:first-child { flex: 0 1 auto; justify-items: center; }
+.dev-section--centred .dev-section__head p { max-width: 560px; }
+
+/* The first screen: the question, then one parcel twice. */
+.dev-hero { display: grid; justify-items: center; text-align: center; }
+.dev-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.dev-pills li { display: inline-flex; align-items: center; min-height: 32px; padding: 0 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); font-size: 12px; font-weight: 550; }
+.dev-hero h1 { margin-top: 22px; font-size: clamp(40px, 5.2vw, 66px); line-height: 1.03; letter-spacing: -.039em; font-weight: 650; }
+.dev-hero > p { max-width: 560px; margin-top: 20px; color: var(--ink-soft); font-size: 17px; line-height: 1.6; }
+.dev-hero__ways { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 28px; }
+.dev-hero__ways .button { min-height: 54px; padding-inline: 25px; }
+.dev-twice { display: flex; flex-wrap: wrap; align-items: stretch; gap: 20px; width: 100%; margin-top: clamp(40px, 4.6vw, 60px); text-align: start; }
+.dev-twice > * { flex: 1 1 330px; min-width: 0; }
+.dev-twice .dev-twice__switch { flex: 1 1 100%; order: 3; text-align: center; }
+.dev-twice .dev-twice__call { border-radius: 28px; }
+.dev-twice__call .dev-card__head { min-height: 56px; padding-right: 12px; }
+.dev-twice__call .code { padding: 18px 24px 20px; line-height: 1.68; }
+/* The landing's card, as tall as the call beside it: the map fills it, and the words stand at its foot. */
+.dev-twice .dev-journey { width: auto; margin: 0; padding: 0; }
+.dev-journey .landing-journey__card { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; min-height: 440px; }
+.dev-journey .landing-journey__map { position: absolute; inset: 0 0 130px; height: auto; }
+.dev-journey .landing-journey__map .landing-journey__canvas { --map-mask: linear-gradient(black 90%, transparent); }
+.dev-journey .landing-journey__top { top: 20px; }
+.dev-journey .landing-journey__text { padding-bottom: 24px; }
+.dev-journey .landing-journey__text strong { font-size: 30px; letter-spacing: -.035em; }
+
+/* What a shop makes of it. */
+.dev-uses { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 44px; text-align: start; }
+.dev-uses > * { flex: 1 1 340px; min-width: min(100%, 300px); }
+.dev-uses > :first-child { flex: 1.35 1 440px; }
+.dev-uses > div { display: grid; gap: 20px; }
+.dev-use { display: flex; flex-direction: column; gap: 22px; min-width: 0; padding: clamp(22px, 2.5vw, 32px); }
+.dev-use > div:first-child { display: grid; gap: 5px; }
+.dev-use h3 { font-size: clamp(19px, 1.7vw, 21px); line-height: 1.3; letter-spacing: -.025em; font-weight: 650; }
+.dev-use > div:first-child p { font-size: 14.5px; line-height: 1.6; }
+/* A made-up shop, which looks like none of Peek's pages. */
+.dev-shop {
+  --shop: light-dark(#fff, #101c1f); --shop-ink: light-dark(#122b2e, #eaf1f0); --shop-soft: light-dark(#566a6b, #a3b5b4); --shop-brand: light-dark(#0f5751, #8fd0c6);
+  --shop-line: light-dark(#d9e3e1, #2a3a3c); --shop-pale: light-dark(#e6f0ee, #1b2b2d); --shop-on-brand: light-dark(#fff, #10201f);
+  overflow: hidden; border: 1px solid var(--shop-line); border-radius: 6px; background: var(--shop); color: var(--shop-ink);
+}
+.dev-page .dev-shop p { color: inherit; }
+.dev-shop small { display: block; color: var(--shop-soft); font-size: inherit; font-weight: 400; }
+/* A mark that starts a line stands out of it, so that its words line up with those under it. */
+.dev-page :is(.dev-shop__steps, .dev-shop__scan, .dev-stuck) .dev-mark:first-child, .dev-shop__mail p:last-child .dev-mark:first-child { margin-left: -5px; }
+.dev-shop__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 24px; border-bottom: 1px solid var(--shop-line); color: var(--shop-soft); font-size: 12.5px; }
+.dev-shop__name { color: var(--shop-brand); font-size: 22px; font-weight: 300; line-height: 1; letter-spacing: .02em; }
+.dev-shop__order { padding: 26px 24px 28px; }
+.dev-page .dev-shop .dev-shop__number { color: var(--shop-soft); font-size: 13px; }
+.dev-page .dev-shop__title { margin-top: 6px; font-size: clamp(24px, 2.5vw, 31px); line-height: 1.25; letter-spacing: -.02em; }
+.dev-page .dev-shop__steps { display: flex; margin-top: 30px; }
+.dev-shop__steps li { position: relative; flex: 1; min-width: 0; padding: 24px 8px 0 0; font-size: 12px; line-height: 1.4; color: var(--shop-soft); }
+.dev-shop__steps li::before { content: ''; position: absolute; z-index: 1; top: 0; left: 0; box-sizing: border-box; width: 14px; height: 14px; border: 2px solid var(--shop-line); border-radius: 50%; background: var(--shop); }
+.dev-shop__steps li::after { content: ''; position: absolute; top: 6px; right: -7px; left: 7px; height: 2px; background: var(--shop-line); }
+.dev-shop__steps li:last-child::after { display: none; }
+.dev-shop__steps li:is([data-step=done], [data-step=now])::before { border-color: var(--shop-brand); background: var(--shop-brand); }
+.dev-shop__steps li[data-step=done]::after { background: var(--shop-brand); }
+.dev-shop__steps li[data-step=now] { color: var(--shop-ink); font-weight: 600; }
+.dev-shop__steps li[data-step=now]::before { box-shadow: 0 0 0 4px var(--shop-pale); }
+.dev-page .dev-shop__scan { margin-top: 26px; padding: 14px 16px; background: var(--shop-pale); font-size: 13.5px; line-height: 1.6; }
+.dev-page .dev-shop__things { display: grid; gap: 14px; margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--shop-line); font-size: 14px; }
+.dev-shop__things li { display: flex; align-items: center; gap: 16px; }
+.dev-shop__things li > span:nth-child(2) { flex: 1; min-width: 0; }
+.dev-shop__things small { margin-top: 2px; font-size: 13px; }
+.dev-shop__picture { display: block; flex: none; width: 64px; height: 64px; background: var(--shop-pale); stroke-linecap: round; stroke-linejoin: round; }
+.dev-shop__line { stroke: var(--shop-brand); stroke-width: 2.6; }
+.dev-shop__shade { fill: var(--shop-brand); }
+.dev-shop__light { fill: #f3cf48; opacity: .55; }
+.dev-shop__from { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--shop-line); color: var(--shop-soft); font-size: 12.5px; line-height: 1.45; }
+.dev-shop__from i { display: grid; flex: none; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--shop-brand); color: var(--shop-on-brand); font-size: 17px; font-style: normal; font-weight: 300; line-height: 1; }
+.dev-shop__from span { flex: 1; min-width: 0; }
+.dev-shop__from strong { display: block; color: var(--shop-ink); font-weight: 600; }
+.dev-shop__from small { font-size: 11.5px; }
+.dev-shop__mail { display: grid; gap: 8px; padding: 20px 18px 22px; }
+.dev-page .dev-shop__mail p { color: var(--shop-soft); font-size: 14px; line-height: 1.65; }
+.dev-page .dev-shop__mail .dev-shop__subject { color: var(--shop-ink); font-size: 20px; line-height: 1.35; letter-spacing: -.02em; }
+.dev-stuck { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--canvas); }
+.dev-stuck li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; color: var(--ink-soft); font-size: 12px; line-height: 1.5; }
+.dev-stuck li + li { border-top: 1px solid var(--line); }
+.dev-stuck li > span:nth-child(2) { flex: 1; min-width: 0; }
+.dev-stuck strong { display: block; color: var(--ink); font-size: 13px; font-weight: 600; }
+.dev-stuck small { font-size: 12.5px; }
+
+/* Six carriers' words running into one status. */
+.dev-words { --dev-thread: light-dark(var(--yellow), color-mix(in srgb, var(--yellow) 70%, var(--canvas))); display: flex; align-items: center; justify-content: center; margin-top: 44px; text-align: start; }
+.dev-words ul { flex: 0 1 620px; min-width: 0; }
+.dev-words li { display: flex; align-items: center; gap: 14px; font-size: clamp(14px, 1.35vw, 17px); line-height: 1.35; letter-spacing: -.01em; }
+.dev-words li > span:last-child { min-width: 0; }
+.dev-words li::after { content: ''; flex: 1; height: 2.5px; margin-left: 6px; border-radius: 2px; background: var(--dev-thread); }
+.dev-words > svg { display: block; flex: none; stroke: var(--dev-thread); stroke-width: 2.5; stroke-linecap: round; }
+.dev-page .dev-words code { margin: 16px 0; padding: 22px 26px; border-radius: 22px; background: var(--yellow-soft); color: light-dark(#3d3000, #fff3cf); font-size: clamp(17px, 1.8vw, 22px); font-weight: 600; letter-spacing: -.02em; }
+.dev-section .door-ribbon__road { margin-top: 48px; }
+.dev-section .door-ribbon__truck .carrier-mark__truck { width: 27px; height: 18px; overflow: visible; }
+.dev-section--centred > .dev-link { display: inline-block; margin-top: 28px; }
+
+/* A hundred carriers as a hundred boxes. */
+.dev-hundreds { display: flex; flex-wrap: wrap; justify-content: center; gap: 44px clamp(24px, 9vw, 120px); margin-top: 48px; }
+.dev-hundred { --box-top: #ddbd96; --box-left: #c9a47b; --box-right: #b78f66; display: grid; flex: 0 1 min(43%, 356px); gap: clamp(14px, 2vw, 22px); align-content: start; min-width: 0; }
+.dev-hundred--other { --box-top: light-dark(#dfe3d8, #4b473f); --box-left: light-dark(#cbd1c2, #3c3932); --box-right: light-dark(#b9c0ae, #322f28); }
+.dev-hundred svg { display: block; width: 100%; }
+.dev-hundred__top { fill: var(--box-top); }
+.dev-hundred__left { fill: var(--box-left); }
+.dev-hundred__right { fill: var(--box-right); }
+.dev-hundred__missing { stroke: light-dark(#b9bfb0, #6b655a); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.dev-hundred figcaption { font-size: clamp(15px, 1.5vw, 19px); line-height: 1.3; letter-spacing: -.025em; font-weight: 650; text-wrap: balance; }
+.dev-hundred--other figcaption { color: var(--ink-soft); }
+
+/* The code. */
+.dev-pair { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 32px; }
+.dev-pair > * { flex: 1 1 330px; }
+.dev-code .code { padding: 18px 22px 20px; font-size: 12.5px; line-height: 1.7; }
+.dev-page .dev-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.dev-chips li { display: inline-flex; align-items: center; gap: 7px; min-height: 28px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink-soft); font-size: 11.5px; line-height: 1.4; }
+.dev-chips svg { flex: none; width: 13px; height: 13px; }
+
+/* The packs, to scale. */
+#prices .dev-switch { margin-top: 26px; }
+.dev-page .dev-packs { display: grid; grid-template-columns: minmax(128px, .7fr) minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1.5fr); gap: 4px 0; margin-top: 44px; }
+/* The packs share their rows, so that their prices stand on one line whatever stands under them. */
+.dev-packs li { display: grid; grid-row: span 5; grid-template-rows: subgrid; justify-items: center; }
+.dev-packs__pile { display: flex; align-items: flex-end; align-self: stretch; justify-content: center; justify-self: stretch; margin-bottom: 20px; padding: 0 10px 16px; border-bottom: 1px solid var(--line); }
+.dev-packs .small-pip { width: 46px; }
+.dev-packs strong { font-size: 34px; line-height: 1.1; letter-spacing: -.045em; font-weight: 650; }
+.dev-packs li > span { font-size: 15px; font-weight: 600; }
+.dev-packs li > small { color: var(--ink-soft); font-size: 13px; }
+.dev-packs .button { min-height: 44px; margin-top: 14px; padding: 0 clamp(14px, 1.6vw, 20px); border-radius: 14px; font-size: 14px; white-space: nowrap; }
+.dev-page .dev-small { margin-top: 32px; font-size: 13px; line-height: 1.6; }
+.dev-small .dev-link { font-size: inherit; }
+
+/* Words beside something: who has no developer, and the questions. */
+.dev-aside { display: flex; flex-wrap: wrap; align-items: center; gap: 40px 80px; }
+.dev-aside > :first-child { display: grid; flex: 1 1 320px; gap: 16px; justify-items: start; }
+.dev-aside > :last-child { flex: 1.6 1 440px; min-width: min(100%, 300px); }
+.dev-aside p { font-size: 16px; line-height: 1.6; }
+.dev-page .dev-aside__note { font-size: 14px; }
+.dev-platforms { display: grid; gap: 18px; justify-items: start; padding: clamp(22px, 3vw, 32px); border-radius: 28px; }
+.dev-platforms fieldset { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; padding: 0; border: 0; }
+.dev-platforms legend { margin-bottom: 10px; padding: 0; font-size: 14px; font-weight: 650; }
+.dev-platforms label { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); font-size: 13.5px; font-weight: 550; cursor: pointer; }
+.dev-platforms label:has(:checked) { border-color: var(--ink); background: var(--control); font-weight: 650; }
+.dev-platforms label:has(:focus-visible) { outline: 3px solid var(--blue); outline-offset: 3px; }
+.dev-platforms .button { min-height: 54px; padding-inline: 25px; }
+
+.dev-behind { padding: clamp(28px, 3.4vw, 44px) clamp(22px, 3.2vw, 44px); box-shadow: var(--shadow), var(--card-edge, 0 0 transparent); }
+.dev-behind .dev-section__head { align-items: center; }
+.dev-page .dev-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(196px, 1fr)); gap: 30px 36px; margin-top: 32px; }
+.dev-facts i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px; background: var(--control); }
+.dev-facts svg { width: 18px; height: 18px; }
+.dev-facts h3 { margin-top: 14px; font-size: 15px; font-weight: 650; letter-spacing: -.01em; }
+.dev-facts p { margin-top: 5px; font-size: 14px; line-height: 1.6; }
+
+.dev-aside--questions { align-items: flex-start; gap: 32px 80px; }
+.dev-aside--questions > :first-child { flex: 1 1 240px; }
+.dev-aside--questions > :last-child { flex: 2 1 460px; }
+.dev-aside--questions .dev-link { font-size: 15px; }
+.dev-questions details { border-bottom: 1px solid var(--line); }
+.dev-questions summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px; padding: 12px 0; font-size: 16.5px; line-height: 1.35; font-weight: 600; letter-spacing: -.015em; list-style: none; cursor: pointer; }
+.dev-questions summary::-webkit-details-marker { display: none; }
+.dev-questions svg { flex: none; width: 16px; height: 16px; color: var(--ink-soft); rotate: 90deg; transition: rotate .2s var(--ease-out); }
+.dev-questions details[open] svg { rotate: -90deg; }
+.dev-page .dev-questions p { padding: 0 40px 22px 0; font-size: 15px; line-height: 1.6; }
+
+.dev-try { display: grid; justify-items: center; }
+.dev-try .parcel-illustration { width: 170px; margin-top: -46px; }
+.dev-try h2 { margin-top: 14px; }
+.dev-page .dev-try p { max-width: 420px; margin-top: 16px; font-size: 16px; line-height: 1.6; }
+.dev-try .button { min-height: 54px; margin-top: 28px; padding-inline: 26px; }
+
+/* Too narrow for the lines to run beside the words: the status stands under them. */
+@media (max-width: 880px) {
+  .dev-packs { --pile-scale: .7; }
+  .dev-packs .small-pip { width: 36px; }
+  .dev-words { flex-direction: column; }
+  .dev-words ul { flex: none; width: 100%; max-width: 460px; }
+  .dev-words li::after, .dev-words > svg { display: none; }
+}
+@media (max-width: 700px) {
+  /* The switch stands between the two, where both can be seen moving. */
+  .dev-twice .dev-twice__switch { order: 0; }
+  .dev-twice__switch .dev-switch { display: flex; }
+  .dev-twice__switch .dev-switch button { flex: 1 1 40%; }
+  .dev-journey .landing-journey__card { min-height: 0; }
+  .dev-journey .landing-journey__map { position: relative; inset: auto; height: 250px; }
+  .dev-twice__call .code { padding: 16px 18px 20px; font-size: 12px; }
+  /* One pack a line, its boxes as large as the others': each line its pile, then its price. */
+  .dev-page .dev-packs { --pile-scale: .58; grid-template-columns: auto minmax(0, 1fr); gap: 0 26px; max-width: 360px; margin: 34px auto 0; }
+  .dev-packs li { grid-column: span 2; grid-row: auto; grid-template: 1fr repeat(4, auto) 1fr / subgrid; justify-items: start; padding: 20px 0; text-align: left; }
+  .dev-packs li + li { border-top: 1px solid var(--line); }
+  .dev-packs li > * { grid-column: 2; }
+  .dev-packs li > strong { grid-row: 2; }
+  .dev-packs li > span { grid-row: 3; }
+  .dev-packs li > small { grid-row: 4; }
+  .dev-packs li > .button { grid-row: 5; }
+  .dev-packs li > .dev-packs__pile { grid-column: 1; grid-row: 1 / -1; align-items: center; margin: 0; padding: 0; border: 0; }
+  .dev-packs .small-pip { width: 34px; }
+}
+@media (max-width: 360px) { .dev-page .dev-packs { --pile-scale: .42; column-gap: 16px; } }
+@media (prefers-reduced-motion: reduce) { .dev-questions svg { transition: none; } }

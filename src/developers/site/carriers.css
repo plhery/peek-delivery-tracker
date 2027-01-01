@@ -1,0 +1,42 @@
+/* The carriers' page of the tracking API: a search over a table, in the docs' frame. */
+.dev-carriers .dev-docs__head { padding-bottom: 28px; }
+.dev-carriers .dev-docs__head > div { max-width: 620px; }
+.dev-carriers .dev-docs__body { display: grid; align-content: start; gap: 28px; }
+.dev-carriers .dev-docs__body > p:not(.sr-only), .dev-carriers noscript p { color: var(--ink-soft); font-size: 14px; line-height: 1.6; text-wrap: pretty; }
+.dev-carriers__ways { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.dev-carriers__search { display: flex; flex: 1 1 320px; align-items: center; gap: 10px; min-height: 54px; padding: 0 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); color: var(--ink-soft); }
+.dev-carriers__search:focus-within { outline: 3px solid var(--blue); outline-offset: 2px; }
+.dev-carriers__search svg { flex: none; width: 18px; height: 18px; }
+.dev-carriers__search input { flex: 1; min-width: 0; min-height: 52px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: 16px; outline: none; }
+.dev-carriers__search input::placeholder { color: var(--ink-soft); opacity: 1; }
+
+.dev-carriers__card { position: relative; padding: 20px 26px 8px; border-radius: 24px; }
+.dev-carriers__card .dev-table { table-layout: fixed; }
+.dev-carriers__card thead th:first-child { width: 29%; }
+.dev-carriers__card thead th:nth-child(2) { width: 21%; }
+.dev-carriers__card td { padding-right: 14px; }
+.dev-carriers__name { --carrier-brand: light-dark(var(--carrier-brand-light), var(--carrier-brand-dark)); display: inline-flex; align-items: center; gap: 7px; max-width: 100%; color: var(--carrier-brand); font-size: 13.5px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.dev-carriers__name[data-family=dhl] { font-style: italic; font-weight: 850; }
+.dev-carriers .carrier-truck { display: inline-flex; flex: none; }
+.dev-carriers .carrier-truck svg { display: block; width: 30px; height: 20px; overflow: visible; stroke: none; stroke-width: 0; }
+.dev-carriers .truck-definitions { position: absolute; width: 0; height: 0; overflow: hidden; }
+.dev-carriers__id { color: var(--ink-soft); font: 500 13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+.dev-carriers__note { color: var(--ink-soft); }
+.dev-carriers__note[data-limited] { color: var(--orange-text); }
+.dev-carriers__more { display: flex; margin: 12px auto 16px; }
+.dev-carriers__none { padding: 26px 0 34px; text-align: center; }
+
+@media (max-width: 900px) { .dev-carriers .dev-docs__side { display: none; } }
+/* On a phone each carrier takes two lines, with what to send on the right. */
+@media (max-width: 700px) {
+  .dev-carriers__card { padding: 8px 20px; }
+  .dev-carriers__card thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .dev-carriers__card .dev-table, .dev-carriers__card tbody { display: block; }
+  .dev-carriers__card tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; padding: 12px 0; }
+  .dev-carriers__card tbody tr + tr { border-top: 1px solid var(--line); }
+  .dev-carriers__card :is(tbody th, tbody td) { padding: 0; border: 0; }
+  .dev-carriers__card tbody td:nth-child(n + 3) { text-align: end; }
+  .dev-carriers__card tbody :is(th, td:nth-child(3)) { grid-row: 1; }
+  .dev-carriers__id { padding-left: 37px !important; font-size: 12.5px; }
+}
+@media (scripting: none) { .dev-carriers__ways, .dev-carriers__more { display: none; } }

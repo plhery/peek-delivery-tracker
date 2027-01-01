@@ -1,0 +1,62 @@
+/* The docs of the tracking API, and the page of its carriers beside them: a list on the left, the page on the right. */
+.dev-docs { display: grid; grid-template: "side head" auto "side body" 1fr / 196px minmax(0, 1fr); column-gap: 56px; width: min(100%, var(--dev-width)); margin: 0 auto; padding: 22px 24px 0; }
+.dev-docs__head { grid-area: head; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 22px 40px; padding-bottom: 50px; }
+.dev-docs__head > div:first-child { display: grid; gap: 12px; max-width: 560px; }
+.dev-docs h1 { font-size: clamp(38px, 4.2vw, 54px); font-weight: 650; letter-spacing: -.042em; line-height: 1.05; text-wrap: balance; }
+.dev-docs__head p { color: var(--ink-soft); font-size: 17px; line-height: 1.6; }
+.dev-docs__body { grid-area: body; min-width: 0; }
+
+.dev-docs__side { grid-area: side; }
+.dev-docs__menu { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; padding-top: 8px; scrollbar-width: none; }
+.dev-docs__open { display: none; }
+.dev-docs__side nav { display: grid; }
+.dev-docs__side hr { width: calc(100% - 24px); height: 1px; margin: 12px; border: 0; background: var(--line); }
+.dev-docs__side nav a, .dev-docs__tool { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 11px; background: none; color: var(--ink-soft); font-size: 13.5px; font-weight: 500; text-align: start; text-decoration: none; outline-offset: -3px; }
+.dev-docs__side nav a:hover, .dev-docs__tool:hover { color: var(--ink); }
+.dev-docs__side nav a[aria-current] { background: var(--control); color: var(--ink); font-weight: 650; }
+.dev-docs__tools { display: grid; margin-top: 12px; }
+.dev-docs__tool { gap: 9px; }
+.dev-docs__tool svg { flex: none; width: 15px; height: 15px; }
+
+.dev-docs section { display: flex; flex-wrap: wrap; gap: 26px 48px; padding: 54px 0; border-top: 1px solid var(--line); scroll-margin-top: 0; }
+.dev-docs section:first-child { padding-top: 0; border-top: 0; scroll-margin-top: 24px; }
+.dev-docs section:last-child { padding-bottom: 0; }
+.dev-docs__words, .dev-docs__beside { display: grid; align-content: start; min-width: min(100%, 300px); }
+.dev-docs__words { flex: 1 1 340px; gap: 16px; }
+.dev-docs__beside { flex: 1 1 380px; gap: 14px; }
+.dev-docs h2 { font-size: 27px; font-weight: 650; letter-spacing: -.032em; line-height: 1.2; text-wrap: balance; }
+.dev-docs__words p { font-size: 15px; line-height: 1.6; text-wrap: pretty; }
+.dev-docs__words .dev-link { font-size: inherit; }
+.dev-docs__way { justify-self: start; min-height: 48px; }
+
+.dev-docs__card { border-radius: 20px; }
+.dev-docs__card .dev-card__head { min-height: 48px; padding: 0 8px 0 20px; }
+.dev-docs__card h3 { font-size: 13px; font-weight: 600; }
+.dev-docs__card .dev-docs__address { font: 600 12.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0; overflow-wrap: anywhere; }
+.dev-docs__card .code { padding: 16px 20px 18px; font-size: 12.5px; line-height: 1.7; }
+.dev-docs__answer { display: inline-flex; align-items: center; min-height: 24px; margin-right: 12px; padding: 0 9px; border-radius: 8px; background: var(--green-soft); color: var(--green); font-size: 11.5px; font-weight: 650; }
+.dev-docs__answer[data-refused] { background: var(--orange-soft); color: var(--orange-text); }
+
+.dev-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+.dev-table th { padding: 11px 14px 11px 0; font-weight: inherit; text-align: start; vertical-align: top; }
+.dev-table td { padding: 11px 0; vertical-align: top; }
+.dev-table thead th { padding: 0 14px 10px 0; color: var(--ink-soft); font-size: 12.5px; font-weight: 600; }
+.dev-table :is(tbody th, tbody td) { border-top: 1px solid var(--line); }
+.dev-docs :is(.dev-docs__words, .dev-docs__beside) tbody th { width: 1%; padding-right: 22px; font: 550 13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: nowrap; }
+
+@media (max-width: 900px) {
+  .dev-docs { display: block; }
+  .dev-docs__head { padding-bottom: 30px; }
+  .dev-docs__side { margin-bottom: 44px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); }
+  .dev-docs__menu { position: static; max-height: none; padding: 0; }
+  .dev-docs__open { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 52px; padding: 0 18px; border-radius: 18px; background: none; color: inherit; font-size: 14px; font-weight: 600; text-align: start; }
+  .dev-docs__open svg { width: 16px; height: 16px; color: var(--ink-soft); rotate: 90deg; }
+  .dev-docs__side[data-open] .dev-docs__open svg { rotate: -90deg; }
+  .dev-docs__open + div { padding: 0 8px 10px; }
+  .dev-docs__side:not([data-open]) .dev-docs__open + div { display: none; }
+}
+/* Without scripts the line opens nothing, and the list stands open. */
+@media (scripting: none) {
+  .dev-docs__open { display: none; }
+  .dev-docs__side:not([data-open]) .dev-docs__open + div { display: block; padding: 8px 8px 10px; }
+}

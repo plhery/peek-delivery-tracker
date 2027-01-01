@@ -56,7 +56,7 @@ describe('an address of the API', () => {
     expect(await refused(never, { authorization: `Bearer ${newKey('live').key}` })).toMatchObject({ status: 401, code: 'wrong_key' });
     expect(await refused(async () => { throw new ShopApiError(422, 'invalid_number', 'No.', { field: 'number' }); })).toEqual({ status: 422, code: 'invalid_number', message: 'No.', field: 'number' });
     expect(await refused(async ({ request }) => shopJson(await shopBody(request)), { method: 'POST', body: '{"number":' })).toMatchObject({ status: 400, code: 'invalid_body' });
-    expect(await refused(async ({ request }) => shopJson(await shopBody(request)), { method: 'POST', body: `"${'x'.repeat(600_000)}"` })).toMatchObject({ status: 413 });
+    expect(await refused(async ({ request }) => shopJson(await shopBody(request)), { method: 'POST', body: `"${'x'.repeat(600_000)}"` })).toMatchObject({ status: 413, code: 'too_large' });
   });
 
   it('keeps what broke to itself', async () => {

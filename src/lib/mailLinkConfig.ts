@@ -10,3 +10,9 @@ export function scrambledAddress(address: string): string {
   const key = codes.reduce((sum, code) => sum + code, 0) % 255 + 1;
   return [key, ...codes.map((code) => code ^ key)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
 }
+
+/** The address `scrambledAddress` wrote, for a page that builds the link itself. */
+export function readableAddress(scrambled: string): string {
+  const [key, ...codes] = (scrambled.match(/../g) ?? []).map((byte) => Number.parseInt(byte, 16));
+  return String.fromCharCode(...codes.map((code) => code ^ key));
+}

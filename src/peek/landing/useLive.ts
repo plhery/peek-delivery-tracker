@@ -1,15 +1,9 @@
 import { lazy, useEffect, useState, useSyncExternalStore, type ComponentType, type LazyExoticComponent, type RefObject } from 'react';
-import { useInView } from '../../lib/inView';
 import { afterDoor } from '../lookup/doorCode';
 import { catalogParts, parcelCode } from '../parcelCode';
 
-export { useNear } from '../../lib/inView';
+export { useLive, useNear, useTabShown } from '../../lib/inView';
 
-const subscribeToTab = (notify: () => void) => {
-  document.addEventListener('visibilitychange', notify);
-  return () => document.removeEventListener('visibilitychange', notify);
-};
-const tabShown = () => document.visibilityState !== 'hidden';
 const subscribeToMotion = (notify: () => void) => {
   const query = window.matchMedia?.('(prefers-reduced-motion: reduce)');
   query?.addEventListener('change', notify);
@@ -17,24 +11,9 @@ const subscribeToMotion = (notify: () => void) => {
 };
 const motionReduced = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
 
-/** Whether the tab is the one being looked at. A page still on the server is not. */
-export function useTabShown(): boolean {
-  return useSyncExternalStore(subscribeToTab, tabShown, () => false);
-}
-
 /** Whether the reader asked for less motion. The server draws the moving page; the still frame replaces it before anything loops. */
 export function useReducedMotion(): boolean {
   return useSyncExternalStore(subscribeToMotion, motionReduced, () => false);
-}
-
-/**
- * Whether a loop may run: its element is on screen, in a tab someone is
- * looking at. Off screen or in a background tab it is paused. `share` is how
- * much of the element has to show: any of it, unless a sliver tells nothing.
- */
-export function useLive(target: RefObject<Element | null>, share = 0): boolean {
-  const inView = useInView(target, '0px', share, false);
-  return useTabShown() && inView;
 }
 
 /**

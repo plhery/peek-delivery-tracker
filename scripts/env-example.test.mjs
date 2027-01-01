@@ -9,7 +9,8 @@ const root = path.resolve(import.meta.dirname, '..');
 const example = readFileSync(path.join(root, '.env.example'), 'utf8').split('\n');
 
 // Set by Node, Next.js, CI or the build, never by a server's environment file.
-const NOT_SETTINGS = new Set(['BUILD_WITHOUT_TYPES', 'CI', 'NEXT_RUNTIME', 'NODE_ENV', 'PEEK_BUILD_DAY']);
+// PEEK_KEY and PEEK_SECRET are a shop's own, in the code samples of the tracking API's pages.
+const NOT_SETTINGS = new Set(['BUILD_WITHOUT_TYPES', 'CI', 'NEXT_RUNTIME', 'NODE_ENV', 'PEEK_BUILD_DAY', 'PEEK_KEY', 'PEEK_SECRET']);
 
 const REQUIRED = [
   'SUPABASE_URL',

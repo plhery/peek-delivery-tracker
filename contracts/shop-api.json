@@ -48,16 +48,6 @@
           }
         },
         "responses": {
-          "201": {
-            "description": "The parcel, followed from now on.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Parcel"
-                }
-              }
-            }
-          },
           "200": {
             "description": "For one parcel, the one you had already sent. For a list, an answer for each.",
             "content": {
@@ -75,18 +65,18 @@
               }
             }
           },
-          "402": {
-            "description": "Your pack is empty, so this parcel was not added. The ones you already sent carry on.",
+          "201": {
+            "description": "The parcel, followed from now on.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Error"
+                  "$ref": "#/components/schemas/Parcel"
                 }
               }
             }
           },
-          "422": {
-            "description": "Peek can't use what you sent. `message` says why, and `field` where.",
+          "400": {
+            "description": "The body isn't JSON.",
             "content": {
               "application/json": {
                 "schema": {
@@ -105,8 +95,48 @@
               }
             }
           },
+          "402": {
+            "description": "Your pack is empty, so this parcel was not added. The ones you already sent carry on.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "More than 512 KB in one call. Send fewer parcels in each.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Peek can't use what you sent. `message` says why, and `field` where.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "429": {
-            "description": "More than ten calls in a second. `Retry-After` says how long to wait.",
+            "description": "Too many calls in this second, and `Retry-After` says how long to wait, or too many parcels this month.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Something broke on Peek's side. Try again in a minute.",
             "content": {
               "application/json": {
                 "schema": {
@@ -206,16 +236,6 @@
               }
             }
           },
-          "422": {
-            "description": "A filter Peek can't read.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "401": {
             "description": "The key is missing, wrong or was turned off.",
             "content": {
@@ -226,8 +246,28 @@
               }
             }
           },
+          "422": {
+            "description": "A filter Peek can't read.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "429": {
             "description": "More than ten calls in a second. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Something broke on Peek's side. Try again in a minute.",
             "content": {
               "application/json": {
                 "schema": {
@@ -277,16 +317,6 @@
               }
             }
           },
-          "404": {
-            "description": "Not one of your parcels.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "401": {
             "description": "The key is missing, wrong or was turned off.",
             "content": {
@@ -297,8 +327,28 @@
               }
             }
           },
+          "404": {
+            "description": "Not one of your parcels, or an address the API doesn't have.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "429": {
             "description": "More than ten calls in a second. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Something broke on Peek's side. Try again in a minute.",
             "content": {
               "application/json": {
                 "schema": {
@@ -326,16 +376,6 @@
           "204": {
             "description": "Gone."
           },
-          "404": {
-            "description": "Not one of your parcels.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "401": {
             "description": "The key is missing, wrong or was turned off.",
             "content": {
@@ -346,8 +386,28 @@
               }
             }
           },
+          "404": {
+            "description": "Not one of your parcels, or an address the API doesn't have.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "429": {
             "description": "More than ten calls in a second. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Something broke on Peek's side. Try again in a minute.",
             "content": {
               "application/json": {
                 "schema": {
@@ -415,6 +475,16 @@
               }
             }
           },
+          "500": {
+            "description": "Something broke on Peek's side. Try again in a minute.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "503": {
             "description": "Peek can't answer right now. Try again in a minute.",
             "content": {
@@ -455,6 +525,16 @@
           },
           "429": {
             "description": "More than ten calls in a second. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Something broke on Peek's side. Try again in a minute.",
             "content": {
               "application/json": {
                 "schema": {

@@ -61,6 +61,8 @@ export default defineConfig({
       CANONICAL_ORIGIN: baseURL,
       INBOUND_EMAIL_ADDRESS: 'add+{token}@in.example.com',
       INBOUND_EMAIL_SECRET: 'a-secret-for-the-browser-journeys-only',
+      // The tracking API for shops has its pages, which need no database.
+      PEEK_SHOP_API: 'invited',
       HOSTNAME: '127.0.0.1',
       NEXT_PUBLIC_USE_API: 'false',
       PORT: port,

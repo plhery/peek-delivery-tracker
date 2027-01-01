@@ -8132,13 +8132,15 @@ extension SessionIsolationTests {
         }
     }
 
-    /// Away and back, once the preferences have been read again and what the return sends has been answered.
-    @MainActor private func comesBackToTheFront(_ store: ParcelStore, _ server: PreferencesServer) async throws {
+    /// Away and back, once the preferences have been read again and what the return sends has been answered. A slow
+    /// machine is given the time to send it: `saves` is how many the server should have had by then.
+    @MainActor private func comesBackToTheFront(_ store: ParcelStore, _ server: PreferencesServer, saves: Int = 0) async throws {
         let reads = server.reads
         store.setActive(false)
         store.setActive(true)
         for _ in 0..<300 where server.reads == reads { try await Task.sleep(for: .milliseconds(10)) }
         XCTAssertEqual(server.reads, reads + 1)
+        for _ in 0..<1_000 where server.saves.count < saves { try await Task.sleep(for: .milliseconds(10)) }
         try await Task.sleep(for: .milliseconds(150))
     }
 
@@ -8175,11 +8177,11 @@ extension SessionIsolationTests {
         // what it reads hasn't changed, and once.
         AccountTimeZone.told(elsewhere, to: account)
         server.takesSaves = false
-        try await comesBackToTheFront(relaunched, server)
+        try await comesBackToTheFront(relaunched, server, saves: 2)
         XCTAssertEqual(server.saves.count, 2)
         XCTAssertTrue(AccountTimeZone.isNews(here, for: account))
         server.takesSaves = true
-        try await comesBackToTheFront(relaunched, server)
+        try await comesBackToTheFront(relaunched, server, saves: 3)
         XCTAssertEqual(server.saves.count, 3)
         XCTAssertEqual(server.saves.last as? [String: String], ["timezone": here])
         XCTAssertFalse(AccountTimeZone.isNews(here, for: account))

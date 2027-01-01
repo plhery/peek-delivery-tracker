@@ -4,9 +4,10 @@ import type { Locale } from '../../lib/locale';
 
 /**
  * Not "once your return is received" nor "once you've sent it back", which a shop's rules say before any return: the
- * words that open such a clause in each language, then the article some put before "your".
+ * words that open such a clause in each language, then the article some put before "your". The clause goes on past the
+ * end of a line (`LINE_END`): "Gdy tylko" above "Twój zwrot został przyjęty".
  */
-const notYet = (words: string, article = '') => String.raw`(?<!(?:${words})\s+${article})`;
+const notYet = (words: string, article = '') => String.raw`(?<!(?:${words})(?:\s+\.)?\s+${article})`;
 const NOT_YET = notYet('once|when|after|until|if|as');
 const NOT_YET_FR = notYet(String.raw`des\s+que|lorsque|quand|une\s+fois(?:\s+que)?|apres\s+que|si|tant\s+que`);
 const NOT_YET_ES = notYet(String.raw`una\s+vez(?:\s+que)?|cuando|en\s+cuanto|tan\s+pronto\s+como|despues\s+de\s+que|si`);
@@ -156,8 +157,17 @@ const SENT_BY_READER = new RegExp(
   'iu',
 );
 
+/**
+ * A line that ends before the next one begins, as a heading does, not where a long one wraps or goes on in a small
+ * letter: "Example For You" above "Shipped by Example" says nothing the reader did.
+ */
+const LINE_END = /^(.{0,39})\n(?![^\S\n]*\p{Ll})/gmu;
+
+/** Whether an email's subject or its text, which begins with the subject, tells its reader of a parcel they sent. */
 export function sentByReader(subject: string, text: string): boolean {
-  return SENT_BY_READER.test(fold(`${subject}\n${text.slice(0, OPENING)}`));
+  const opening = text.slice(0, OPENING);
+  const body = opening.startsWith(`${subject}\n`) ? opening.slice(subject.length) : opening;
+  return [subject, body.replace(LINE_END, '$1 .\n')].some((said) => SENT_BY_READER.test(fold(said)));
 }
 
 /** What a name says before the usual one, in the reader's language, for a parcel they sent. */

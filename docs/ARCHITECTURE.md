@@ -927,7 +927,8 @@ Key server modules:
     a shop or a carrier writes of a return the reader sends back ("your return has been
     received"), adds its parcel too. Only words that speak to the sender count, in the
     subject and the first
-    2,000 characters of the text, never "buyer protection", a parcel dropped off for the
+    2,000 characters of the text, and not across the end of a subject or a heading ("… for
+    you" above "Shipped by …"), never "buyer protection", a parcel dropped off for the
     reader, a shop's rules for returns or a parcel going back to its sender undelivered
     (`inboundEmail/sentByReader.ts`). The name then starts with "(you sent)" in the language
     the account last used, the usual name after it, 80 characters in all. It is text in the

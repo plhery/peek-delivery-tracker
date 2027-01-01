@@ -194,6 +194,22 @@ describe('sentByReader', () => {
     expect(sentByReader('Your order has shipped', `Your parcel is on its way. ${footer}`)).toBe(true);
   });
 
+  it('ends a phrase with its line, unless the text wraps', () => {
+    // The email's text begins with its subject, so a subject that ends in "you" stands above its own "Shipped".
+    const subject = 'Shipped: one Example lamp, made for you';
+    expect(sentByReader(subject, `${subject}\nHello Alex,\nYour order is on its way!`)).toBe(false);
+    expect(sentByReader('A present for you', 'A present for you\nSent from my phone')).toBe(false);
+    expect(sentByReader('News', 'News\nPicked For You\nShipped by Example Market')).toBe(false);
+    expect(sentByReader('News', 'News\nPicked for you\n\nsent with Example Mail')).toBe(false);
+    // A long line goes on in the next one, and a short one before a small letter.
+    expect(sentByReader('Sendung', 'Sendung\nIhre Sendung 0000000000 ist jetzt unterwegs zu Ihrem\nKäufer.')).toBe(true);
+    expect(sentByReader('Parcel', 'Parcel\nIt is on its way to\nyour buyer.')).toBe(true);
+    // So does a clause that says "once", above a word with a capital: the rules for a return not sent yet.
+    expect(sentByReader('Twoja paczka jest w drodze', 'Gdy tylko\nTwój zwrot został przyjęty, zwrócimy pieniądze.')).toBe(false);
+    expect(sentByReader('Ваш заказ отправлен', 'Ваша посылка в пути. Как только\nВаш возврат получен, мы вернём деньги.')).toBe(false);
+    expect(sentByReader('Your order has shipped', 'What Happens Once\nYour Return Is Received')).toBe(false);
+  });
+
   it('reads whole words only', () => {
     expect(sentByReader('Info', 'Yoursent receipt: thebuyers club')).toBe(false);
   });

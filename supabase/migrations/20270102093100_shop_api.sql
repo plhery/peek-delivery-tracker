@@ -105,6 +105,7 @@ create table public.api_parcels (
   check (test is null or (package_id is null and credit = 'none'))
 );
 create unique index api_parcels_number_idx on public.api_parcels (customer_id, number_key) where test is null;
+create index api_parcels_tracking_number_idx on public.api_parcels (customer_id, tracking_number) where test is null;
 create index api_parcels_due_idx on public.api_parcels (first_in_line desc, next_check_at) where next_check_at is not null;
 create index api_parcels_updated_idx on public.api_parcels (customer_id, updated_at, id);
 create index api_parcels_reference_idx on public.api_parcels (customer_id, reference) where reference is not null;
@@ -149,14 +150,15 @@ create table public.api_usage_days (
 );
 comment on table public.api_usage_days is 'What a shop used in a UTC day: its limits and the dashboard count from it.';
 
--- A carrier that answers only so many questions a day leaves the readers' share untouched.
+-- A carrier that answers only so many questions leaves the readers' share untouched.
 create table public.api_carrier_checks (
   day date not null,
   carrier text not null,
   checks integer not null default 0,
+  last_at timestamptz,
   primary key (day, carrier)
 );
-comment on table public.api_carrier_checks is 'The API''s checks a day of the carriers that have a daily allowance.';
+comment on table public.api_carrier_checks is 'The API''s checks a day of the carriers it asks only so often.';
 
 do $$
 declare
@@ -259,7 +261,7 @@ as $$
 declare
   pack public.api_credit_packs;
 begin
-  perform 1 from public.api_customers where id = p_customer_id for update;
+  perform 1 from public.api_customers where id = p_customer_id for no key update;
   if not found then raise exception 'API_CUSTOMER_NOT_FOUND' using errcode = 'P0002'; end if;
   insert into public.api_credit_packs (customer_id, source, credits, remaining, price_cents, currency, payment_ref, expires_at)
   values (p_customer_id, p_source, p_credits, p_credits, p_price_cents, p_currency, p_payment_ref, now() + interval '12 months')
@@ -294,7 +296,7 @@ as $$
 declare
   made public.api_keys;
 begin
-  perform 1 from public.api_customers where id = p_customer_id for update;
+  perform 1 from public.api_customers where id = p_customer_id for no key update;
   if not found then raise exception 'API_CUSTOMER_NOT_FOUND' using errcode = 'P0002'; end if;
   if p_mode = 'test' then
     update public.api_keys set revoked_at = now(), plain = null
@@ -337,8 +339,10 @@ declare
   left_now integer;
   newest integer;
   level smallint;
+  keys constant text[] := array(select value ->> 'number_key' from jsonb_array_elements(p_items));
+  numbers constant text[] := array(select value ->> 'number' from jsonb_array_elements(p_items));
 begin
-  perform 1 from public.api_customers where id = p_customer_id for update;
+  perform 1 from public.api_customers where id = p_customer_id for no key update;
   if not found then raise exception 'API_CUSTOMER_NOT_FOUND' using errcode = 'P0002'; end if;
   select coalesce(sum(usage.registered) filter (where usage.customer_id = p_customer_id), 0), coalesce(sum(usage.registered), 0),
     coalesce(sum(usage.tests) filter (where usage.customer_id = p_customer_id and usage.day = (now() at time zone 'UTC')::date), 0)
@@ -346,15 +350,24 @@ begin
   from public.api_usage_days as usage where usage.day > (now() at time zone 'UTC')::date - 30;
   select count(*) into waiting from public.api_parcels
   where customer_id = p_customer_id and test is null and last_checked_at is null and next_check_at is not null;
+  -- Parcels are held before packs, as the end of a check holds them, so that neither waits for the other.
+  perform 1 from public.api_parcels
+  where customer_id = p_customer_id and test is null and (number_key = any(keys) or tracking_number = any(numbers))
+  order by id for update;
 
   for item in select value from jsonb_array_elements(p_items) loop
     kept := null;
     made := null;
     outcome := null;
 
-    if item ->> 'test' is null then
+    if item ? 'parcel_id' then
+      select * into kept from public.api_parcels where customer_id = p_customer_id and id = item ->> 'parcel_id' and test is null for update;
+    elsif item ->> 'test' is null then
+      -- As it was sent, or as its carrier writes it: DPD's "MPS…" code and its 14 digits are one parcel.
       select * into kept from public.api_parcels
-      where customer_id = p_customer_id and number_key = item ->> 'number_key' and test is null for update;
+      where customer_id = p_customer_id and test is null
+        and (number_key = item ->> 'number_key' or tracking_number = item ->> 'number')
+      order by number_key = item ->> 'number_key' desc limit 1 for update;
     elsif item ->> 'test' = 'postcode' and item ? 'postcode' then
       -- The test parcel that asks for a postcode is given it as a real one is: its number sent again.
       select * into kept from public.api_parcels
@@ -362,7 +375,9 @@ begin
       order by created_at desc limit 1 for update;
     end if;
 
-    if kept.id is not null and coalesce(kept.ended, '') not in ('not_found', 'silent') then
+    if item ? 'parcel_id' and kept.id is null then
+      outcome := 'gone';
+    elsif kept.id is not null and coalesce(kept.ended, '') not in ('not_found', 'silent') then
       details := (item ? 'reference' and item ->> 'reference' is distinct from kept.reference)
         or (item ? 'label' and item ->> 'label' is distinct from kept.label)
         or (item ? 'shipped_at' and (item ->> 'shipped_at')::timestamptz is distinct from kept.shipped_at);
@@ -383,6 +398,8 @@ begin
           phone_last4 = case when item ? 'phone_last4' then item ->> 'phone_last4' else parcel.phone_last4 end,
           country = case when item ? 'country' then item ->> 'country' else parcel.country end,
           carrier = case when item ? 'carrier' then item ->> 'carrier' else parcel.carrier end,
+          -- What it waited for may be here now. When the carrier still wants it, the next check says so, and the shop is told again.
+          state = case when inputs and parcel.ended is null then parcel.state || '{"needs": []}'::jsonb else parcel.state end,
           input_changed = parcel.input_changed or inputs,
           input_changes = parcel.input_changes + case when inputs then 1 else 0 end,
           first_in_line = parcel.first_in_line or (inputs and parcel.ended is null),
@@ -427,7 +444,7 @@ begin
           outcome := 'no_credit';
           counted_refused := counted_refused + 1;
         else
-          -- One that ended without arriving starts afresh under its id, and its version goes on from there.
+          -- One that ended without arriving starts afresh under its id with the details it had, and its version goes on.
           if kept.id is not null then
             delete from public.api_parcels where id = kept.id;
           end if;
@@ -441,8 +458,13 @@ begin
           insert into public.api_parcels (id, customer_id, package_id, tracking_number, number_key, carrier, reference, label,
             postcode, phone_last4, country, shipped_at, input_changed, pack_id, credit, version, first_in_line, next_check_at, state)
           values (coalesce(kept.id, item ->> 'id'), p_customer_id, package, item #>> '{package,tracking_number}', item ->> 'number_key',
-            item ->> 'carrier', item ->> 'reference', item ->> 'label', item ->> 'postcode', item ->> 'phone_last4',
-            item ->> 'country', (item ->> 'shipped_at')::timestamptz, true, pack, 'held', coalesce(kept.version, 0) + 1,
+            case when item ? 'carrier' then item ->> 'carrier' else kept.carrier end,
+            case when item ? 'reference' then item ->> 'reference' else kept.reference end,
+            case when item ? 'label' then item ->> 'label' else kept.label end,
+            case when item ? 'postcode' then item ->> 'postcode' else kept.postcode end,
+            case when item ? 'phone_last4' then item ->> 'phone_last4' else kept.phone_last4 end,
+            case when item ? 'country' then item ->> 'country' else kept.country end,
+            case when item ? 'shipped_at' then (item ->> 'shipped_at')::timestamptz else kept.shipped_at end, true, pack, 'held', coalesce(kept.version, 0) + 1,
             waiting < 20, now() + make_interval(secs => least(greatest(waiting - 20, 0) * 3, 14400)),
             coalesce(item -> 'state', '{}'::jsonb))
           returning * into made;
@@ -478,8 +500,9 @@ begin
 end;
 $$;
 
--- The next parcel due, and holds it for its check. Test parcels go apart: they ask no carrier.
-create function public.claim_api_check(p_test boolean, p_seconds integer)
+-- The next parcel due, and holds it for its check, but for those of the carriers left for now (`p_skip`, with 'unknown' for
+-- a parcel whose carrier is not known yet): they stay due. Test parcels go apart: they ask no carrier.
+create function public.claim_api_check(p_test boolean, p_seconds integer, p_skip text[] default '{}')
 returns setof public.api_parcels
 language sql
 set search_path = ''
@@ -487,7 +510,7 @@ as $$
   with due as (
     select parcel.id from public.api_parcels as parcel
     where parcel.next_check_at <= now() and (parcel.checking_until is null or parcel.checking_until < now())
-      and (parcel.test is not null) = p_test
+      and (parcel.test is not null) = p_test and coalesce(parcel.state ->> 'carrier', 'unknown') <> all (p_skip)
     order by parcel.first_in_line desc, parcel.next_check_at
     limit 1
     for update skip locked
@@ -547,17 +570,24 @@ begin
 end;
 $$;
 
--- Whether a carrier with a daily allowance may be asked once more today, and counts it.
-create function public.take_api_carrier_check(p_carrier text, p_limit integer)
-returns boolean
+-- When a carrier the API asks only so often may be asked: null for now, which counts the check, else the time to come back.
+create function public.take_api_carrier_check(p_carrier text, p_limit integer default null, p_apart_seconds integer default 0)
+returns timestamptz
 language plpgsql
 set search_path = ''
 as $$
+declare
+  today constant date := (clock_timestamp() at time zone 'UTC')::date;
+  asked public.api_carrier_checks;
+  free timestamptz;
 begin
-  insert into public.api_carrier_checks as kept (day, carrier, checks)
-  values ((now() at time zone 'UTC')::date, p_carrier, 1)
-  on conflict (day, carrier) do update set checks = kept.checks + 1 where kept.checks < p_limit;
-  return found;
+  insert into public.api_carrier_checks (day, carrier) values (today, p_carrier) on conflict do nothing;
+  select * into asked from public.api_carrier_checks where day = today and carrier = p_carrier for update;
+  free := asked.last_at + make_interval(secs => p_apart_seconds);
+  if asked.checks >= p_limit then return (today + 1)::timestamp at time zone 'UTC'; end if;
+  if free > clock_timestamp() then return free; end if;
+  update public.api_carrier_checks set checks = checks + 1, last_at = clock_timestamp() where day = today and carrier = p_carrier;
+  return null;
 end;
 $$;
 
@@ -570,6 +600,8 @@ as $$
 declare
   parcel public.api_parcels;
 begin
+  -- The shop before its parcels, as when it sends some.
+  perform 1 from public.api_customers where id = p_customer_id for no key update;
   delete from public.api_parcels where id = p_id and customer_id = p_customer_id returning * into parcel;
   if not found then return false; end if;
   if parcel.credit = 'held' then
@@ -615,7 +647,7 @@ as $$
 $$;
 
 -- The next call to make, with where it goes and what signs it. A parcel's calls go out in the order they were made, and
--- three at most at a time to one shop: a server slow to answer holds back no other.
+-- three at most at a time to one shop, or one while its server answers none: a slow server holds back no other.
 create function public.claim_api_callback(p_seconds integer)
 returns jsonb
 language plpgsql
@@ -634,7 +666,8 @@ begin
       where earlier.parcel_id = waiting.parcel_id and earlier.state in ('waiting', 'sending')
         and (earlier.created_at, earlier.id) < (waiting.created_at, waiting.id))
     and (select count(*) from public.api_callbacks as busy
-      where busy.customer_id = waiting.customer_id and busy.state = 'sending' and busy.sending_until >= now()) < 3
+      where busy.customer_id = waiting.customer_id and busy.state = 'sending' and busy.sending_until >= now())
+      < case when owner.callback_failing_since is null then 3 else 1 end
   order by waiting.next_attempt_at
   limit 1
   for update of waiting skip locked;
@@ -659,6 +692,9 @@ declare
   call public.api_callbacks;
   was_failing timestamptz;
 begin
+  -- The shop before its calls, as when it changes its address or sends some again.
+  select callback_failing_since into was_failing from public.api_customers
+  where id = (select customer_id from public.api_callbacks where id = p_id) for no key update;
   update public.api_callbacks set
     state = case when p_answered then 'answered' when p_next_attempt_at is null then 'failed' else 'waiting' end,
     next_attempt_at = case when not p_answered then p_next_attempt_at end,
@@ -666,7 +702,6 @@ begin
   where id = p_id and state = 'sending' returning * into call;
   if not found then return; end if;
   if p_answered then
-    select callback_failing_since into was_failing from public.api_customers where id = call.customer_id for update;
     update public.api_customers set callback_answered_at = now(), callback_failing_since = null, callback_warned_at = null
     where id = call.customer_id;
     if was_failing is not null then
@@ -690,6 +725,7 @@ as $$
 declare
   again integer;
 begin
+  perform 1 from public.api_customers where id = p_customer_id for no key update;
   with chosen as (
     select call.id from public.api_callbacks as call
     where call.customer_id = p_customer_id and call.state <> 'sending'
@@ -761,7 +797,9 @@ as $$
 declare
   gone integer;
 begin
-  delete from public.api_parcels where ended_at < now() - interval '30 days' or (test is not null and created_at < now() - interval '1 day');
+  delete from public.api_parcels where id in (select id from public.api_parcels
+    where ended_at < now() - interval '30 days' or (test is not null and created_at < now() - interval '1 day')
+    order by id for update skip locked);
   get diagnostics gone = row_count;
   delete from public.api_callbacks where created_at < now() - interval '7 days' and state in ('answered', 'failed');
   delete from public.api_carrier_checks where day < (now() at time zone 'UTC')::date - 40;
@@ -776,9 +814,9 @@ declare
 begin
   foreach signature in array array['count_api_usage(uuid,jsonb)', 'open_api_customer(uuid)', 'grant_api_pack(uuid,integer,text,integer,text,text)',
     'api_credits_left(uuid)', 'add_api_key(uuid,text,text,text,text)', 'register_api_parcels(uuid,jsonb,integer,integer)',
-    'claim_api_check(boolean,integer)',
+    'claim_api_check(boolean,integer,text[])',
     'record_api_check(text,integer,timestamptz,boolean,boolean,timestamptz,jsonb,text,jsonb)',
-    'take_api_carrier_check(text,integer)', 'delete_api_parcel(uuid,text)', 'set_api_callback(uuid,text,text)',
+    'take_api_carrier_check(text,integer,integer)', 'delete_api_parcel(uuid,text)', 'set_api_callback(uuid,text,text)',
     'replace_api_callback_secret(uuid,text)', 'claim_api_callback(integer)',
     'record_api_callback(text,boolean,integer,text,integer,timestamptz)', 'replay_api_callbacks(uuid,text,text)', 'api_shop_counts(uuid)',
     'claim_api_warnings()', 'purge_api_data()'] loop
@@ -788,24 +826,37 @@ begin
 end;
 $$;
 
--- The carriers' measures and the gaps' list count what readers follow: these two read packages without an owner's test.
+-- The dashboards' measures and the gaps' list count what readers follow: these read packages without an owner's test.
 do $migration$
 declare
+  part record;
   definition text;
   changed text;
 begin
-  definition := pg_get_functiondef('metrics.record_carrier_quality(date)'::regprocedure);
-  changed := replace(definition,
-    'where package.created_at >= starts - interval ''3 days'' and package.created_at < ends - interval ''3 days''',
-    'where package.created_at >= starts - interval ''3 days'' and package.created_at < ends - interval ''3 days''
-      and package.api_customer_id is null');
-  if changed = definition then raise exception 'metrics.record_carrier_quality has changed: leave the API''s parcels out by hand'; end if;
-  execute changed;
-
-  definition := pg_get_viewdef('private.tracking_gaps'::regclass);
-  changed := replace(definition, '(package.archived_at IS NULL)', '(package.archived_at IS NULL) AND (package.api_customer_id IS NULL)');
-  if changed = definition then raise exception 'private.tracking_gaps has changed: leave the API''s parcels out by hand'; end if;
-  execute 'create or replace view private.tracking_gaps as ' || changed;
+  for part in select * from (values
+    ('metrics.record_carrier_quality(date)', true,
+      'where package.created_at >= starts - interval ''3 days'' and package.created_at < ends - interval ''3 days''',
+      'where package.created_at >= starts - interval ''3 days'' and package.created_at < ends - interval ''3 days''
+      and package.api_customer_id is null'),
+    ('metrics.record_goals(date)', true, 'where package.created_at < bounds.ends
+      and (package.archived_at is null', 'where package.created_at < bounds.ends and package.api_customer_id is null
+      and (package.archived_at is null'),
+    ('metrics.record_goals(date)', true, 'and attempt.outcome in (''updated'', ''unchanged'', ''waiting'', ''error'', ''abandoned'')
+  ), parcel as (', 'and attempt.outcome in (''updated'', ''unchanged'', ''waiting'', ''error'', ''abandoned'')
+      and attempt.package_id not in (select package.id from public.packages as package where package.api_customer_id is not null)
+  ), parcel as ('),
+    ('private.tracking_gaps', false, '(package.archived_at IS NULL)', '(package.archived_at IS NULL) AND (package.api_customer_id IS NULL)'),
+    ('metrics.carrier_named_days', false, 'WHERE (carrier_named_by IS NOT NULL)', 'WHERE (carrier_named_by IS NOT NULL) AND (api_customer_id IS NULL)'),
+    ('metrics.unrecognized_number_weeks', false, 'WHERE (unrecognized_number IS NOT NULL)',
+      'WHERE (unrecognized_number IS NOT NULL) AND (api_customer_id IS NULL)'),
+    ('metrics.last_days_to_collect', false, 'WHERE ((package.carrier_data ? ''collect_by''::text)',
+      'WHERE ((package.api_customer_id IS NULL) AND (package.carrier_data ? ''collect_by''::text)')
+  ) as parts (name, is_function, before, after) loop
+    definition := case when part.is_function then pg_get_functiondef(part.name::regprocedure) else pg_get_viewdef(part.name::regclass) end;
+    changed := replace(definition, part.before, part.after);
+    if changed = definition then raise exception '% has changed: leave the API''s parcels out of it by hand', part.name; end if;
+    execute case when part.is_function then changed else format('create or replace view %s as %s', part.name, changed) end;
+  end loop;
 end;
 $migration$;
 

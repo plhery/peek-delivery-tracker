@@ -22,7 +22,7 @@ export const PATCH = apiRoute<Parameters>(async (context) => answeringRefusals(a
   const given = Object.fromEntries(Object.entries({ postcode, phone_last4, carrier, country }).filter(([, value]) => value !== undefined));
   if (!Object.keys(given).length) throw new HttpError(400, 'Send what the carrier asks for');
   // The carrier the shop named before still says what its postcode looks like.
-  return json(await typeParcel(store, customer.id, { ...(row.carrier && carrier === undefined ? { carrier: row.carrier } : {}), ...given, number: row.tracking_number }));
+  return json(await typeParcel(store, customer.id, { ...(row.carrier && carrier === undefined ? { carrier: row.carrier } : {}), ...given, number: row.tracking_number }, row.test ? undefined : row.id));
 }), { serviceRequired: true });
 
 /** Stops following a parcel and deletes it. */

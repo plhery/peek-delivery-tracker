@@ -43,7 +43,13 @@ export class CarrierLimits {
 
   /** Whether scheduled runs leave the carrier's parcels at `now`. */
   rests(carrier: string, now: number): boolean {
-    return (this.#restUntil.get(carrier) ?? 0) > now;
+    return this.until(carrier, now) > 0;
+  }
+
+  /** When the carrier's rest ends, as epoch milliseconds, zero when it is not resting at `now`. */
+  until(carrier: string, now: number): number {
+    const end = this.#restUntil.get(carrier) ?? 0;
+    return end > now ? end : 0;
   }
 
   /**

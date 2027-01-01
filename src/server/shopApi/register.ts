@@ -40,7 +40,8 @@ function invalid(field: Field, message: string, code = `invalid_${field}`): Shop
 function text(value: unknown, field: Field, most: number): string | null {
   if (value === null) return null;
   if (typeof value !== 'string' && typeof value !== 'number') throw invalid(field, `Send ${field} as text.`);
-  const written = String(value).replace(/[\u0000-\u001f\u007f]+/g, ' ').trim();
+  // Half an emoji, as cutting a text in two leaves, is one the database refuses, and the whole request with it.
+  const written = String(value).replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\p{Surrogate}/gu, '').trim();
   if ([...written].length > most) throw invalid(field, `${field} can be ${most} characters at most.`);
   return written || null;
 }
@@ -77,7 +78,7 @@ function given(value: JsonObject): Record<Field, string | null | undefined> {
   }
   if (fields.shipped_at) {
     const at = /^\d{4}-\d{2}-\d{2}(?:[T ].+)?$/.test(fields.shipped_at) ? Date.parse(fields.shipped_at) : Number.NaN;
-    if (!Number.isFinite(at)) throw invalid('shipped_at', 'Send the day it shipped as 2027-01-14, or the time as 2027-01-14T09:30:00Z.');
+    if (!(at >= Date.UTC(2000, 0, 1) && at < Date.UTC(2100, 0, 1))) throw invalid('shipped_at', 'Send the day it shipped as 2027-01-14, or the time as 2027-01-14T09:30:00Z.');
     fields.shipped_at = new Date(at).toISOString();
   }
   return fields;
@@ -175,6 +176,7 @@ export function requestedParcels(body: unknown): { list: boolean; parcels: unkno
 export type Registered = { parcel: ShopParcel; created: boolean } | { refusal: ShopApiError };
 
 const REFUSALS: Readonly<Record<string, () => ShopApiError>> = {
+  gone: () => new ShopApiError(404, 'not_found', 'There is no parcel with this id.'),
   no_credit: () => new ShopApiError(402, 'no_parcels_left', 'Your pack is empty, so this parcel was not added. The ones you already sent carry on.'),
   month_limit: () => new ShopApiError(429, 'month_limit', 'That is more parcels than Peek can take from you this month. Write to us and we\'ll see what we can do.'),
   input_limit: () => new ShopApiError(422, 'changed_too_often', 'This parcel\'s details were changed too many times.'),

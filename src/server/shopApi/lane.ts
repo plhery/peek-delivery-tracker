@@ -1,12 +1,12 @@
 import 'server-only';
 
 import { logOperationalEvent } from '../observability';
-import { trackingSyncDueAt, type TrackingSyncService } from '../trackingSync';
+import { deliveringCarrier, trackingSyncDueAt, type TrackingSyncService } from '../trackingSync';
 import type { JsonObject } from '../types';
 import { newId } from './keys';
 import { shopInputsWrite } from './inputs';
 import { callbackFor, checkedState, NEW_STATE, shopParcel, type CallbackPayload, type CallbackType, type Ended, type ShopParcelRow, type ShopParcelState } from './parcel';
-import { DAILY_CHECKS } from './settings';
+import { adapterOf, carriersOf, type ShopPace } from './pace';
 import type { ShopApiStore } from './store';
 import { testParcelStep } from './testParcels';
 
@@ -79,13 +79,43 @@ const sameInputs = (one: ShopParcelRow, other: ShopParcelRow) => (['carrier', 'p
 export type LaneTurn = 'checked' | 'put_off' | 'none';
 
 export class ShopLane {
-  constructor(readonly store: ShopApiStore, readonly sync: Pick<TrackingSyncService, 'syncShopPackage'>,
+  /** The adapters this lane's checks under way ask: a carrier has one check at a time. */
+  readonly #asking = new Set<string>();
+  /** The adapters left until a time: a reader's check had one, or its pace says to come back. Their parcels stay due. */
+  readonly #left = new Map<string, number>();
+  #claiming: Promise<unknown> = Promise.resolve();
+
+  constructor(readonly store: ShopApiStore, readonly sync: Pick<TrackingSyncService, 'syncShopPackage'>, readonly pace: ShopPace,
     readonly now: () => Date = () => new Date(), readonly random: () => number = Math.random) {}
 
-  /** Checks the next parcel that is due. */
+  /** Checks the next parcel due whose carrier is free. */
   async checkNext(signal?: AbortSignal): Promise<LaneTurn> {
-    const parcel = await this.store.claimCheck(false, CHECK_SECONDS);
-    return parcel ? await this.check(parcel, signal) : 'none';
+    // One claim at a time: each leaves out the carrier the one before took.
+    const claim = this.#claiming.then(async () => await this.#claim());
+    this.#claiming = claim.catch(() => undefined);
+    const claimed = await claim;
+    if (!claimed) return 'none';
+    const { parcel, adapter } = claimed;
+    try {
+      return await this.pace.during(async () => await this.check(parcel, signal));
+    } catch (error) {
+      if (!signal?.aborted) throw error;
+      // The server stops: the one that starts takes the parcel at once.
+      await this.#putOff(parcel, this.now().getTime());
+      return 'none';
+    } finally {
+      this.#asking.delete(adapter);
+    }
+  }
+
+  async #claim(): Promise<{ parcel: ShopParcelRow; adapter: string } | null> {
+    const now = this.now().getTime();
+    for (const [adapter, until] of this.#left) if (until <= now) this.#left.delete(adapter);
+    const parcel = await this.store.claimCheck(false, CHECK_SECONDS, [...this.#asking, ...this.#left.keys()].flatMap(carriersOf));
+    if (!parcel) return null;
+    const adapter = adapterOf(parcel.state.carrier ?? 'unknown');
+    this.#asking.add(adapter);
+    return { parcel, adapter };
   }
 
   /** Tells the next step of a test parcel's story. */
@@ -151,16 +181,24 @@ export class ShopLane {
     return await this.store.service.getPackage(String(stored.id)) ?? stored;
   }
 
-  /** One check of the package, or when to try again: behind a reader's, or once the carrier's day of checks is over. */
+  /** One check of the package, or when to try again: behind a reader's, or once its carrier may be asked again. */
   async #ask(stored: JsonObject, parcel: ShopParcelRow, signal?: AbortSignal) {
-    const now = this.now().getTime();
-    const carrier = String(stored.carrier);
-    const allowance = DAILY_CHECKS[carrier];
     const trigger = !parcel.last_checked_at ? 'added' : parcel.input_changed ? 'changed' : 'scheduled';
-    const outcome = await this.sync.syncShopPackage(stored, { trigger, ...(signal ? { signal } : {}) },
-      allowance === undefined ? undefined : async () => await this.store.takeCarrierCheck(carrier, allowance));
-    if (outcome === 'held') return now + HELD_RETRY_MS;
-    return outcome === 'refused' ? Math.ceil((now + 1) / DAY_MS) * DAY_MS + Math.round(this.random() * 4 * HOUR_MS) : outcome;
+    let free = 0;
+    const outcome = await this.sync.syncShopPackage(stored, { trigger, ...(signal ? { signal } : {}) }, async () => {
+      for (const carrier of new Set([String(stored.carrier), deliveringCarrier(stored)].map(adapterOf))) {
+        const until = await this.pace.until(carrier);
+        if (until === null) continue;
+        this.#left.set(carrier, until);
+        free = Math.max(free, until);
+      }
+      return free === 0;
+    });
+    if (outcome === 'held') {
+      free = this.now().getTime() + HELD_RETRY_MS;
+      this.#left.set(adapterOf(parcel.state.carrier ?? 'unknown'), free);
+    }
+    return outcome === 'held' || outcome === 'refused' ? free : outcome;
   }
 
   async #putOff(parcel: ShopParcelRow, until: number): Promise<LaneTurn> {

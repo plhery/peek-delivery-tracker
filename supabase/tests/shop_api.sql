@@ -89,6 +89,20 @@ begin
   if answer #>> '{results,0,outcome}' <> 'updated' or again.reference <> 'order-1' or again.label <> 'Lamp' or again.postcode <> '8001' or again.version <> 2 then
     raise exception 'A detail left out was lost: %', to_jsonb(again);
   end if;
+  -- Written as its carrier writes it, or changed by its id, it is the same parcel too.
+  answer := pg_temp.register(shop.id, jsonb_build_array(pg_temp.item('SHOPAPI0001', '{"number_key":"MPSSHOPAPI0001"}')));
+  if answer #>> '{results,0,outcome}' <> 'existing' then raise exception 'One parcel written two ways was paid twice: %', answer; end if;
+  update public.api_parcels set state = '{"status":"pending","needs":["postcode"]}' where id = parcel.id;
+  answer := pg_temp.register(shop.id, jsonb_build_array(pg_temp.item('ANOTHERFORM', jsonb_build_object('parcel_id', parcel.id, 'postcode', '8001'))));
+  if answer #>> '{results,0,outcome}' <> 'existing' or answer #>> '{results,0,parcel,state,needs,0}' <> 'postcode' then
+    raise exception 'The postcode it had took its question away: %', answer;
+  end if;
+  answer := pg_temp.register(shop.id, jsonb_build_array(pg_temp.item('ANOTHERFORM', jsonb_build_object('parcel_id', parcel.id, 'postcode', '8002'))));
+  if answer #>> '{results,0,parcel,id}' <> parcel.id or answer #> '{results,0,parcel,state,needs}' <> '[]' then
+    raise exception 'A postcode given leaves the question: %', answer;
+  end if;
+  answer := pg_temp.register(other.id, jsonb_build_array(pg_temp.item('ANOTHERFORM', jsonb_build_object('parcel_id', parcel.id, 'postcode', '8003'))));
+  if answer #>> '{results,0,outcome}' <> 'gone' then raise exception 'A shop changed another shop''s parcel: %', answer; end if;
   -- Another shop follows the same number as its own.
   answer := pg_temp.register(other.id, jsonb_build_array(pg_temp.item('SHOPAPI0001')));
   if answer #>> '{results,0,outcome}' <> 'created' or answer #>> '{results,0,parcel,id}' = parcel.id then raise exception 'Two shops share a parcel'; end if;
@@ -99,7 +113,9 @@ begin
 
   -- A check: nothing is told without an address, and the first answer spends the credit.
   due := null;
-  select * into due from public.claim_api_check(false, 300);
+  select * into due from public.claim_api_check(false, 300, array['unknown']);
+  if due.id is not null then raise exception 'A parcel of a carrier left for now was claimed'; end if;
+  select * into due from public.claim_api_check(false, 300, array['dhl']);
   if due.id is distinct from parcel.id then raise exception 'The parcel due was not claimed'; end if;
   select * into again from public.claim_api_check(false, 300);
   if again.id is not null then raise exception 'A parcel in its check was claimed again'; end if;
@@ -157,7 +173,7 @@ begin
   end if;
 
   -- No answer in thirty days: the credit goes back, and the number sent again starts afresh under its id.
-  answer := pg_temp.register(shop.id, jsonb_build_array(pg_temp.item('SHOPAPI0002')));
+  answer := pg_temp.register(shop.id, jsonb_build_array(pg_temp.item('SHOPAPI0002', '{"reference":"order-2","postcode":"8002"}')));
   parcel := jsonb_populate_record(null::public.api_parcels, answer #> '{results,0,parcel}');
   spot := (answer ->> 'left')::integer;
   parcel := public.record_api_check(parcel.id, parcel.version, now(), true, false, null, null, 'not_found');
@@ -166,7 +182,8 @@ begin
   end if;
   answer := pg_temp.register(shop.id, jsonb_build_array(pg_temp.item('SHOPAPI0002')));
   if answer #>> '{results,0,outcome}' <> 'created' or answer #>> '{results,0,parcel,id}' <> parcel.id
-      or (answer #>> '{results,0,parcel,version}')::integer <> parcel.version + 1 or (answer ->> 'left')::integer <> spot then
+      or (answer #>> '{results,0,parcel,version}')::integer <> parcel.version + 1 or (answer ->> 'left')::integer <> spot
+      or answer #>> '{results,0,parcel,reference}' <> 'order-2' or answer #>> '{results,0,parcel,postcode}' <> '8002' then
     raise exception 'The number sent again did not start afresh: %', answer;
   end if;
 
@@ -220,7 +237,12 @@ begin
   select * into due from public.claim_api_check(true, 60);
   if due.id <> parcel.id then raise exception 'The test parcel was not claimed apart'; end if;
 
-  if not public.take_api_carrier_check('fedex', 1) or public.take_api_carrier_check('fedex', 1) then raise exception 'The carrier''s allowance does not hold'; end if;
+  if public.take_api_carrier_check('fedex', 2, 60) is not null or public.take_api_carrier_check('fedex', 2, 60) not between now() and now() + interval '61 seconds'
+      or public.take_api_carrier_check('fedex', 2) is not null
+      or public.take_api_carrier_check('fedex', 2) <> ((now() at time zone 'UTC')::date + 1)::timestamp at time zone 'UTC'
+      or public.take_api_carrier_check('imile', null, 20) is not null or public.take_api_carrier_check('imile', null, 20) is null then
+    raise exception 'A carrier is asked more often than it bears';
+  end if;
 
   -- What is over goes: a parcel a month after its end, a test parcel after a day, a call after a week.
   update public.api_parcels set ended = 'delivered', ended_at = now() - interval '31 days' where number_key = 'SHOPAPI0001';
@@ -241,6 +263,13 @@ declare
 begin
   -- Peek's own lists know nothing of a shop's parcels.
   update public.packages set sync_status = 'error' where api_customer_id is not null;
+  update public.packages set created_at = now() - interval '4 days', carrier_named_by = 'format', unrecognized_number = 'automatic',
+    carrier_data = '{"collect_by":"2027-01-10"}' where api_customer_id is not null;
+  if exists (select 1 from metrics.carrier_named_days) or exists (select 1 from metrics.unrecognized_number_weeks)
+      or exists (select 1 from metrics.last_days_to_collect) then
+    raise exception 'A shop''s parcels count among the readers''';
+  end if;
+  perform metrics.record_goals((now() at time zone 'UTC')::date);
   if exists (select 1 from private.tracking_gaps as gap join public.packages as package on package.id = gap.package_id
       where package.api_customer_id is not null) then
     raise exception 'A shop''s parcel is listed among the gaps';

@@ -51,16 +51,17 @@ checks share the readers' holds on a number, a carrier and a browser, go after t
 seconds to start.
 
 A parcel is checked every 3 hours, every 30 minutes on the day it should arrive, every 6 hours before its first scan,
-every 12 hours once it has been silent for two weeks or waits for something from the shop, and an hour after a failure. Carriers that turn many
-requests away have a daily allowance for all shops together (`DAILY_CHECKS` in
-[`settings.ts`](../src/server/shopApi/settings.ts), with the other limits); their parcels then wait for the next day.
+every 12 hours once it has been silent for two weeks or waits for something from the shop, and an hour after a failure. A
+carrier has one check at a time. Those that bear few lookups are asked only so often, all shops together, some with a daily
+allowance (`CARRIER_PACE` in [`settings.ts`](../src/server/shopApi/settings.ts), with the other limits), and none while it rests
+from refusing the readers' lookups ([`pace.ts`](../src/server/shopApi/pace.ts)). Their parcels stay due, the oldest first.
 
 ## Calls to a shop's server
 
 `parcel.updated`, `parcel.needs_input` and `parcel.ended`, each with the whole parcel and its `version`, signed as
 [Standard Webhooks](https://www.standardwebhooks.com) says. Any 2xx within ten seconds is an answer. Without one Peek tries
 again for three days, each time later, and writes to the shop after one. A parcel's calls go out in order, three at a time to
-one shop. Only public HTTPS addresses are called, checked again at each connection, and redirects aren't followed.
+one shop and one while its server answers none. Only public HTTPS addresses are called, checked again at each connection, and redirects aren't followed.
 
 ## Keys
 

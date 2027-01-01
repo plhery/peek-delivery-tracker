@@ -1840,6 +1840,8 @@ export interface TrackingAdapter {
   browserOnly?(carrierId: string): boolean;
   /** Whether the carrier enters some scans at their planned time, which its own lookup holds back until due. */
   plannedScans?(carrierId: string): boolean;
+  /** Whether the adapter left the carrier alone by its own choice (shopApi/pace.ts): that says nothing of the carrier to other checks. */
+  turnedAway?(error: unknown): boolean;
   /**
    * `language`: the parcel owner's app language, in which a carrier that words its scans in several answers.
    * `postcodeCountry`: the country of a postcode from outside the carrier's home country.
@@ -5430,6 +5432,7 @@ export class TrackingSyncService {
       : this.adapter.fetch(carrierId, trackingNumber, trackingUrl, dpdPostcode, language, ...(postcodeCountry ? [postcodeCountry] : []))).then(
       (result) => { carrierRests.noteLookup(carrierId, undefined, this.now().getTime()); return result; },
       (error: unknown) => {
+        if (this.adapter.turnedAway?.(error)) throw error;
         carrierRests.noteLookup(carrierId, error, this.now().getTime());
         carrierLimits.noteLookup(carrierId, error, this.now().getTime());
         throw error;

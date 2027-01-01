@@ -23,6 +23,12 @@ describe('a parcel a shop sends', () => {
     expect(item.state).toMatchObject({ status: 'pending', carrier: 'dhl-ecommerce-nl', needs: [] });
   });
 
+  it('takes a text cut inside an emoji, and no day out of this century', () => {
+    expect(registerItem({ number: 'JVGL9999999980', label: 'Lamp \ud83c' }, 'live')).toMatchObject({ label: 'Lamp' });
+    expect(registerItem({ number: 'JVGL9999999980', label: 'Lamp 🎁' }, 'live')).toMatchObject({ label: 'Lamp 🎁' });
+    expect(refused({ number: 'JVGL9999999980', shipped_at: '0000-01-01' })).toMatchObject({ code: 'invalid_shipped_at' });
+  });
+
   it('takes one whose carrier wants a postcode without it, and says so', () => {
     expect(registerItem({ number: '123459999981', carrier: 'gls-de' }, 'live')).toMatchObject({ state: { needs: ['postcode'] }, package: { carrier: 'gls-de', dpd_postcode: null, carrier_named_by: 'reader' } });
     expect(registerItem({ number: '123459999981', carrier: 'gls-de', postcode: '10115' }, 'live')).toMatchObject({ state: { needs: [] }, package: { dpd_postcode: '10115' } });

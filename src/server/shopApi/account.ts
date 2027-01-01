@@ -11,7 +11,7 @@ import { ShopApiError } from './errors';
 import { newCallbackSecret, newKey, PARCEL_ID, type KeyMode } from './keys';
 import { shopParcel, type ShopParcelRow } from './parcel';
 import { cursorFrom, parcelPage } from './parcels';
-import { registered, registerItem } from './register';
+import { registered, registerItem, type RegisterItem } from './register';
 import { shopApiMode, shopApiUrl } from './settings';
 import { ShopApiStore, type ShopCallbackRow, type ShopCustomer, type ShopKeyRow, type ShopPackRow } from './store';
 import { wakeShopApi } from './worker';
@@ -144,9 +144,9 @@ export async function ownParcel(store: ShopApiStore, customerId: string, id: str
   return row;
 }
 
-/** Adds the parcel a shop typed on its page, or what a carrier asked for one it has: the same call as its server's. */
-export async function typeParcel(store: ShopApiStore, customerId: string, given: unknown): Promise<ListedParcel> {
-  const item = registerItem(given, 'live');
+/** Adds the parcel a shop typed on its page, or changes the one it has under `id`: the same call as its server's. */
+export async function typeParcel(store: ShopApiStore, customerId: string, given: unknown, id?: string): Promise<ListedParcel> {
+  const item: RegisterItem = { ...registerItem(given, 'live'), ...(id === undefined ? {} : { parcel_id: id }) };
   const { results } = await store.register(customerId, [item]);
   const answer = registered(results[0]!);
   if ('refusal' in answer) throw answer.refusal;

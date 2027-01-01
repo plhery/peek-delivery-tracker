@@ -12,10 +12,11 @@ insert into auth.users (id, email, is_anonymous) values
 do $$
 begin
   -- Every table that holds a parcel's rows is one the merge moves or keeps for Undo, but Peek AI's estimates, which stay
-  -- with no parcel when it goes, and a lookup's early answer, which no account's parcel has.
+  -- with no parcel when it goes, a lookup's early answer, which no account's parcel has, and a shop's parcel sent
+  -- through the API, which has no account either.
   if (select array_agg(distinct conrelid::regclass::text order by conrelid::regclass::text)
       from pg_constraint where confrelid = 'public.packages'::regclass and contype = 'f')
-    <> array['assistant_added_push_deliveries', 'delivery_emails', 'email_added_push_deliveries', 'handoff_rechecks',
+    <> array['api_parcels', 'assistant_added_push_deliveries', 'delivery_emails', 'email_added_push_deliveries', 'handoff_rechecks',
       'package_early_answers', 'package_email_notes', 'package_files', 'package_notes', 'package_twin_numbers', 'parcel_links', 'peek_ai_call_cases',
       'peek_ai_estimates', 'pickup_reminders', 'private.hand_stage_changes', 'private.package_merges', 'private.parcels_kept_apart', 'sync_jobs',
       'tracking_events', 'tracking_routing_signals', 'tracking_sync_attempts'] then

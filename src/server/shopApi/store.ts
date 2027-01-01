@@ -5,7 +5,7 @@ import { isRecord, type JsonObject } from '../types';
 import type { NewKey, KeyMode } from './keys';
 import type { CallbackPayload, CallbackType, Ended, ShopParcelRow, ShopParcelState } from './parcel';
 import type { RegisterItem } from './register';
-import { MOST_PARCELS, MOST_PARCELS_A_SHOP } from './settings';
+import { MOST_PARCELS, MOST_PARCELS_A_SHOP, type CarrierPace } from './settings';
 
 /** A row of `api_customers`. */
 export interface ShopCustomer {
@@ -226,8 +226,9 @@ export class ShopApiStore {
 
   // Checks.
 
-  async claimCheck(test: boolean, seconds: number): Promise<ShopParcelRow | null> {
-    return rowOf<ShopParcelRow>(await this.#call('claim_api_check', { p_test: test, p_seconds: seconds }));
+  /** The next parcel due, past those of the carriers in `skip` (`unknown` for a parcel without one yet), which stay due. */
+  async claimCheck(test: boolean, seconds: number, skip: readonly string[] = []): Promise<ShopParcelRow | null> {
+    return rowOf<ShopParcelRow>(await this.#call('claim_api_check', { p_test: test, p_seconds: seconds, p_skip: skip }));
   }
 
   /** Null when the shop changed the parcel since `version` was read: what was found is told again on the parcel as it is. */
@@ -248,8 +249,10 @@ export class ShopApiStore {
     });
   }
 
-  async takeCarrierCheck(carrier: string, limit: number): Promise<boolean> {
-    return await this.#call<boolean>('take_api_carrier_check', { p_carrier: carrier, p_limit: limit }) === true;
+  /** Counts a check of a carrier asked only so often: null when it may be asked now, else when to come back. */
+  async takeCarrierCheck(carrier: string, { aDay, apartSeconds }: CarrierPace): Promise<number | null> {
+    const free = await this.#call<string>('take_api_carrier_check', { p_carrier: carrier, p_limit: aDay ?? null, p_apart_seconds: apartSeconds });
+    return free ? Date.parse(free) : null;
   }
 
   // Calls to the shop's server.

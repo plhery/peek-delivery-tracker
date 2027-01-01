@@ -1,9 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { JsonObject } from '../types';
 import { checkAgainIn, endOf, ShopLane } from './lane';
+import { ShopPace } from './pace';
 import { NEW_STATE, type ShopParcelRow, type ShopParcelState } from './parcel';
 import type { ShopApiStore } from './store';
+import { CARRIER_PACE } from './settings';
 import { parcelRow } from './testing';
+import { ShopApiWorker } from './worker';
 
 const NOW = new Date('2027-01-14T12:00:00Z');
 const HOUR = 3_600_000;
@@ -23,18 +26,18 @@ const stored = (events: JsonObject[], more: JsonObject = {}): JsonObject => ({
 const sorted = { occurred_at: '2027-01-14T08:00:00+00:00', stage: 'in_transit', description: 'Sorted' };
 const added = { occurred_at: '2027-01-10T08:00:00+00:00', stage: 'pending', description: 'Tracking added' };
 
-interface Around { before?: JsonObject; after?: JsonObject; outcome?: string; allowed?: boolean; keeps?: boolean[]; current?: ShopParcelRow | null }
+interface Around { before?: JsonObject; after?: JsonObject; outcome?: string; free?: number | null; keeps?: boolean[]; current?: ShopParcelRow | null }
 
 /** A lane whose database is one parcel, and whose carrier's answer is `after`. */
 function lane(parcel: ShopParcelRow, around: Around = {}) {
-  const { before = stored([added]), outcome = 'successes', allowed = true, keeps = [true], current = parcel } = around;
+  const { before = stored([added]), outcome = 'updated', free = null, keeps = [true], current = parcel } = around;
   const after = around.after ?? before;
   let asked = false;
   const recorded: Recorded[] = [];
   const store = {
     claimCheck: vi.fn().mockResolvedValueOnce(parcel).mockResolvedValue(null),
     recordCheck: vi.fn(async (_: unknown, check: Recorded) => { recorded.push(check); return keeps.length > 1 ? keeps.shift()! : keeps[0]!; }),
-    postponeCheck: vi.fn(async () => undefined), takeCarrierCheck: vi.fn(async () => allowed), parcelById: vi.fn(async () => current),
+    postponeCheck: vi.fn(async () => undefined), takeCarrierCheck: vi.fn(async () => free), parcelById: vi.fn(async () => current),
     service: {
       getPackage: vi.fn(async () => (asked ? after : before)), readPackage: vi.fn(async () => after), updatePackageAtGeneration: vi.fn(async () => undefined),
     },
@@ -44,7 +47,8 @@ function lane(parcel: ShopParcelRow, around: Around = {}) {
     asked = true;
     return outcome;
   });
-  return { store, recorded, syncShopPackage, lane: new ShopLane(store as unknown as ShopApiStore, { syncShopPackage } as never, () => NOW, () => 0.5) };
+  const pace = new ShopPace(store.takeCarrierCheck, () => NOW.getTime());
+  return { store, recorded, syncShopPackage, lane: new ShopLane(store as unknown as ShopApiStore, { syncShopPackage } as never, pace, () => NOW, () => 0.5) };
 }
 
 describe('a check of a shop\'s parcel', () => {
@@ -79,13 +83,18 @@ describe('a check of a shop\'s parcel', () => {
   });
 
   it('goes after the readers, and keeps to what a carrier bears in a day', async () => {
-    const held = lane(parcelRow(), { outcome: 'held' });
+    const held = lane(parcelRow({ state: state() }), { outcome: 'held' });
     expect(await held.lane.checkNext()).toBe('put_off');
     expect(held.store.postponeCheck).toHaveBeenCalledWith('pcl_0000000000000001', '2027-01-14T12:00:20.000Z');
-    const spent = lane(parcelRow(), { before: stored([added], { carrier: 'fedex' }), allowed: false });
+    const spent = lane(parcelRow(), { before: stored([added], { carrier: 'fedex' }), free: NOW.getTime() + 2 * HOUR });
     expect(await spent.lane.checkNext()).toBe('put_off');
-    expect(spent.store.takeCarrierCheck).toHaveBeenCalledWith('fedex', 200);
-    expect(spent.store.postponeCheck).toHaveBeenCalledWith('pcl_0000000000000001', '2027-01-15T02:00:00.000Z');
+    expect(spent.store.takeCarrierCheck).toHaveBeenCalledWith('fedex', CARRIER_PACE.fedex);
+    expect(spent.store.postponeCheck).toHaveBeenCalledWith('pcl_0000000000000001', '2027-01-14T14:00:00.000Z');
+    // The other parcels of both carriers stay due until then.
+    await held.lane.checkNext();
+    await spent.lane.checkNext();
+    expect(held.store.claimCheck).toHaveBeenLastCalledWith(false, 300, ['dhl-ecommerce-nl']);
+    expect(spent.store.claimCheck).toHaveBeenLastCalledWith(false, 300, ['fedex']);
     expect([...held.recorded, ...spent.recorded]).toEqual([]);
   });
 
@@ -112,6 +121,73 @@ describe('a check of a shop\'s parcel', () => {
     const deleted = lane(row, { after: stored([sorted, added]), keeps: [false], current: null });
     await deleted.lane.checkNext();
     expect(deleted.store.postponeCheck).not.toHaveBeenCalled();
+  });
+});
+
+describe('the checks of many parcels', () => {
+  /** The real lane and worker for two minutes of the clock, over parcels due at once whose checks take four seconds each. */
+  async function twoMinutes(carriers: readonly string[]) {
+    vi.useFakeTimers({ now: NOW });
+    const due = carriers.map((carrier, index) => parcelRow({ id: `pcl_${index}`, package_id: `p${index}`, state: { ...NEW_STATE, carrier } }));
+    let requests = 0;
+    const counted = <T>(work: (...args: never[]) => T) => vi.fn(async (...args: never[]) => { requests += 1; return work(...args); });
+    const gone = new Map<string, number>();
+    const store = {
+      claimCheck: counted((_test: boolean, _seconds: number, skip: readonly string[]) => {
+        const row = due.find(({ id, state: { carrier } }) => (gone.get(id) ?? 0) <= Date.now() && !skip.includes(carrier!));
+        if (row) gone.set(row.id, Number.POSITIVE_INFINITY);
+        return row ?? null;
+      }),
+      postponeCheck: counted((id: string, until: string) => { gone.set(id, Date.parse(until)); }),
+      recordCheck: counted(() => true), takeCarrierCheck: counted(() => null), claimCallback: vi.fn(async () => null), purge: vi.fn(async () => 0),
+      warnings: vi.fn(async () => ({ low: [], silent: [] })),
+      service: {
+        syncQueue: vi.fn(async () => ({ account: { oldestSeconds: 0 }, lookup: { oldestSeconds: 0 } })),
+        getPackage: counted((id: string) => stored([added], { id, carrier: due[Number(id.slice(1))]!.state.carrier })),
+        readPackage: counted(() => stored([added])), updatePackageAtGeneration: counted(() => undefined),
+      },
+    };
+    const asking = new Set<unknown>();
+    const checked: unknown[] = [];
+    const syncShopPackage = vi.fn(async ({ carrier }: JsonObject) => {
+      if (asking.has(carrier)) return 'held';
+      asking.add(carrier);
+      await new Promise((resolve) => { setTimeout(resolve, 4_000); });
+      asking.delete(carrier);
+      checked.push(carrier);
+      return 'unchanged';
+    });
+    const lane = new ShopLane({ ...store, parcelById: vi.fn() } as unknown as ShopApiStore, { syncShopPackage } as never, new ShopPace(async () => null));
+    lane.tellNext = async () => 'none';
+    const worker = new ShopApiWorker(store as unknown as ShopApiStore, lane);
+    worker.start();
+    await vi.advanceTimersByTimeAsync(120_000);
+    const stopping = worker.stop();
+    await vi.advanceTimersByTimeAsync(20_000);
+    await stopping;
+    vi.useRealTimers();
+    return { checked, requests, postponed: store.postponeCheck.mock.calls.length };
+  }
+
+  it('asks one carrier without a pause, and leaves its other parcels due meanwhile', async () => {
+    const { checked, requests, postponed } = await twoMinutes(Array.from({ length: 500 }, () => 'dhl'));
+    expect(checked.length).toBeGreaterThanOrEqual(29);
+    expect(postponed).toBe(0);
+    expect(requests).toBeLessThan(checked.length * 12);
+  });
+
+  it('asks several carriers beside each other', async () => {
+    const { checked } = await twoMinutes(Array.from({ length: 300 }, (_, index) => ['dhl', 'gls-de', 'posta'][index % 3]!));
+    expect(checked.length).toBeGreaterThanOrEqual(80);
+  });
+
+  it('hands a parcel back when the server stops', async () => {
+    const { lane: checks, store, syncShopPackage, recorded } = lane(parcelRow());
+    const stop = new AbortController();
+    syncShopPackage.mockImplementation(async () => { stop.abort(new Error('stopping')); throw stop.signal.reason; });
+    expect(await checks.checkNext(stop.signal)).toBe('none');
+    expect(store.postponeCheck).toHaveBeenCalledWith('pcl_0000000000000001', NOW.toISOString());
+    expect(recorded).toEqual([]);
   });
 });
 

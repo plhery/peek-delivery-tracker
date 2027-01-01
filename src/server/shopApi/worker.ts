@@ -1,14 +1,15 @@
 import 'server-only';
 
-import { createAdapterRegistry, hostAdapterEnvironment } from '../adapterRegistry';
 import { UniversalTracker } from 'universal-parcel-scraper/node';
+import { createAdapterRegistry, hostAdapterEnvironment } from '../adapterRegistry';
 import { captureOperationalError, errorType, logOperationalEvent } from '../observability';
 import type { SupabaseServiceClient } from '../supabase';
-import { CarrierTrackingAdapter, TrackingSyncService } from '../trackingSync';
+import { TrackingSyncService } from '../trackingSync';
 import { WorkerShutdown } from '../trackingAudit';
 import { deliverCallback } from './callbacks';
 import { sendShopWarnings } from './emails';
 import { ShopLane } from './lane';
+import { ShopAdapter, ShopPace } from './pace';
 import { shopApiMode } from './settings';
 import { ShopApiStore } from './store';
 
@@ -28,12 +29,15 @@ const HELD_BACK_MS = 15_000;
 const UPKEEP_EVERY_MS = 15 * 60_000;
 
 /**
- * The checks' service: the readers' own way of reading a carrier, but with no tracking service to ask and without the keys
- * UPS and DHL gave for the readers' parcels. It shares what the readers' checks hold.
+ * The checks' service: the readers' own way of reading a carrier, but with no tracking service to ask, at the API's pace,
+ * and without the keys UPS and DHL gave for the readers' parcels or the few visits a day DHL's page of pickup points bears.
+ * It shares what the readers' checks hold.
  */
-export function shopSyncService(client: SupabaseServiceClient, readers: TrackingSyncService): TrackingSyncService {
-  const environment = hostAdapterEnvironment({ ...process.env, UPS_CLIENT_ID: undefined, UPS_CLIENT_SECRET: undefined, DHL_API_KEY: undefined });
-  const adapter = new CarrierTrackingAdapter(new UniversalTracker({ environment, providers: [] }), createAdapterRegistry(environment));
+export function shopSyncService(client: SupabaseServiceClient, readers: TrackingSyncService, pace: ShopPace): TrackingSyncService {
+  const environment = hostAdapterEnvironment({
+    ...process.env, UPS_CLIENT_ID: undefined, UPS_CLIENT_SECRET: undefined, DHL_API_KEY: undefined, DHL_DEVTOOLS_WS_ENDPOINT: undefined,
+  });
+  const adapter = new ShopAdapter(new UniversalTracker({ environment, providers: [] }), createAdapterRegistry(environment), pace);
   return new TrackingSyncService(client, adapter, null, undefined, null, { holds: readers.holds });
 }
 
@@ -72,6 +76,8 @@ class Loop {
         break;
       }
     } catch (error) {
+      // What a stop cut short is no failure.
+      if (this.#stopped) return;
       logOperationalEvent('shop_api_loop_failed', { loop: this.name, error_type: errorType(error) }, 'error');
       captureOperationalError(error, { component: 'shop-api', operation: this.name });
       wait = Math.max(this.idleMs, 15_000);
@@ -156,7 +162,8 @@ export function startShopApi(client: SupabaseServiceClient, readers: TrackingSyn
   if (current?.client === client || shopApiMode() === 'off') return;
   void current?.worker.stop();
   const store = new ShopApiStore(client);
-  const worker = new ShopApiWorker(store, new ShopLane(store, shopSyncService(client, readers)));
+  const pace = new ShopPace(async (carrier, allowed) => await store.takeCarrierCheck(carrier, allowed));
+  const worker = new ShopApiWorker(store, new ShopLane(store, shopSyncService(client, readers, pace), pace));
   globalWorker.__deliveryShopApi = { client, worker };
   worker.start();
 }

@@ -31,10 +31,10 @@ export async function addParcels(store: ShopApiStore, customerId: string, mode: 
   return { list, results };
 }
 
-/** A parcel of the shop that its key may see: a test key sees test parcels alone, and a live one real parcels. */
+/** A parcel of the shop that its key may see: a test key sees test parcels alone. A live one may have sent either. */
 export async function findParcel(store: ShopApiStore, customerId: string, mode: KeyMode, id: string): Promise<ShopParcelRow> {
   const row = await store.parcel(customerId, id);
-  if (!row || (row.test !== null) !== (mode === 'test')) {
+  if (!row || (mode === 'test' && row.test === null)) {
     throw new ShopApiError(404, 'not_found', mode === 'test' ? 'There is no test parcel with this id.' : 'There is no parcel with this id. Parcels are deleted 30 days after they end.');
   }
   return row;

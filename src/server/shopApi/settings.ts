@@ -30,8 +30,15 @@ export const MOST_PARCELS_A_CALL = 100;
 /** Requests a second for one shop, all its keys together. */
 export const CALLS_A_SECOND = 10;
 
+/** How often the API asks a carrier that bears few lookups: the least seconds between two checks, and the most in a UTC day. */
+export interface CarrierPace { apartSeconds: number; aDay?: number }
+
 /**
- * Carriers that turn many requests away: the checks the API makes of each in a UTC day, so that the readers' parcels
- * keep theirs.
+ * By adapter, so that the readers' parcels keep their share: carriers that turn many requests away have a daily allowance,
+ * and the others an address may ask only a few times in a minute or two, which the readers' lookups spend from too.
  */
-export const DAILY_CHECKS: Readonly<Record<string, number>> = { fedex: 200, 'royal-mail': 300, usps: 600 };
+export const CARRIER_PACE: Readonly<Record<string, CarrierPace>> = {
+  fedex: { apartSeconds: 120, aDay: 200 }, 'royal-mail': { apartSeconds: 90, aDay: 300 }, usps: { apartSeconds: 45, aDay: 600 },
+  'correios-br': { apartSeconds: 240, aDay: 300 },
+  aliexpress: { apartSeconds: 30 }, 'correos-chile': { apartSeconds: 90 }, imile: { apartSeconds: 20 }, 'poste-italiane': { apartSeconds: 12 },
+};

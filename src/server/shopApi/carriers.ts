@@ -3,7 +3,8 @@ import 'server-only';
 import { carrierInfo, CARRIER_IDS, type CarrierId } from 'universal-parcel-scraper';
 import { createAdapterRegistry } from '../adapterRegistry';
 import type { Need } from './parcel';
-import { DAILY_CHECKS } from './settings';
+import { adapterOf } from './pace';
+import { CARRIER_PACE } from './settings';
 
 /** A carrier the API can ask, as `GET /v1/carriers` gives it. */
 export interface ShopCarrier {
@@ -27,7 +28,7 @@ function shopCarrier(id: CarrierId): ShopCarrier {
     if (own) send.set(own, (send.get(own) ?? false) || optional !== true);
   }
   return {
-    id, name, countries: [...countries ?? []], send: [...send].map(([field, required]) => ({ field, required })), limited: id in DAILY_CHECKS,
+    id, name, countries: [...countries ?? []], send: [...send].map(([field, required]) => ({ field, required })), limited: CARRIER_PACE[adapterOf(id)]?.aDay !== undefined,
   };
 }
 

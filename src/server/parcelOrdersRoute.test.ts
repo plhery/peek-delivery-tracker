@@ -41,7 +41,7 @@ beforeEach(() => {
   vi.spyOn(SupabaseAuthenticator.prototype, 'validate').mockResolvedValue({ id: userId, email: null, authenticatedAt: null, sessionId: null });
   vi.spyOn(SupabaseServiceClient.prototype, 'markAddedBy').mockResolvedValue(undefined);
   // A number given is new to the account.
-  vi.spyOn(SupabaseUserClient.prototype, 'getPackageByTrackingNumber').mockResolvedValue(null);
+  vi.spyOn(SupabaseUserClient.prototype, 'followsNumber').mockResolvedValue(false);
 });
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); vi.mocked(recordParcelOrder).mockClear(); });
 
@@ -260,6 +260,7 @@ it('gives the order to the parcel that follows its number already, at no cost to
   const allowance = vi.spyOn(SupabaseServiceClient.prototype, 'claimAccountTracking').mockResolvedValue({ allowed: true, scope: null, overallUsed: 1 });
   vi.spyOn(SupabaseServiceClient.prototype, 'addAccountOrderNumber')
     .mockRejectedValueOnce(new SupabaseError('Supabase POST request failed (409)', 409, '23505'));
+  vi.spyOn(SupabaseUserClient.prototype, 'followsNumber').mockResolvedValue(true);
   vi.spyOn(SupabaseUserClient.prototype, 'getPackageByTrackingNumber').mockResolvedValue(parcel);
   const joined = { ...parcel, label: 'Boots' };
   const reload = vi.spyOn(SupabaseClient.prototype, 'getPackage').mockResolvedValue(joined);

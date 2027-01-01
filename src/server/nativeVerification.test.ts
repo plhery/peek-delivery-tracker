@@ -280,7 +280,7 @@ describe('signed-in requests', () => {
     vi.spyOn(SupabaseAuthenticator.prototype, 'validate').mockResolvedValue({ id: userId, email: null, authenticatedAt: null, sessionId: null });
     // The account's own allowance answers each request that gets past verification.
     claim = vi.spyOn(SupabaseServiceClient.prototype, 'claimAccountTracking').mockResolvedValue({ allowed: false, scope: 'account', overallUsed: 0 });
-    vi.spyOn(SupabaseUserClient.prototype, 'getPackageByTrackingNumber').mockResolvedValue(null);
+    vi.spyOn(SupabaseUserClient.prototype, 'followsNumber').mockResolvedValue(false);
     lines = [];
     vi.spyOn(console, 'log').mockImplementation((line: string) => { lines.push(line); });
   });

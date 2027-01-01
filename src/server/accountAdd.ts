@@ -44,7 +44,7 @@ export async function addAccountParcel(context: ApiContext, orderId?: string): P
   const client = requireUserClient(context);
   const service = requireService(context);
   // A number the account already follows costs no allowance: a shop's import sends one again for each of its orders.
-  if (!demo && !await client.getPackageByTrackingNumber(values.trackingNumber)) {
+  if (!demo && !await client.followsNumber(values.trackingNumber)) {
     await claimAccountTracking(service, userId, 'lookup');
     await verifyAmazonShippingAddition(values.carrier, values.trackingNumber);
   }

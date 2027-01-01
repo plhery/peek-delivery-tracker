@@ -1273,6 +1273,21 @@ describe('owner package PostgREST client', () => {
     ));
   });
 
+  it('says whether the account follows a number, its parcel\'s own or one merged into it, by an id alone', async () => {
+    const client = new SupabaseUserClient('https://database.example', 'public-key', 'token');
+    const request = vi.spyOn(client, 'request').mockResolvedValueOnce([{ id: 'package-1' }]).mockResolvedValueOnce([]);
+
+    await expect(client.followsNumber('FR3182317025')).resolves.toBe(true);
+    await expect(client.followsNumber('FR3182317025')).resolves.toBe(false);
+
+    expect(Object.fromEntries(new URL(String(request.mock.calls[0]![0]), 'https://database.example').searchParams)).toEqual({
+      select: 'id',
+      or: '(tracking_number.eq."FR3182317025",or(carrier_data->>original_tracking_number.eq."FR3182317025",'
+        + 'carrier_data->>merged_tracking_number.eq."FR3182317025"))',
+      limit: '1',
+    });
+  });
+
   it('changes carriers through the owner-scoped reset RPC', async () => {
     const client = new SupabaseUserClient('https://database.example', 'public-key', 'token');
     const request = vi.spyOn(client, 'request').mockResolvedValue(true);

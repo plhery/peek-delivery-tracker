@@ -87,7 +87,7 @@ it('only logs an hour whose allowance lasts at its pace, and says it is running 
 
 it('refuses additions and provider detection before spending provider resources', async () => {
   vi.spyOn(SupabaseServiceClient.prototype, 'claimAccountTracking').mockResolvedValue({ allowed: false, scope: 'account', overallUsed: 0 });
-  vi.spyOn(SupabaseUserClient.prototype, 'getPackageByTrackingNumber').mockResolvedValue(null);
+  vi.spyOn(SupabaseUserClient.prototype, 'followsNumber').mockResolvedValue(false);
   const verify = vi.spyOn(amazon, 'verifyAmazonShippingAddition');
   const check = vi.spyOn(amazon, 'checkAmazonShipping');
   const create = vi.spyOn(SupabaseServiceClient.prototype, 'createAccountPackage');

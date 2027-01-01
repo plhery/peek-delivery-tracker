@@ -37,7 +37,7 @@ beforeEach(() => {
   vi.spyOn(SupabaseServiceClient.prototype, 'accountOpenedAt').mockResolvedValue(new Date());
   vi.spyOn(SupabaseServiceClient.prototype, 'readerChecksUnderWay').mockResolvedValue([]);
   // A number added is new to the account.
-  vi.spyOn(SupabaseUserClient.prototype, 'getPackageByTrackingNumber').mockResolvedValue(null);
+  vi.spyOn(SupabaseUserClient.prototype, 'followsNumber').mockResolvedValue(false);
 });
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); });
 
@@ -314,15 +314,16 @@ it('answers 409 with the parcel for a number the account follows already, at no 
   const claim = vi.spyOn(SupabaseServiceClient.prototype, 'claimAccountTracking').mockResolvedValue({ allowed: false, scope: 'account', overallUsed: 30 });
   const create = vi.spyOn(SupabaseServiceClient.prototype, 'createAccountPackage')
     .mockRejectedValue(new SupabaseError('Supabase POST request failed (409)', 409, '23505'));
-  const existing = vi.spyOn(SupabaseUserClient.prototype, 'getPackageByTrackingNumber').mockResolvedValue(parcel);
+  const follows = vi.spyOn(SupabaseUserClient.prototype, 'followsNumber').mockResolvedValue(true);
+  vi.spyOn(SupabaseUserClient.prototype, 'getPackageByTrackingNumber').mockResolvedValue(parcel);
   const again = await add();
   expect(again.status).toBe(409);
   expect(await again.json()).toEqual({ error: 'This tracking number is already in your delivery box', packageId: parcel.id });
-  expect(existing).toHaveBeenCalledWith(parcel.tracking_number);
+  expect(follows).toHaveBeenCalledWith(parcel.tracking_number);
   expect(claim).not.toHaveBeenCalled();
   // A new number still needs the allowance, and is not added without it.
   create.mockClear();
-  existing.mockResolvedValue(null);
+  follows.mockResolvedValue(false);
   expect((await add()).status).toBe(429);
   expect(claim).toHaveBeenCalledOnce();
   expect(create).not.toHaveBeenCalled();

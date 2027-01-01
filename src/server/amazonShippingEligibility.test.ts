@@ -23,7 +23,7 @@ beforeEach(() => {
   vi.spyOn(console, 'log').mockImplementation(() => undefined);
   vi.spyOn(SupabaseAuthenticator.prototype, 'validate').mockResolvedValue({ id: userId, email: null, authenticatedAt: null, sessionId: null });
   vi.spyOn(background, 'wakeSyncWorker').mockImplementation(() => undefined);
-  vi.spyOn(SupabaseUserClient.prototype, 'getPackageByTrackingNumber').mockResolvedValue(null);
+  vi.spyOn(SupabaseUserClient.prototype, 'followsNumber').mockResolvedValue(false);
 });
 afterEach(() => { vi.restoreAllMocks(); vi.clearAllMocks(); vi.unstubAllEnvs(); });
 

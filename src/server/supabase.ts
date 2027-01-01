@@ -132,8 +132,12 @@ const PUSH_QUEUES = {
  * of a linked journey (`original_*`) or as a second number of the same parcel (`merged_*`).
  */
 function mergedInto(field: 'package_id' | 'tracking_number', value: string): string {
-  const quoted = `"${value.replace(/["\\]/g, '\\$&')}"`;
-  return `(carrier_data->>original_${field}.eq.${quoted},carrier_data->>merged_${field}.eq.${quoted})`;
+  return `(carrier_data->>original_${field}.eq.${quoted(value)},carrier_data->>merged_${field}.eq.${quoted(value)})`;
+}
+
+/** A value as a filter's list of conditions takes it. */
+function quoted(value: string): string {
+  return `"${value.replace(/["\\]/g, '\\$&')}"`;
 }
 
 export type SameParcelAnswer = 'merge' | 'keep_both' | 'undo' | 'dismiss';
@@ -4427,6 +4431,16 @@ export class SupabaseUserClient extends SupabaseClient {
   override async getPackageByTrackingNumber(trackingNumber: string): Promise<JsonObject | null> {
     const parcel = await super.getPackageByTrackingNumber(trackingNumber);
     return parcel ? this.owned(parcel) : null;
+  }
+
+  /**
+   * Whether the account follows this number, as getPackageByTrackingNumber finds its parcel and create_account_package
+   * refuses it. Every add asks, so it reads the parcel's id alone.
+   */
+  async followsNumber(trackingNumber: string): Promise<boolean> {
+    return rows(await this.request(`/rest/v1/packages?${query({
+      select: 'id', or: `(tracking_number.eq.${quoted(trackingNumber)},or${mergedInto('tracking_number', trackingNumber)})`, limit: '1',
+    })}`)).length > 0;
   }
 
   /** Writes the parcel's private note; null or blank deletes its text. False for a parcel that is not the account's. */

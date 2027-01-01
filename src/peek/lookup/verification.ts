@@ -1,4 +1,5 @@
 import { trackAction, type VerificationReason } from '../../lib/analytics';
+import { BROWSER_CHECK_META } from '../../lib/browserCheckConfig';
 import { deviceOnline } from '../../lib/maintenance';
 
 /**
@@ -176,8 +177,13 @@ const WIDGET_FAILED = (reason: VerificationReason) => reason === 'timeout' || re
  */
 const CUT_OFF = (reason: VerificationReason) => ['timeout', 'script', 'setup', 'unanswered'].includes(reason) || reason.startsWith('widget-300');
 
-/** Peek's settings for the check: the site key, or null when the server verifies no one. */
+/**
+ * Peek's settings for the check: the site key, or null when the server verifies no one. The page brings the key, so
+ * that Cloudflare's script needn't wait for it; one that brings none asks the server.
+ */
 async function siteKey(): Promise<string | null> {
+  const given = document.querySelector<HTMLMetaElement>(`meta[name="${BROWSER_CHECK_META}"]`)?.content;
+  if (given) return given;
   let configuration: { siteKey?: unknown };
   try {
     const response = await fetch('/api/public/verification', {

@@ -147,6 +147,28 @@ it('keeps a proof that comes after the check gave up, for the next try', async (
   await expect(getLookupProof()).resolves.toBe('late-proof');
   expect(window.turnstile?.render).toHaveBeenCalledTimes(1);
 });
+it('checks with the key the page brings, asking the server for none', async () => {
+  document.head.insertAdjacentHTML('beforeend', '<meta name="browser-check" content="page-key">');
+  delete window.turnstile;
+  // A page that has not asked for Cloudflare's script yet.
+  const page = await reloaded();
+  const form = page.mountLookupVerification(document.createElement('div'), 'en');
+  const script = () => document.querySelector('script[src^="https://challenges.cloudflare.com/"]');
+  try {
+    form.warm();
+    await vi.waitFor(() => expect(script()).not.toBeNull());
+    expect(fetch).not.toHaveBeenCalled();
+    window.turnstile = { render: vi.fn((_element, config) => { options = config; return 'widget'; }), remove: vi.fn() };
+    script()!.dispatchEvent(new Event('load'));
+    await complete();
+    await expect(page.getLookupProof()).resolves.toBe('verified-proof');
+    expect(options).toMatchObject({ sitekey: 'page-key' });
+    expect(vi.mocked(fetch).mock.calls.map(([, init]) => init?.method)).toEqual(['POST']);
+  } finally {
+    form.dispose();
+    for (const element of [script(), document.querySelector('meta[name="browser-check"]')]) element?.remove();
+  }
+});
 
 it('waits for the page verification instead of sending a request it would refuse', async () => {
   const request = vi.fn().mockResolvedValue(Response.json({ trackingNumber: 'TEST123456', carrier: 'unknown' }));

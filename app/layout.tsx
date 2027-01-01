@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from 'next';
+import { headers } from 'next/headers';
 import type { ReactNode } from 'react';
 import '../src/styles.css';
 import { APPEARANCE_BOOTSTRAP } from '../src/lib/appearanceConfig';
 import { smartAppBanner } from '../src/lib/appStore';
+import { BROWSER_CHECK_META } from '../src/lib/browserCheckConfig';
 import { ERROR_REPORTS_META } from '../src/lib/errorReportsConfig';
 import { documentLanguage, manifestPath } from '../src/lib/locale';
 import { SiteProvider } from '../src/EveryPage';
@@ -12,6 +14,7 @@ import { appStoreHeldBack, bannerApp } from '../src/server/appStoreRelease';
 import { peekAiOffered } from '../src/server/peekAi';
 import { offeredShops } from '../src/server/shopImport/rules';
 import { browserErrorReporting } from '../src/server/browserErrors';
+import { browserCheckKey } from '../src/server/lookupVerification';
 import { requestLocale, requestPageLanguage } from '../src/server/requestLocale';
 import { requestOrigin } from '../src/server/requestOrigin';
 import { PREVIEW_LOCALES, sitePicture, siteTitle, wordsIn } from '../src/server/sitePreview';
@@ -60,6 +63,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   // Where the page's scripts report their errors. A page keeps it with the scripts it loaded, so
   // a page open across a deploy still names the release its scripts belong to.
   const errorReports = browserErrorReporting();
+  const checkKey = browserCheckKey(await headers());
   const rating = appStoreRating();
   // A returning account refreshes its sign-in there first; open the connection while the page loads.
   const site = siteSettings();
@@ -78,6 +82,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             Here rather than in the metadata, which can follow the text. */}
         <meta name="format-detection" content="telephone=no" />
         {authOrigin && <link rel="preconnect" href={authOrigin} crossOrigin="anonymous" />}
+        {checkKey && <meta name={BROWSER_CHECK_META} content={checkKey} />}
         {errorReports && <meta name={ERROR_REPORTS_META} content={JSON.stringify(errorReports)} />}
       </head>
       {/* What the server's settings say about the site, such as whether the pages link the guides, which only the server knows. */}

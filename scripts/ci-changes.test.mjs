@@ -44,7 +44,7 @@ describe('test suite boundaries', () => {
   it('runs native tests for native code and build configuration', () => {
     for (const file of ['ios/PeekDeliveryTracker/Parcel.swift', 'ios/Configuration/Local.xcconfig.example',
       'ios/PeekDeliveryTracker/GeneratedAPIContract.swift',
-      'ios/PeekDeliveryTracker/Resources/AppIcon.icon/icon.json',
+      'ios/PeekDeliveryTracker/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png',
       'ios/PeekDeliveryTracker/Resources/en.lproj/InfoPlist.strings']) {
       assert.deepEqual(selectSuites([file]), ios, file);
     }

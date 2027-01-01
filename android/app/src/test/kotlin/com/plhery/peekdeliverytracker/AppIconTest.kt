@@ -37,9 +37,9 @@ import org.w3c.dom.Element
 import androidx.compose.ui.graphics.Canvas as ComposeCanvas
 
 /**
- * The app's icon (X-AD14), the iPhone's light one, drawn flat in app-icon.png: an adaptive icon, the mark's eyes on its
- * yellow, the eyes as large and in the same place under the launcher's mask as under iOS's, and the eyes alone for
- * themed icons. The share sheet shows it beside "Add to Peek" (ShareActivityTest).
+ * The app's icon (X-AD14), the iPhone's AppIcon.png: an adaptive icon, the mark's eyes on its yellow, the eyes as large
+ * and in the same place under the launcher's mask as under iOS's, and the eyes alone for themed icons. The share sheet
+ * shows it beside "Add to Peek" (ShareActivityTest).
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -82,7 +82,7 @@ class AppIconTest {
     }
 
     /**
-     * What the launcher's mask shows of the icon, the middle 72 of its 108 dp, drawn 1024 pixels wide is app-icon.png:
+     * What the launcher's mask shows of the icon, the middle 72 of its 108 dp, drawn 1024 pixels wide is AppIcon.png:
      * the same yellow, the same eyes in the same place, to a fraction of a pixel ([assertAlike]).
      */
     @Test
@@ -90,7 +90,10 @@ class AppIconTest {
         val side = 1024
         val icon = icon()
         val drawn = draw(listOf(icon.background, icon.foreground), side * 108 / 72, inset = side / 4, side = side)
-        val iPhone = ImageIO.read(File(System.getProperty("user.dir")).resolve("src/test/resources/app-icon.png"))
+        val iPhone = ImageIO.read(
+            File(System.getProperty("user.dir"))
+                .resolve("../../ios/PeekDeliveryTracker/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png"),
+        )
         assertEquals(side, iPhone.width)
         val expected = iPhone.getRGB(0, 0, side, side, null, 0, side)
         // The smallest step at an edge of the icon's: from the paper to the yellow, 168 in blue.
@@ -141,10 +144,10 @@ class AppIconTest {
 
     /**
      * Pixel by pixel [differences] as small as edges drawn in the same place give, where `step` is the least that two
-     * sides of an edge differ by. Edges are anti-aliased, by Skia here and by resvg in app-icon.png, and each
+     * sides of an edge differ by. Edges are anti-aliased, by Skia here and by Core Graphics in AppIcon.png, and each
      * renderer cuts curves into pieces its own way, so pixels on an edge differ a little: none by half the step, and
      * fewer than [EDGE_PIXELS] by more than [EDGE]. An edge half a pixel out moves its pixels by half the step, and an
-     * edge a pixel out moves some 3,200 of app-icon.png's pixels by more than [EDGE].
+     * edge a pixel out moves some 3,200 of AppIcon.png's pixels by more than [EDGE].
      */
     private fun assertAlike(differences: List<Int>, step: Int) {
         val apart = differences.count { it > EDGE }

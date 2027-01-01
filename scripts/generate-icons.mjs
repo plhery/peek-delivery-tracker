@@ -3,7 +3,7 @@
 import { Resvg } from '@resvg/resvg-js';
 import { createHash } from 'node:crypto';
 import sharp from 'sharp';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SUPPORTED_LOCALES } from '../src/lib/locale.ts';
@@ -29,29 +29,23 @@ function markSvg({ bleed = false, scale = 1 } = {}) {
 }
 
 /**
- * The mark as an Icon Composer document, from which Xcode draws the iPhone, iPad and Mac app's icon at every size and
- * in every look: the tile as its ground and the eyes in layers over it, the whites, the pupils, then the catchlights.
- * In the dark look the ground is dark and the whites take the tile's yellow (`dark` in mark.json); the system makes
- * the tinted and clear looks itself. The layers are flat: what shines at the icon's edge is the system's.
+ * The mark as a Mac app's icon, on Apple's grid. macOS doesn't mask an icon, so the icon is its own shape: on a canvas
+ * of 1024, a tile of 824 with corners of 185.4, 100 from every edge, over the shadow macOS icons cast.
  */
-function appIcon() {
-  const solid = (color) => ({ solid: `srgb:${[1, 3, 5].map((at) => (Number.parseInt(color.slice(at, at + 2), 16) / 255).toFixed(5)).join(',')},1.00000` });
-  const looks = (light, dark) => [{ value: solid(light) }, { appearance: 'dark', value: solid(dark) }];
-  const layers = { whites: shapes.slice(0, 2), pupils: [shapes[2], shapes[4]], catchlights: [shapes[3], shapes[5]] };
-  const layer = (name) => ({ glass: false, 'image-name': `${name}.svg`, name });
-  return {
-    layers: Object.entries(layers).map(([name, drawn]) => [`${name}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 ${size} ${size}">\n${drawn.map((shape) => `  ${element(shape)}\n`).join('')}</svg>\n`]),
-    document: {
-      'fill-specializations': looks(tile.fill, mark.dark.tile),
-      groups: [{
-        layers: [layer('catchlights'), layer('pupils'), { ...layer('whites'), 'fill-specializations': looks(shapes[0].fill, mark.dark.whites) }],
-        shadow: { kind: 'none', opacity: 0.5 },
-        specular: false,
-        translucency: { enabled: false, value: 0.5 },
-      }],
-      'supported-platforms': { squares: 'shared' },
-    },
-  };
+function macIconSvg() {
+  const canvas = 1024;
+  const side = 824;
+  const inset = (canvas - side) / 2;
+  const scale = side / size;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${canvas} ${canvas}">
+  <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+    <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#000" flood-opacity="0.5"/>
+  </filter>
+  <rect x="${inset}" y="${inset}" width="${side}" height="${side}" rx="185.4" fill="${tile.fill}" filter="url(#shadow)"/>
+  <g transform="translate(${inset} ${inset}) scale(${scale})">
+${shapes.map((shape) => `    ${element(shape)}\n`).join('')}  </g>
+</svg>
+`;
 }
 
 /**
@@ -133,13 +127,11 @@ await write('public/icons/icon-512.png', render(markSvg(), 512));
 await write('public/icons/badge-96.png', render(badgeSvg(), 96));
 await write('public/icons/icon-maskable-512.png', opaque(render(markSvg({ bleed: true, scale: maskableScale }), 512)));
 await write('public/icons/apple-touch-icon.png', opaque(render(markSvg({ bleed: true }), 180)));
-const { layers, document } = appIcon();
-const appIconFolder = 'ios/PeekDeliveryTracker/Resources/AppIcon.icon';
-mkdirSync(join(root, appIconFolder, 'Assets'), { recursive: true });
-await write(`${appIconFolder}/icon.json`, `${JSON.stringify(document, null, 2)}\n`);
-for (const [file, svg] of layers) await write(`${appIconFolder}/Assets/${file}`, svg);
-// The light icon flat, which AppIconTest compares the Android launcher's with.
-await write('android/app/src/test/resources/app-icon.png', opaque(render(markSvg({ bleed: true }), 1024)));
+await write('ios/PeekDeliveryTracker/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png', opaque(render(markSvg({ bleed: true }), 1024)));
+// Each size a Mac's icon comes in, from 16 points at 1x to 512 at 2x.
+for (const width of [16, 32, 64, 128, 256, 512, 1024]) {
+  await write(`ios/PeekDeliveryTracker/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon-mac-${width}.png`, render(macIconSvg(), width));
+}
 
 // The link preview, once per language. `public/og.svg` is the English drawing; its words are
 // replaced with each language's own. The text is set in the typeface the parcel pictures use,

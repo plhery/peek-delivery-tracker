@@ -5,14 +5,11 @@
 `mark.json` holds the app's mark: two eyes on a yellow tile, one drawing for every size.
 `PeekMark` draws it on the web; `PeekMarkArtwork.swift` holds the same shapes for the iPhone
 app, its widget and its Share extension, so edit both together. `npm run icons` draws the
-icon files in `public/icons`, `AppIcon.icon`, the Icon Composer document Xcode draws the iPhone, iPad
-and Mac app's icon from, and the link previews: `public/og.png` from
+icon files in `public/icons`, the iOS app icon, the Mac app's icon on Apple's grid (its own
+rounded tile with a margin, as macOS doesn't mask icons) and the link previews: `public/og.png` from
 `public/og.svg`, and one `public/og-<language>.png` per other language, with the words of
 `shared/locales`. It also writes their versions to `src/lib/peekPictures.json`. Run it
 after editing the mark, the preview or its words.
-
-The app's icon has a dark look too, in `mark.json`'s `dark`: the eyes turn yellow on a dark tile. The
-system makes the tinted and clear looks itself.
 
 `public/og.svg` is drawn by hand: it holds its own copy of the mark, of Pip and of the
 five trucks it shows, so redraw them there when they change. Every page shares this

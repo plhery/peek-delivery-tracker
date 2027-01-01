@@ -444,6 +444,10 @@ describe('a parcel from a shop, as served', () => {
     expect(shopFollow({ carrier: 'temu-order', tracking_number: 'NG020000006117' })).toBe('server');
     expect(shopFollow({ carrier: 'amazon-logistics', tracking_number: 'TBA730194826553' })).toBe('phone');
     expect(shopFollow({ carrier: 'colissimo', tracking_number: '6A12345678901' })).toBe('carrier');
+    // Amazon India's public tracker knows what it carries for other sellers, and no order of its own shop.
+    expect(shopFollow({ carrier: 'amazon-in', tracking_number: '370000000012', shop_site: 'amazon.in' })).toBe('phone');
+    expect(shopFollow({ carrier: 'amazon-in', tracking_number: '370000000012', shop_site: 'ebay.com' })).toBe('carrier');
+    expect(shopFollow({ carrier: 'amazon-in', tracking_number: '370000000012', shop_site: null })).toBe('carrier');
   });
 
   it('says its site and whether reading is paused, and other parcels are served as they are', () => {

@@ -13274,6 +13274,25 @@ describe('TrackingSyncService', () => {
     expect(isTrackingSyncDue({ ...parcel, sync_status: 'unsupported' }, new Date())).toBe(false);
   });
 
+  it('asks nobody for an order of Amazon India\'s own shop, which the app that added it follows, and its public tracker for any other number', async () => {
+    const number = '370000000012';
+    const client = fakeClient();
+    const adapter: TrackingAdapter = { fetch: vi.fn(), fetchUniversal: vi.fn() };
+    const ordered = { id: 'india-order', carrier: 'amazon-in', tracking_number: number, shop_site: 'amazon.in' };
+    await expect(new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter).syncPackage(ordered))
+      .resolves.toMatchObject({ unsupported: 1, errors: 0 });
+    expect(adapter.fetch).not.toHaveBeenCalled();
+    expect(adapter.fetchUniversal).not.toHaveBeenCalled();
+    expect(client.updatePackage).toHaveBeenCalledWith('india-order', { sync_status: 'unsupported', sync_error: null, last_synced_at: null });
+    expect(isTrackingSyncDue({ ...ordered, sync_status: 'unsupported' }, new Date())).toBe(false);
+
+    const carrier = new CarrierTrackingAdapter();
+    const track = vi.spyOn(carrier.registry.for('amazon-in')!, 'track').mockResolvedValue({ status: 'in_transit', current_stage: 'in_transit' });
+    await new TrackingSyncService(fakeClient() as unknown as SupabaseServiceClient, carrier)
+      .syncPackage({ id: 'india-seller', carrier: 'amazon-in', tracking_number: number });
+    expect(track.mock.calls[0][0]).toMatchObject({ number });
+  });
+
   it('dispatches confirmed Shipping without applying the retail guard or trying universal providers', async () => {
     const client = fakeClient();
     const adapter = new CarrierTrackingAdapter();

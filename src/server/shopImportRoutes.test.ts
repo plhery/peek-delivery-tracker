@@ -239,16 +239,17 @@ describe('Import from shops', () => {
       vi.spyOn(SupabaseServiceClient.prototype, 'markShopParcel').mockResolvedValue(undefined);
       const waiting = { id: packageId, carrier_data: {}, tracking_events: [], sync_status: 'pending', sync_error: null, last_synced_at: null,
         shop_site: 'amazon.fr', shop_read_at: null, shop_paused: null, shop_updates: null };
-      const said = async (trackingNumber: string, carrier: string) => {
-        vi.mocked(SupabaseUserClient.prototype.getPackage).mockResolvedValue({ ...waiting, tracking_number: trackingNumber, carrier });
-        const answer = await add({ trackingNumber, carrier, addedBy: 'shop', shopSite: 'amazon.fr' });
+      const said = async (trackingNumber: string, carrier: string, shopSite = 'amazon.fr') => {
+        vi.mocked(SupabaseUserClient.prototype.getPackage).mockResolvedValue({ ...waiting, tracking_number: trackingNumber, carrier, shop_site: shopSite });
+        const answer = await add({ trackingNumber, carrier, addedBy: 'shop', shopSite });
         expect(answer.status).toBe(201);
         return (await answer.json()).package.sync_status;
       };
       expect(await said(LOGISTICS, 'amazon-logistics')).toBe('unsupported');
+      expect(await said('370000000012', 'amazon-in', 'amazon.in')).toBe('unsupported');
       expect(await said('1Z999AA10123456784', 'ups')).toBe('pending');
       // Its first check is queued all the same: it stores what the answer said.
-      expect(SupabaseServiceClient.prototype.enqueueSyncJob).toHaveBeenCalledTimes(2);
+      expect(SupabaseServiceClient.prototype.enqueueSyncJob).toHaveBeenCalledTimes(3);
     });
 
     it('is refused from a site it doesn\'t list or that is paused, without its site, and for an account it isn\'t open to', async () => {
@@ -281,13 +282,15 @@ describe('Import from shops', () => {
     });
     afterEach(() => { vi.useRealTimers(); });
 
-    it('is the scans and summary of a parcel only the phone follows', async () => {
-      stored({ tracking_number: LOGISTICS, carrier: 'amazon-logistics', shop_site: 'amazon.fr' });
+    it.each([
+      ['amazon-logistics', LOGISTICS, 'amazon.fr'], ['amazon-in', '370000000012', 'amazon.in'],
+    ])('is the scans and summary of a parcel only the phone follows (%s)', async (carrier, number, from) => {
+      stored({ tracking_number: number, carrier, shop_site: from });
       const apply = vi.spyOn(SupabaseServiceClient.prototype, 'applyShopReading').mockResolvedValue(true);
-      const answer = await post(reading);
+      const answer = await post({ ...reading, site: from });
       expect(answer.status).toBe(200);
       const [, , site, written] = apply.mock.calls[0]!;
-      expect(site).toBe('amazon.fr');
+      expect(site).toBe(from);
       expect(written.values).toEqual({ current_stage: 'out_for_delivery', last_status_text: 'Arriving today', expected_delivery: '2026-12-12' });
       expect(written.events).toEqual([expect.objectContaining({ stage: 'out_for_delivery', location: 'Example Town', occurred_at: '2026-12-11T17:00:00.000Z' })]);
       expect(written.updates).toBeNull();

@@ -78,7 +78,7 @@ async function lookUp(context: ApiContext, progress: { stage: LookupStage; parce
     shopSite ? { site: shopSite, name: shopName(shop) } : null);
   if (shopSite) {
     recordShopImportAdded(shop ?? 'unknown', shopSite,
-      shopFollow({ carrier: values.carrier, tracking_number: values.trackingNumber }), appPlatform(context.request) ?? 'web', 'guest');
+      shopFollow({ carrier: values.carrier, tracking_number: values.trackingNumber, shop_site: shopSite }), appPlatform(context.request) ?? 'web', 'guest');
   }
   if (created.created) {
     await rememberLookupCountry(service, created.package, country, values.dpdPostcodeCountry, body.language);

@@ -122,14 +122,17 @@ describe('Import from shops for guests', () => {
     });
 
     it('answers at once that only the phone follows Amazon\'s own delivery, before its first check says so, and a carrier\'s parcel as stored', async () => {
-      const said = async (trackingNumber: string, carrier: string) => {
+      const counted = vi.spyOn(metrics, 'recordShopImportAdded');
+      const said = async (trackingNumber: string, carrier: string, shopSite = 'amazon.fr') => {
         create.mockResolvedValue({ link: storedLink(), created: true,
-          package: storedPackage({ tracking_number: trackingNumber, carrier, shop_read_at: null, sync_status: 'pending' }) });
-        const answer = await add({ trackingNumber, carrier, addedBy: 'shop', shopSite: 'amazon.fr' });
+          package: storedPackage({ tracking_number: trackingNumber, carrier, shop_site: shopSite, shop_read_at: null, sync_status: 'pending' }) });
+        const answer = await add({ trackingNumber, carrier, addedBy: 'shop', shopSite });
         expect(answer.status).toBe(201);
         return (await answer.json()).package.sync_status;
       };
       expect(await said(LOGISTICS, 'amazon-logistics')).toBe('unsupported');
+      expect(await said('370000000012', 'amazon-in', 'amazon.in')).toBe('unsupported');
+      expect(counted).toHaveBeenLastCalledWith('amazon', 'amazon.in', 'phone', 'apple', 'guest');
       expect(await said('1Z999AA10123456784', 'ups')).toBe('pending');
     });
 

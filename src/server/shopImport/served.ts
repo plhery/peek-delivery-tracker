@@ -21,10 +21,20 @@ export type ShopFollow = 'phone' | 'server' | 'carrier';
 /** The carriers that follow a shop's parcel by the share link the shop gives for it. */
 const SHARE_LINK_CARRIERS: ReadonlySet<string> = new Set(['amazon-order', 'temu-order']);
 
-export function shopFollow(parcel: { carrier?: unknown; tracking_number?: unknown }): ShopFollow {
+/**
+ * Whether only its buyer's Amazon account shows the parcel, so that no check asks anyone. Amazon India's public tracker
+ * knows what Amazon carries for other sellers and not an order of its own shop, under numbers that look alike: the site
+ * the parcel was added from (`shop_site`) tells them apart.
+ */
+export function onlyBuyerSees(parcel: { carrier?: unknown; tracking_number?: unknown; shop_site?: unknown }): boolean {
   const carrier = String(parcel.carrier ?? '');
-  if (SHARE_LINK_CARRIERS.has(carrier)) return 'server';
-  return requiresAmazonAccount(carrier, String(parcel.tracking_number ?? '')) ? 'phone' : 'carrier';
+  return requiresAmazonAccount(carrier, String(parcel.tracking_number ?? ''))
+    || (carrier === 'amazon-in' && typeof parcel.shop_site === 'string' && parcel.shop_site.startsWith('amazon.'));
+}
+
+export function shopFollow(parcel: { carrier?: unknown; tracking_number?: unknown; shop_site?: unknown }): ShopFollow {
+  if (SHARE_LINK_CARRIERS.has(String(parcel.carrier ?? ''))) return 'server';
+  return onlyBuyerSees(parcel) ? 'phone' : 'carrier';
 }
 
 /**

@@ -72,6 +72,7 @@ import {
   type SyncRunContext,
 } from './trackingAudit';
 import { isRecord, type JsonObject } from './types';
+import { onlyBuyerSees } from './shopImport/served';
 import { UniversalTracker } from 'universal-parcel-scraper/node';
 import { UNIVERSAL_SOURCES, universalPlan, type UniversalSource } from 'universal-parcel-scraper';
 import { catalogRules, clearConfirmation, detectionExpects, directCarrier, earlierParcelRows, FRESHNESS_WINDOW_MS, givenAgainRows, hasRoutingProgress, minimumInterval, oldLabel, ownRow, quietUntil, rereadStage, RoutingDeferred, routingFailure, routingGivenAgain, routingState, serviceFailure, storedRouting, TrackingRouter, usable, withoutEarlierParcel, type RoutedResult, type RoutingState } from './trackingRouting';
@@ -924,7 +925,7 @@ export function trackingSyncDueAt(parcel: JsonObject, now = new Date()): number 
   // A review demo parcel's scans are written in Peek: no carrier or provider is ever asked (reviewDemo.ts).
   if (isReviewDemoParcel(parcel)) return Infinity;
   if (parcel.sync_status === 'unsupported' && parcel.carrier === 'amazon-shipping' && parcel.sync_error === AMAZON_HISTORY_EXPIRED) return Infinity;
-  if (parcel.sync_status === 'unsupported' && requiresAmazonAccount(String(parcel.carrier), String(parcel.tracking_number ?? ''))) return Infinity;
+  if (parcel.sync_status === 'unsupported' && onlyBuyerSees(parcel)) return Infinity;
   const deferred = Date.parse(String(storedRouting(parcel).next_check_at ?? ''));
   const after = Number.isFinite(deferred) ? deferred : 0;
   if (awaitsPacedTurn(parcel) || awaitsRefusedCarrier(parcel)) return after;
@@ -4066,7 +4067,7 @@ export class TrackingSyncService {
     late?: (answer: Promise<RoutedResult | null>) => void,
   ): Promise<SyncOutcome> {
     const carrierId = String(parcel.carrier ?? '');
-    const accountRequired = requiresAmazonAccount(carrierId, String(parcel.tracking_number ?? ''));
+    const accountRequired = onlyBuyerSees(parcel);
     const unsupported = accountRequired || (!AUTOMATIC_CARRIER_IDS.has(carrierId) && !this.adapter.fetchUniversal);
     // Rows an older release stored of a reused number's earlier parcel, which today's rules
     // refuse: the check deletes them first and routes the parcel as if it never had them.

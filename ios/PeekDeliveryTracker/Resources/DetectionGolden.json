@@ -135135,6 +135135,25 @@
     ]
   },
   {
+    "input": "MY000000004821",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "jykj"
+    ],
+    "asked": [
+      "jykj"
+    ]
+  },
+  {
+    "input": "MY0000000048210",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "spx-my"
+    ]
+  },
+  {
     "input": "MY10002706",
     "carrier": "unknown",
     "confidence": "low",

@@ -150740,11 +150740,29 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "jykj",
+      "recognitionRank": 504
     },
-    "linkRules": [],
-    "detectionRules": [],
-    "helpUrl": "https://jykjwl.cn/text_lists_536.html"
+    "linkRules": [
+      {
+        "domains": [
+          "121.5.23.112"
+        ],
+        "pathPattern": "^/(?:en/)?trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
+    "detectionRules": [
+      {
+        "pattern": "^MY\\d{12}$",
+        "confidence": "low"
+      }
+    ],
+    "helpUrl": "https://jykjwl.cn/text_lists_536.html",
+    "trackingUrlTemplate": "http://121.5.23.112:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://121.5.23.112:8082/trackIndex.htm"
   },
   "jywlcn": {
     "displayName": "JYWLCN",

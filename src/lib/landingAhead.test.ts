@@ -159,6 +159,20 @@ describe('Track opens the landing', () => {
     page.unmount();
   });
 
+  it('and leaves the reader on the page after a Back to another part of it', () => {
+    vi.useFakeTimers();
+    const page = renderHook(() => useLanding('en', field));
+    act(() => page.result.current.open());
+    act(() => { window.dispatchEvent(new PopStateEvent('popstate')); });
+    expect(page.result.current.opening).toBe(false);
+    vi.advanceTimersByTime(60_000);
+    expect(assign).not.toHaveBeenCalled();
+    // Track opens it again, as a new document: the page was left in its place once.
+    act(() => page.result.current.open());
+    expect(assign).toHaveBeenCalledOnce();
+    page.unmount();
+  });
+
   it.each(['beforeunload', 'pagehide'])('and leaves a load the browser has begun meanwhile alone (%s)', (leaving) => {
     vi.useFakeTimers();
     const page = renderHook(() => useLanding('en', field));

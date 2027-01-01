@@ -63,11 +63,18 @@ export function useLanding(locale: Locale, field: RefObject<HTMLTextAreaElement 
     // The landing was loaded after all, and the reader is back on this page, which the browser had kept as it was.
     const back = (event: PageTransitionEvent) => { if (event.persisted) setOpening(false); };
     window.addEventListener('pageshow', back);
+    // Back to another part of this page: the router drops the landing it is fetching, and the reader stays here.
+    const stay = () => {
+      settle();
+      setOpening(false);
+    };
+    window.addEventListener('popstate', stay);
     return () => {
       window.removeEventListener('beforeunload', settle);
       window.removeEventListener('pagehide', settle);
       document.removeEventListener('click', leave);
       window.removeEventListener('pageshow', back);
+      window.removeEventListener('popstate', stay);
       settle();
       gone.current = true;
       asked = false;

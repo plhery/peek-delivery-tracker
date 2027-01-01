@@ -683,6 +683,8 @@ change the status shown: `early_answers_total` counts what it made of each ([OBS
 
 ## Refresh cadence
 
+This is the readers' parcels'. Those of shops have a cadence and a lane of their own, after these ([SHOP_API.md](SHOP_API.md)).
+
 The cadence is the same around the clock, but for a round sorted overnight and a parcel expected
 today (below): carriers and providers scan parcels across every time zone.
 

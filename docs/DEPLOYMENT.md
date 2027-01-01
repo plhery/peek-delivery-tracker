@@ -398,6 +398,11 @@ mentions it. [ARCHITECTURE.md](ARCHITECTURE.md) has what is kept and checked.
   `configuration.yaml`, which the integration signs in to. Gemini and OpenClaw take the address
   anywhere.
 
+## The tracking API for shops
+
+`PEEK_SHOP_API` turns it on, for invited accounts or for everyone ([SHOP_API.md](SHOP_API.md)). Shops call `/v1/*` from their
+servers: skip Cloudflare's challenges there as for `/mcp`, and keep rate limiting.
+
 ## Import from shops
 
 Open to every account and guest: the iPhone and Android apps read the reader's orders on a

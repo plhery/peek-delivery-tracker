@@ -1748,6 +1748,9 @@ only: no account, parcel or number. To set it up, give the role `LOGIN` and a pa
 add the data source and import the dashboard. In production, the Grafana container joins
 the Supabase stack's network to reach the database.
 
+Its "Tracking API for shops" row counts the shops, their parcels, checks and calls from `metrics.shop_api_days` and
+`metrics.shop_api_now` ([SHOP_API.md](SHOP_API.md)), and the sessions that opened its pages from Umami.
+
 Automated browsers run the website's analytics and press its buttons as readers do. Every panel
 from Umami therefore starts its query with a `website_event` of its own that leaves out the
 sessions of `ops_metrics.mostly_scripts`, a table in Umami's database

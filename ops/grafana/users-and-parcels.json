@@ -14023,13 +14023,575 @@
       "interval": "1d"
     },
     {
+      "type": "row",
+      "id": 1970,
+      "title": "Tracking API for shops",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 913,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "type": "stat",
+      "id": 1971,
+      "title": "Shops now",
+      "description": "Shops set up with the tracking API, and those that bought a pack; the parcels they follow, and how many of them have waited over 15 minutes for a check that was due; the calls waiting for a shop's server to answer, and the servers that answer none.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 914,
+        "w": 24,
+        "h": 4
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${datasource}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "select shops as \"Shops\", paying as \"Bought a pack\", followed as \"Parcels followed\", late as \"Checks late\", callbacks_waiting as \"Calls waiting\", silent_servers as \"Silent servers\"\nfrom metrics.shop_api_now"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "noValue": "0",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Checks late"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "text",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 20
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Silent servers"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "text",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/.*/",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "textMode": "value_and_name",
+        "wideLayout": true
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 1972,
+      "title": "Parcels shops sent, per day",
+      "description": "Parcels sent to the tracking API each UTC day: taken, refused (a number, a carrier or a pack that has nothing left), given back because no carrier ever knew them or the shop deleted them first, and test parcels.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 918,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${datasource}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "time_series",
+          "rawSql": "select (day::timestamp at time zone 'UTC') as time, registered as \"Taken\", refused as \"Refused\", returned as \"Given back\", tests as \"Test parcels\"\nfrom metrics.shop_api_days\nwhere $__timeFilter(day)\norder by 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "spanNulls": false,
+            "axisSoftMin": 0,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Taken"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#3987e5"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Refused"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#e34948"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Given back"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#e5a50a"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Test parcels"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#898781"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 1973,
+      "title": "Shops that sent parcels, per day",
+      "description": "Shops that sent at least one real parcel that UTC day.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 918,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${datasource}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "time_series",
+          "rawSql": "select (day::timestamp at time zone 'UTC') as time, shops as \"Shops\"\nfrom metrics.shop_api_days\nwhere $__timeFilter(day)\norder by 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "spanNulls": false,
+            "axisSoftMin": 0,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Shops"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#3987e5"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 1974,
+      "title": "Checks of shops' parcels, per day",
+      "description": "The checks of shops' parcels each UTC day, and those a carrier answered for the number.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 926,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${datasource}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "time_series",
+          "rawSql": "select (day::timestamp at time zone 'UTC') as time, checks as \"Checks\", answers as \"Answered\"\nfrom metrics.shop_api_days\nwhere $__timeFilter(day)\norder by 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "spanNulls": false,
+            "axisSoftMin": 0,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Checks"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#3987e5"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Answered"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#0ca30c"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 1975,
+      "title": "Calls to shops' servers, per day",
+      "description": "Each try of a call to a shop's server, and those without an answer: a call is tried again for three days.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 926,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${datasource}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "time_series",
+          "rawSql": "select (day::timestamp at time zone 'UTC') as time, callbacks as \"Calls\", callbacks_failed as \"No answer\"\nfrom metrics.shop_api_days\nwhere $__timeFilter(day)\norder by 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "spanNulls": false,
+            "axisSoftMin": 0,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Calls"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#3987e5"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "No answer"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#e34948"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "type": "table",
+      "id": 1976,
+      "title": "The pages on the tracking API, per week",
+      "description": "Sessions that opened the page on the tracking API for shops, its docs, its carriers and a shop's own pages, per week (from Monday, UTC), each session once a week. From Umami's screens (developers…).",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 934,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with website_event as not materialized (select e.* from public.website_event e where not exists (select 1 from ops_metrics.mostly_scripts m where m.session_id = e.session_id))\nselect date_trunc('week', e.created_at)::date as \"Week\",\n  count(distinct e.session_id) filter (where e.url_path = '/developers') as \"The page\",\n  count(distinct e.session_id) filter (where e.url_path = '/developers/docs') as \"Docs\",\n  count(distinct e.session_id) filter (where e.url_path = '/developers/carriers') as \"Carriers\",\n  count(distinct e.session_id) filter (where e.url_path like '/developers/account%') as \"A shop's own pages\"\nfrom website_event e\nwhere e.website_id = '1802c52e-466b-47e6-ac7f-f5a497655b1b' and $__timeFilter(e.created_at) and e.event_type = 1 and e.url_path like '/developers%'\ngroup by 1 order by 1 desc"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
+    },
+    {
       "id": 1900,
       "type": "row",
       "title": "As counted before 26 December 2026 (goes on 26 January 2027)",
       "collapsed": true,
       "gridPos": {
         "x": 0,
-        "y": 913,
+        "y": 942,
         "w": 24,
         "h": 1
       },
@@ -14045,7 +14607,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 861,
+            "y": 890,
             "w": 14,
             "h": 9
           },
@@ -14119,7 +14681,7 @@
           },
           "gridPos": {
             "x": 14,
-            "y": 861,
+            "y": 890,
             "w": 10,
             "h": 9
           },
@@ -14193,7 +14755,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 870,
+            "y": 899,
             "w": 16,
             "h": 12
           },
@@ -14283,7 +14845,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 882,
+            "y": 911,
             "w": 24,
             "h": 8
           },
@@ -14357,7 +14919,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 890,
+            "y": 919,
             "w": 24,
             "h": 9
           },
@@ -14495,7 +15057,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 899,
+            "y": 928,
             "w": 24,
             "h": 9
           },
@@ -14585,7 +15147,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 908,
+            "y": 937,
             "w": 24,
             "h": 9
           },
@@ -14659,7 +15221,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 917,
+            "y": 946,
             "w": 24,
             "h": 9
           },
@@ -14717,7 +15279,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 926,
+            "y": 955,
             "w": 24,
             "h": 8
           },
@@ -14775,7 +15337,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 934,
+            "y": 963,
             "w": 24,
             "h": 9
           },
@@ -14849,7 +15411,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 943,
+            "y": 972,
             "w": 24,
             "h": 8
           },
@@ -14907,7 +15469,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 951,
+            "y": 980,
             "w": 24,
             "h": 8
           },
@@ -14965,7 +15527,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 959,
+            "y": 988,
             "w": 24,
             "h": 9
           },
@@ -15010,7 +15572,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 968,
+            "y": 997,
             "w": 24,
             "h": 9
           },
@@ -15084,7 +15646,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 977,
+            "y": 1006,
             "w": 24,
             "h": 8
           },
@@ -15158,7 +15720,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 985,
+            "y": 1014,
             "w": 24,
             "h": 8
           },
@@ -15232,7 +15794,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 993,
+            "y": 1022,
             "w": 12,
             "h": 8
           },
@@ -15306,7 +15868,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 1001,
+            "y": 1030,
             "w": 24,
             "h": 9
           },
@@ -15396,7 +15958,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 1010,
+            "y": 1039,
             "w": 24,
             "h": 9
           },
@@ -15518,7 +16080,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 1019,
+            "y": 1048,
             "w": 14,
             "h": 9
           },
@@ -15592,7 +16154,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 1028,
+            "y": 1057,
             "w": 24,
             "h": 9
           },
@@ -15666,7 +16228,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 1037,
+            "y": 1066,
             "w": 12,
             "h": 9
           },

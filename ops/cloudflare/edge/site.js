@@ -50,7 +50,7 @@ const site = {
   sessionCookie: /(?:^|;\s*)sb-[^=]*=/,
   /** Hosts that only ever answer JSON: Supabase's auth. */
   jsonHosts: ['auth.peektracker.com'],
-  apiPath: /^\/(?:api|mcp|oauth\/(?:token|register|revoke))(?:\/|$)/,
+  apiPath: /^\/(?:api|v1|mcp|oauth\/(?:token|register|revoke))(?:\/|$)/,
   /** What checks the server: its answer goes out as it is, so a watcher still sees the server down. */
   healthPath: /^\/health(?:\/|$)/,
   /** The pages that are the same for everyone, written from content/: the carriers' pages and the guides. */

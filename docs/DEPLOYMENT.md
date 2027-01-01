@@ -749,7 +749,8 @@ only once they are gone ([OBSERVABILITY.md](OBSERVABILITY.md)).
 
 Accounts have separate persistent daily budgets for parcel additions and
 carrier detections: `ACCOUNT_LOOKUPS_PER_DAY` (default 30) and
-`ACCOUNT_DETECTIONS_PER_DAY` (default 60). Accounts cost nothing to make, so every
+`ACCOUNT_DETECTIONS_PER_DAY` (default 60). Adding a number the account already follows
+spends nothing. Accounts cost nothing to make, so every
 account also shares an hourly budget for each: `ACCOUNT_LOOKUPS_PER_HOUR` (default 100)
 and `ACCOUNT_DETECTIONS_PER_HOUR` (default 200). Once it is used up, every account is
 refused until the next hour (UTC). `0` disables that work. Cached and local carrier

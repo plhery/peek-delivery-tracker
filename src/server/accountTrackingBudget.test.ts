@@ -5,7 +5,7 @@ import { POST as detect } from '../../app/api/carriers/detect/route';
 import { claimAccountTracking } from './accountTrackingBudget';
 import { SupabaseAuthenticator } from './auth';
 import * as observability from './observability';
-import { SupabaseServiceClient } from './supabase';
+import { SupabaseServiceClient, SupabaseUserClient } from './supabase';
 import * as amazon from './amazonShippingEligibility';
 
 const userId = 'e8000000-0000-4000-8000-000000000001';
@@ -87,6 +87,7 @@ it('only logs an hour whose allowance lasts at its pace, and says it is running 
 
 it('refuses additions and provider detection before spending provider resources', async () => {
   vi.spyOn(SupabaseServiceClient.prototype, 'claimAccountTracking').mockResolvedValue({ allowed: false, scope: 'account', overallUsed: 0 });
+  vi.spyOn(SupabaseUserClient.prototype, 'getPackageByTrackingNumber').mockResolvedValue(null);
   const verify = vi.spyOn(amazon, 'verifyAmazonShippingAddition');
   const check = vi.spyOn(amazon, 'checkAmazonShipping');
   const create = vi.spyOn(SupabaseServiceClient.prototype, 'createAccountPackage');

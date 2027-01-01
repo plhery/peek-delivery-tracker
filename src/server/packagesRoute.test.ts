@@ -36,6 +36,8 @@ beforeEach(() => {
   // The account's apps were open a moment ago: the read brings no check forward.
   vi.spyOn(SupabaseServiceClient.prototype, 'accountOpenedAt').mockResolvedValue(new Date());
   vi.spyOn(SupabaseServiceClient.prototype, 'readerChecksUnderWay').mockResolvedValue([]);
+  // A number added is new to the account.
+  vi.spyOn(SupabaseUserClient.prototype, 'getPackageByTrackingNumber').mockResolvedValue(null);
 });
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); });
 
@@ -306,6 +308,24 @@ it('answers 409 in the words the clients know when the account holds all the ope
   const response = await add();
   expect(response.status).toBe(409);
   expect(await response.json()).toEqual({ error: 'Your delivery box has reached its parcel limit' });
+});
+
+it('answers 409 with the parcel for a number the account follows already, at no cost to its allowance, used up or not', async () => {
+  const claim = vi.spyOn(SupabaseServiceClient.prototype, 'claimAccountTracking').mockResolvedValue({ allowed: false, scope: 'account', overallUsed: 30 });
+  const create = vi.spyOn(SupabaseServiceClient.prototype, 'createAccountPackage')
+    .mockRejectedValue(new SupabaseError('Supabase POST request failed (409)', 409, '23505'));
+  const existing = vi.spyOn(SupabaseUserClient.prototype, 'getPackageByTrackingNumber').mockResolvedValue(parcel);
+  const again = await add();
+  expect(again.status).toBe(409);
+  expect(await again.json()).toEqual({ error: 'This tracking number is already in your delivery box', packageId: parcel.id });
+  expect(existing).toHaveBeenCalledWith(parcel.tracking_number);
+  expect(claim).not.toHaveBeenCalled();
+  // A new number still needs the allowance, and is not added without it.
+  create.mockClear();
+  existing.mockResolvedValue(null);
+  expect((await add()).status).toBe(429);
+  expect(claim).toHaveBeenCalledOnce();
+  expect(create).not.toHaveBeenCalled();
 });
 
 it('keeps a parcel an email added in doubt once its owner adds the same number', async () => {

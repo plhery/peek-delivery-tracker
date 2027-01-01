@@ -40,6 +40,8 @@ beforeEach(() => {
   vi.spyOn(console, 'error').mockImplementation(() => undefined);
   vi.spyOn(SupabaseAuthenticator.prototype, 'validate').mockResolvedValue({ id: userId, email: null, authenticatedAt: null, sessionId: null });
   vi.spyOn(SupabaseServiceClient.prototype, 'markAddedBy').mockResolvedValue(undefined);
+  // A number given is new to the account.
+  vi.spyOn(SupabaseUserClient.prototype, 'getPackageByTrackingNumber').mockResolvedValue(null);
 });
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); vi.mocked(recordParcelOrder).mockClear(); });
 
@@ -254,8 +256,8 @@ it('keeps the order when its number is refused: no such order, a number followed
   expect(recordParcelOrder).not.toHaveBeenCalled();
 });
 
-it('gives the order to the parcel that follows its number already, and answers with that parcel', async () => {
-  vi.spyOn(SupabaseServiceClient.prototype, 'claimAccountTracking').mockResolvedValue({ allowed: true, scope: null, overallUsed: 1 });
+it('gives the order to the parcel that follows its number already, at no cost to the allowance, and answers with that parcel', async () => {
+  const allowance = vi.spyOn(SupabaseServiceClient.prototype, 'claimAccountTracking').mockResolvedValue({ allowed: true, scope: null, overallUsed: 1 });
   vi.spyOn(SupabaseServiceClient.prototype, 'addAccountOrderNumber')
     .mockRejectedValueOnce(new SupabaseError('Supabase POST request failed (409)', 409, '23505'));
   vi.spyOn(SupabaseUserClient.prototype, 'getPackageByTrackingNumber').mockResolvedValue(parcel);
@@ -270,6 +272,7 @@ it('gives the order to the parcel that follows its number already, and answers w
     method: 'POST', body: { p_user_id: userId, p_order_id: orderId, p_package_id: parcel.id, p_label: 'Boots' },
   });
   expect(reload).toHaveBeenCalledWith(parcel.id);
+  expect(allowance).not.toHaveBeenCalled();
   expect(queue).not.toHaveBeenCalled();
   expect(vi.mocked(recordParcelOrder).mock.calls).toEqual([['joined', 'web']]);
 });

@@ -25,10 +25,10 @@ import { DELIVERIES_FULL_MESSAGE, newPackageValues } from './validation';
 
 /**
  * Adds the parcel a request's body names to the signed-in account, as Add does: the browser check, the daily
- * allowance, the account's checks, its duplicate rule and its limit, then the first check. With `orderId`, the parcel
- * takes the place of that order without a number (parcel_orders), with its title unless the body names one, and its
- * note; a number the account already follows gives the order to that parcel (joinAccountOrder), which is the answer, and
- * any other refused number keeps the order.
+ * allowance (but for a number it follows already), the account's checks, its duplicate rule and its limit, then the
+ * first check. With `orderId`, the parcel takes the place of that order without a number (parcel_orders), with its
+ * title unless the body names one, and its note; a number the account already follows gives the order to that parcel
+ * (joinAccountOrder), which is the answer, and any other refused number keeps the order.
  */
 export async function addAccountParcel(context: ApiContext, orderId?: string): Promise<Response> {
   const { raw, value: body } = await readJsonBody(context.request);
@@ -41,12 +41,13 @@ export async function addAccountParcel(context: ApiContext, orderId?: string): P
   const userId = requireUser(context).id;
   // A review demo number is filed under its scenario's carrier, costs no allowance and is never checked (reviewDemo.ts).
   const demo = reviewDemoCarrier(userId, values.trackingNumber);
-  if (!demo) {
-    await claimAccountTracking(requireService(context), userId, 'lookup');
-    await verifyAmazonShippingAddition(values.carrier, values.trackingNumber);
-  }
   const client = requireUserClient(context);
   const service = requireService(context);
+  // A number the account already follows costs no allowance: a shop's import sends one again for each of its orders.
+  if (!demo && !await client.getPackageByTrackingNumber(values.trackingNumber)) {
+    await claimAccountTracking(service, userId, 'lookup');
+    await verifyAmazonShippingAddition(values.carrier, values.trackingNumber);
+  }
   const input = [
     values.trackingNumber,
     values.label,

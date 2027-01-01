@@ -837,6 +837,8 @@ export class SupabaseClient {
       ['or', `(shop_return.is.null,shop_return->>back_at.lt.${before},and(shop_return->>back_at.is.null,shop_return->>started_at.lt.${before}))`],
       // A one-off parcel has no list to leave: it is forgotten with its links.
       ['one_off', 'is.false'],
+      // A shop's has none either: it is deleted a month after its end.
+      ['api_customer_id', 'is.null'],
     ]);
     const archived = rows(await this.request(`/rest/v1/packages?${params}`, {
       method: 'PATCH',
@@ -1873,7 +1875,7 @@ export class SupabaseServiceClient extends SupabaseClient {
    * identities instead of the public event list, which the worker never reads.
    */
   override async getPackage(packageId: string): Promise<JsonObject | null> {
-    const select = `${PACKAGE_COLUMNS},current_stage,tracking_generation,user_id,one_off,sync_revision,${SYNC_EXTRAS}`;
+    const select = `${PACKAGE_COLUMNS},current_stage,tracking_generation,user_id,one_off,api_customer_id,sync_revision,${SYNC_EXTRAS}`;
     const params = query({
       select,
       id: `eq.${packageId}`,
@@ -1886,6 +1888,11 @@ export class SupabaseServiceClient extends SupabaseClient {
     })}`))[0] ?? null;
   }
 
+  /** A parcel as the apps read one, whoever it belongs to: what a shop's answer is made from (shopApi/parcel.ts). */
+  async readPackage(packageId: string): Promise<JsonObject | null> {
+    return await super.getPackage(packageId);
+  }
+
   /**
    * Scheduled sync candidates: every account's open parcels, archived ones included. One-off parcels come from
    * listFollowedOneOffPackages and listUnfiledOneOffPackages. All three lists come without what the sync loaders
@@ -1893,7 +1900,7 @@ export class SupabaseServiceClient extends SupabaseClient {
    * reads with them the ones the run takes, and those whose cadence reads their stored rows.
    */
   override async listActivePackages(): Promise<JsonObject[]> {
-    return await this.activePackages(ACTIVE_PACKAGE_SELECT, [['one_off', 'is.false']]);
+    return await this.activePackages(ACTIVE_PACKAGE_SELECT, [['one_off', 'is.false'], ['api_customer_id', 'is.null']]);
   }
 
   /**
@@ -1989,6 +1996,7 @@ export class SupabaseServiceClient extends SupabaseClient {
     const params = query([
       ['select', 'id,user_id,tracking_number,carrier,current_stage,last_synced_at,sync_status,sync_error,carrier_data,created_at'],
       ['archived_at', 'is.null'],
+      ['api_customer_id', 'is.null'],
       ['or', `(created_at.gte.${addedSince.toISOString()},and(carrier.in.(unknown,intl-post),current_stage.not.in.(delivered,returned)))`],
       ...(before ? [['created_at', `lt.${before}`] as [string, string]] : []),
       ['and', '(or(current_stage.not.in.(delivered,returned),carrier.in.(unknown,intl-post)),'

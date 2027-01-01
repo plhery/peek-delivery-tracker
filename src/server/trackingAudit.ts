@@ -89,6 +89,11 @@ export interface SyncRunContext {
   onSchedule?: boolean;
   /** When the check was queued, for one a reader's change queued. */
   requestedAt?: string;
+  /**
+   * The check of a shop's parcel (shopApi/lane.ts): carriers asked directly alone, and nothing kept of it but the
+   * parcel and its log lines, as the attempts, health and review lists are about what readers follow.
+   */
+  shop?: true;
 }
 
 /**
@@ -571,7 +576,7 @@ export class TrackingSyncAudit {
       lookups: Object.fromEntries(this.#lookups),
     };
     // Telemetry must never change a tracking result. A skipped check refreshed nothing: it counts in no refresh rate.
-    if (outcome !== 'skipped') {
+    if (outcome !== 'skipped' && !this.context.shop) {
       try { recordRefresh(this.configuredCarrier, completion.sourceCarrier, outcome); } catch { /* metrics only */ }
     }
     await this.writeAudit('complete_attempt', async () => {
@@ -587,7 +592,7 @@ export class TrackingSyncAudit {
         await this.client.recordTrackingRoutingSignals(this.attemptId, this.packageId, this.trackingNumber, [...this.#signals.values()]);
       });
     }
-    if (scheduledCheck(this.context) && !this.context.signal?.aborted && completion.evaluateHealth !== false
+    if (scheduledCheck(this.context) && !this.context.shop && !this.context.signal?.aborted && completion.evaluateHealth !== false
       && ['updated', 'unchanged', 'waiting', 'error'].includes(completion.outcome)) {
       // A carrier whose own lookup answered normally, repeating the thin answer of the parcel's previous
       // scheduled check, works: it withdrew scans it had shown, and only it can add them back. Like a
@@ -715,6 +720,7 @@ export class TrackingSyncAudit {
       attempt_id: this.attemptId,
       job_id: this.context.jobId ?? null,
       trigger: this.context.trigger,
+      ...(this.context.shop ? { shop: true } : {}),
       carrier: this.configuredCarrier,
       package_id: this.packageId,
       tracking_number: this.trackingNumber,
@@ -722,6 +728,7 @@ export class TrackingSyncAudit {
   }
 
   private async writeAudit(operation: string, write: () => Promise<void>, failure = 'tracking_sync_audit_write_failed'): Promise<void> {
+    if (this.context.shop) return;
     try {
       await write();
     } catch (error) {

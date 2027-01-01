@@ -25,6 +25,7 @@ import { PickupReminderService, PickupReminderWorker } from './pickupReminders';
 import { FriendshipPushService, FriendshipPushWorker } from './friendshipPush';
 import { ReviewQueueReplay } from './reviewQueues';
 import { serviceClient } from './runtime';
+import { startShopApi, stopShopApi } from './shopApi/worker';
 import { startShopWaits, stopShopWaits } from './shopWaits';
 import { BACKGROUND_SYNC_PRIORITY, SyncJobLeaseLost, type SupabaseServiceClient } from './supabase';
 import { WorkerShutdown, type SyncReason, type SyncTrigger } from './trackingAudit';
@@ -846,6 +847,8 @@ export function startBackgroundServices(): BackgroundRuntime | null {
   reviews.start();
   // A shop's link that named no parcel yet is asked again every few minutes' run (shopWaits.ts).
   startShopWaits(client);
+  // The parcels shops follow through the API, after every reader's (shopApi/worker.ts).
+  startShopApi(client, service);
   // Sign-in codes Auth could not send, and a day's sends near the mail service's allowance (email/limits.ts).
   startOutgoingEmailWatch(client);
   logOperationalEvent('background_services_started', {
@@ -887,5 +890,5 @@ export async function drainBackgroundServices(): Promise<void> {
   runtime.reviews.stop();
   stopShopWaits();
   stopOutgoingEmailWatch();
-  await Promise.all([runtime.worker.drain(), ...runtime.readerWorkers.map((reader) => reader.drain())]);
+  await Promise.all([runtime.worker.drain(), ...runtime.readerWorkers.map((reader) => reader.drain()), stopShopApi()]);
 }

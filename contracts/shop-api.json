@@ -1,0 +1,1058 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Peek Tracker API",
+    "version": "1.0.0",
+    "description": "Send a tracking number and Peek calls your server when the parcel moves. Call it from your server, never from a page: a key in a page is anyone's."
+  },
+  "servers": [
+    {
+      "url": "/v1"
+    }
+  ],
+  "security": [
+    {
+      "key": []
+    }
+  ],
+  "paths": {
+    "/parcels": {
+      "post": {
+        "operationId": "addParcels",
+        "summary": "Follow a parcel, or up to a hundred",
+        "description": "The same number sent twice is the same parcel, and counts once: what the second call gives, such as a postcode, is added to it. Of a list, each parcel is answered on its own, in the order it was sent.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/NewParcel"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/NewParcel"
+                    },
+                    "minItems": 1,
+                    "maxItems": 100
+                  }
+                ]
+              },
+              "example": {
+                "number": "1234567899",
+                "reference": "order-1042"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The parcel, followed from now on.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Parcel"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "For one parcel, the one you had already sent. For a list, an answer for each.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/Parcel"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Results"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Your pack is empty, so this parcel was not added. The ones you already sent carry on.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Peek can't use what you sent. `message` says why, and `field` where.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The key is missing, wrong or was turned off.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "More than ten calls in a second. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Peek can't answer right now. Try again in a minute.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "listParcels",
+        "summary": "Your parcels",
+        "description": "Newest change first, or oldest change first with `updated_since`, so that the last page ends at now.",
+        "parameters": [
+          {
+            "name": "reference",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "The parcels of an order."
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "One status, or several with commas between."
+          },
+          {
+            "name": "updated_since",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "Those that changed since."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "`next` of the page before."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of parcels.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "parcels",
+                    "next"
+                  ],
+                  "properties": {
+                    "parcels": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Parcel"
+                      }
+                    },
+                    "next": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "Send it as `cursor` for the next page. Null on the last."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A filter Peek can't read.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The key is missing, wrong or was turned off.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "More than ten calls in a second. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Peek can't answer right now. Try again in a minute.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/parcels/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^pcl_[0-9A-Za-z]{22}$"
+          },
+          "description": "The parcel's id, as Peek gave it."
+        }
+      ],
+      "get": {
+        "operationId": "getParcel",
+        "summary": "One parcel",
+        "description": "What Peek knows. The carrier isn't asked for it: Peek looks on its own, about every three hours, and every half hour on the day of delivery.",
+        "responses": {
+          "200": {
+            "description": "The parcel.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Parcel"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not one of your parcels.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The key is missing, wrong or was turned off.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "More than ten calls in a second. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Peek can't answer right now. Try again in a minute.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteParcel",
+        "summary": "Stop following a parcel and delete it",
+        "responses": {
+          "204": {
+            "description": "Gone."
+          },
+          "404": {
+            "description": "Not one of your parcels.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The key is missing, wrong or was turned off.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "More than ten calls in a second. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Peek can't answer right now. Try again in a minute.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/carriers": {
+      "get": {
+        "operationId": "listCarriers",
+        "summary": "The carriers Peek reads",
+        "responses": {
+          "200": {
+            "description": "Every carrier, by name.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "carriers"
+                  ],
+                  "properties": {
+                    "carriers": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Carrier"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The key is missing, wrong or was turned off.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "More than ten calls in a second. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Peek can't answer right now. Try again in a minute.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/balance": {
+      "get": {
+        "operationId": "getBalance",
+        "summary": "How many parcels you have left",
+        "responses": {
+          "200": {
+            "description": "What your packs have left.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Balance"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The key is missing, wrong or was turned off.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "More than ten calls in a second. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Peek can't answer right now. Try again in a minute.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "webhooks": {
+    "parcel.updated": {
+      "post": {
+        "operationId": "parcel_updated",
+        "summary": "Something changed: the status, a scan, the expected day",
+        "description": "Sent to the callback address, signed as Standard Webhooks (https://www.standardwebhooks.com) describes: `webhook-id`, `webhook-timestamp` and `webhook-signature`. Answer with any 2xx within ten seconds.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Callback"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Heard."
+          }
+        }
+      }
+    },
+    "parcel.needs_input": {
+      "post": {
+        "operationId": "parcel_needs_input",
+        "summary": "The carrier wants something before it shows the parcel",
+        "description": "Sent to the callback address, signed as Standard Webhooks (https://www.standardwebhooks.com) describes: `webhook-id`, `webhook-timestamp` and `webhook-signature`. Answer with any 2xx within ten seconds.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Callback"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Heard."
+          }
+        }
+      }
+    },
+    "parcel.ended": {
+      "post": {
+        "operationId": "parcel_ended",
+        "summary": "The last call about a parcel, two days after it arrived or once Peek stops looking",
+        "description": "Sent to the callback address, signed as Standard Webhooks (https://www.standardwebhooks.com) describes: `webhook-id`, `webhook-timestamp` and `webhook-signature`. Answer with any 2xx within ten seconds.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Callback"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Heard."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "key": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "`peek_live_…` for real parcels, `peek_test_…` for test numbers such as PEEK-TEST-JOURNEY."
+      }
+    },
+    "schemas": {
+      "NewParcel": {
+        "type": "object",
+        "required": [
+          "number"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "number": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "The tracking number."
+          },
+          "reference": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Your order number. It comes back with every call.",
+            "maxLength": 200
+          },
+          "carrier": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The carrier's id, as GET /carriers lists it. Leave it out and Peek works it out.",
+            "maxLength": 60
+          },
+          "postcode": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Where the parcel is going. GLS, Mondial Relay and Colis Privé show nothing without it.",
+            "maxLength": 16
+          },
+          "phone_last4": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The last four digits of the recipient's phone number, which a few carriers take.",
+            "maxLength": 30
+          },
+          "country": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Where it's going, as two letters. It helps when two carriers use the same kind of number.",
+            "maxLength": 2
+          },
+          "shipped_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The day it shipped, or the time. Carriers use numbers again, and this keeps Peek on the right parcel.",
+            "maxLength": 40
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "For you: a shop's name, if you look after several.",
+            "maxLength": 120
+          }
+        }
+      },
+      "Status": {
+        "type": "string",
+        "enum": [
+          "pending",
+          "registered",
+          "accepted",
+          "in_transit",
+          "customs",
+          "out_for_delivery",
+          "failed_attempt",
+          "ready_for_pickup",
+          "exception",
+          "delivered",
+          "returned"
+        ],
+        "description": "- `pending`: No carrier knows it yet.\n- `registered`: There's a label. The carrier hasn't got the parcel.\n- `accepted`: The carrier has it.\n- `in_transit`: It's moving.\n- `customs`: It's at customs.\n- `out_for_delivery`: It's on the van.\n- `failed_attempt`: They came, and couldn't leave it.\n- `ready_for_pickup`: It's waiting at a shop, a locker or a post office.\n- `exception`: Something's wrong: lost, damaged or refused.\n- `delivered`: It's there.\n- `returned`: It went back to the sender."
+      },
+      "Scan": {
+        "type": "object",
+        "required": [
+          "at",
+          "place",
+          "status",
+          "text"
+        ],
+        "properties": {
+          "at": {
+            "type": "string",
+            "description": "With the carrier's own offset where its clock is known, in UTC where it isn't, or the day alone."
+          },
+          "place": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Where, in the carrier's words."
+          },
+          "status": {
+            "$ref": "#/components/schemas/Status"
+          },
+          "text": {
+            "type": "string",
+            "description": "What happened, in the carrier's words."
+          }
+        }
+      },
+      "Parcel": {
+        "type": "object",
+        "example": {
+          "id": "pcl_8Hk2vQ4mZk7tR1xW9cYb3N",
+          "number": "1234567899",
+          "reference": "order-1042",
+          "label": null,
+          "status": "out_for_delivery",
+          "carrier": "dhl",
+          "carriers": [
+            "dhl"
+          ],
+          "needs": [],
+          "expected": "2027-01-14",
+          "expected_from": null,
+          "pickup_point": null,
+          "pickup_until": null,
+          "scan": {
+            "at": "2027-01-14T07:41:00+01:00",
+            "place": "Zürich",
+            "status": "out_for_delivery",
+            "text": "Out for delivery"
+          },
+          "scans": [
+            {
+              "at": "2027-01-14T07:41:00+01:00",
+              "place": "Zürich",
+              "status": "out_for_delivery",
+              "text": "Out for delivery"
+            },
+            {
+              "at": "2027-01-13T23:05:00+01:00",
+              "place": "Basel",
+              "status": "in_transit",
+              "text": "Cleared customs"
+            }
+          ],
+          "ended": null,
+          "version": 5,
+          "test": false,
+          "created_at": "2027-01-12T15:20:11Z",
+          "updated_at": "2027-01-14T06:44:52Z",
+          "last_checked_at": "2027-01-14T06:44:50Z",
+          "last_answer_at": "2027-01-14T06:44:50Z"
+        },
+        "required": [
+          "id",
+          "number",
+          "reference",
+          "label",
+          "status",
+          "carrier",
+          "carriers",
+          "needs",
+          "expected",
+          "expected_from",
+          "pickup_point",
+          "pickup_until",
+          "scan",
+          "scans",
+          "ended",
+          "version",
+          "test",
+          "created_at",
+          "updated_at",
+          "last_checked_at",
+          "last_answer_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "number": {
+            "type": "string"
+          },
+          "reference": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Your order number."
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What you gave."
+          },
+          "status": {
+            "$ref": "#/components/schemas/Status"
+          },
+          "carrier": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Who has the parcel now. Null until Peek knows."
+          },
+          "carriers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Everyone who carries it, or who may while Peek works it out."
+          },
+          "needs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "postcode",
+                "phone_last4",
+                "carrier"
+              ]
+            },
+            "description": "What Peek is missing. Send the parcel again with it."
+          },
+          "expected": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The day it should arrive.",
+            "format": "date"
+          },
+          "expected_from": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The first day it may arrive, when the carrier gives several.",
+            "format": "date"
+          },
+          "pickup_point": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Where it waits to be collected."
+          },
+          "pickup_until": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The last day to collect it.",
+            "format": "date"
+          },
+          "scan": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Scan"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The newest scan."
+          },
+          "scans": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Scan"
+            },
+            "description": "Every scan, newest first, a hundred at most."
+          },
+          "ended": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "delivered",
+              "returned",
+              "not_found",
+              "silent",
+              null
+            ],
+            "description": "Why Peek stopped looking. `not_found`: no carrier knew it within 30 days, and it cost nothing. `silent`: no news for 60 days."
+          },
+          "version": {
+            "type": "integer",
+            "description": "One more with each change. Keep the highest when two calls arrive out of order."
+          },
+          "test": {
+            "type": "boolean"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "last_checked_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "When Peek last asked.",
+            "format": "date-time"
+          },
+          "last_answer_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "When a carrier last answered.",
+            "format": "date-time"
+          }
+        }
+      },
+      "Results": {
+        "type": "object",
+        "required": [
+          "results"
+        ],
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "required": [
+                    "parcel"
+                  ],
+                  "properties": {
+                    "parcel": {
+                      "$ref": "#/components/schemas/Parcel"
+                    }
+                  }
+                },
+                {
+                  "$ref": "#/components/schemas/Error"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "Carrier": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "countries",
+          "send",
+          "limited"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "countries": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "send": {
+            "type": "array",
+            "description": "What to send beside the number.",
+            "items": {
+              "type": "object",
+              "required": [
+                "field",
+                "required"
+              ],
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "enum": [
+                    "postcode",
+                    "phone_last4"
+                  ]
+                },
+                "required": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "limited": {
+            "type": "boolean",
+            "description": "It turns many requests away, so Peek asks it only so often in a day."
+          }
+        }
+      },
+      "Balance": {
+        "type": "object",
+        "required": [
+          "left",
+          "packs"
+        ],
+        "properties": {
+          "left": {
+            "type": "integer"
+          },
+          "packs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "left",
+                "of",
+                "expires_at"
+              ],
+              "properties": {
+                "left": {
+                  "type": "integer"
+                },
+                "of": {
+                  "type": "integer"
+                },
+                "expires_at": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Callback": {
+        "type": "object",
+        "required": [
+          "type",
+          "timestamp",
+          "data"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "parcel.updated",
+              "parcel.needs_input",
+              "parcel.ended"
+            ]
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Parcel"
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "For your program."
+              },
+              "message": {
+                "type": "string",
+                "description": "For whoever reads your log."
+              },
+              "field": {
+                "type": "string",
+                "description": "The field it is about."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

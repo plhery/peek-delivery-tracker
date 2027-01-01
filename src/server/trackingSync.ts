@@ -1299,7 +1299,7 @@ function numberKey(parcel: JsonObject): string {
  * number, which takes one call at a time across servers (acquire_tracking_provider), so a second check
  * would find it busy.
  */
-function checkKeys(parcel: JsonObject, background: boolean): string[] {
+function checkKeys(parcel: JsonObject, background: boolean, asked = askedProviders()): string[] {
   const carrier = String(parcel.carrier ?? '');
   const data = isRecord(parcel.carrier_data) ? parcel.carrier_data : {};
   const routing = isRecord(data.routing) ? data.routing : {};
@@ -1312,7 +1312,6 @@ function checkKeys(parcel: JsonObject, background: boolean): string[] {
     carriers: [carrier], trackingNumber: number, background, observed: observedCoverage(carrier),
     enableTrack123: true, enablePostalNinja: process.env.TRACKING_ENABLE_POSTAL_NINJA === 'true',
   }).sources;
-  const asked = askedProviders();
   const allowed = plan?.filter((source) => providerAllowed(source, asked));
   const provider = [routing.preferred_provider, data.tracking_provider].find((value) => typeof value === 'string' && value !== ''
     && providerAllowed(value, asked)) ?? allowed?.[0];
@@ -2995,7 +2994,7 @@ export class TrackingSyncService {
   /** The parcels of each kind the last scheduled run that could list them found due (measureOverdue). */
   readonly #lastDue: { account?: DueRecord; lookup?: DueRecord; unfollowed?: DueRecord } = {};
   /** What the checks under way hold, the scheduled run's and the single parcels' alike. */
-  readonly #holds = new CheckHolds(BROWSER_CHECKS);
+  readonly holds: CheckHolds;
   /**
    * Account parcels a check has stored and not merged yet, whichever lane runs it: a dispatch meanwhile would send
    * their news before the merge. The check that merges the last of them sends what waited (#newsOwed).
@@ -3022,10 +3021,11 @@ export class TrackingSyncService {
     readonly notifier: CompositePushNotificationService | null = null,
     readonly now: () => Date = () => new Date(),
     readonly emails: DeliveryEmailService | null = null,
-    options: { readerLane?: boolean } = {},
+    options: { readerLane?: boolean; holds?: CheckHolds } = {},
   ) {
     this.#startedAt = now().getTime();
     this.readerLane = options.readerLane === true;
+    this.holds = options.holds ?? new CheckHolds(BROWSER_CHECKS);
   }
 
   async sync(context: SyncRunContext = { trigger: 'scheduled' }): Promise<SyncSummary> {
@@ -3218,9 +3218,9 @@ export class TrackingSyncService {
       };
       const start = (parcel: JsonObject, past = false) => {
         // Whether a check of the parcel outside the run was under way when the run listed it, or ran since.
-        const touched = this.#holds.touchedSince(String(parcel.id), started);
+        const touched = this.holds.touchedSince(String(parcel.id), started);
         const hold: CheckHold = { parcelId: String(parcel.id), keys: keys.get(parcel)!, browser: browser.get(parcel)!, lookups };
-        const release = this.#holds.take(hold);
+        const release = this.holds.take(hold);
         const task: Promise<void> = check(parcel, touched, hold)
           .catch((error: unknown) => { failed ??= { error }; stopped = true; })
           .finally(() => { release(); running.delete(task); holding.delete(hold); });
@@ -3261,14 +3261,14 @@ export class TrackingSyncService {
           // ahead of the run; a recheck only once every other parcel has started.
           const others = waiting.some((parcel) => !rechecks.has(parcel));
           const eligible = (parcel: JsonObject) => (ahead === null || lastMile.has(parcel)) && !(others && rechecks.has(parcel));
-          const free = (parcel: JsonObject) => this.#holds.free(keys.get(parcel)!, browser.get(parcel)!, true);
+          const free = (parcel: JsonObject) => this.holds.free(keys.get(parcel)!, browser.get(parcel)!, true);
           const next = waiting.findIndex((parcel) => eligible(parcel) && free(parcel));
           if (next < 0) {
             // The lookups past the share that need nothing the parcels left do, when these leave a lane over.
             const besides = () => {
               const left = waiting.map((parcel): CheckNeeds => ({ keys: keys.get(parcel)!, browser: browser.get(parcel)! }));
               const lanes = SCHEDULED_RUN_LANES - (running.size - holding.size) - 1;
-              if (!fitLanes([...holding, ...left], lanes, this.#holds.browserSlots)) return () => false;
+              if (!fitLanes([...holding, ...left], lanes, this.holds.browserSlots)) return () => false;
               const needed = new Set(left.flatMap((parcel) => parcel.keys));
               const browserNeeded = left.some((parcel) => parcel.browser);
               return (parcel: JsonObject) => free(parcel) && !(browserNeeded && browser.get(parcel)) && !keys.get(parcel)!.some((key) => needed.has(key));
@@ -3290,7 +3290,7 @@ export class TrackingSyncService {
         if (running.size === 0 && (stopped || !blocked)) break;
         // A check of the run's ends, or one outside it frees what the run's parcels wait for. With none of its own
         // under way, shutdown or a lost lease ends the wait too; with some, their checks end on those.
-        await Promise.race([...running, running.size === 0 ? this.#holds.released(context.signal, context.stopping) : this.#holds.released()]);
+        await Promise.race([...running, running.size === 0 ? this.holds.released(context.signal, context.stopping) : this.holds.released()]);
         if (running.size === 0) context.signal?.throwIfAborted();
       }
       if (failed) throw (failed as { error: unknown }).error;
@@ -3327,8 +3327,29 @@ export class TrackingSyncService {
     parcel: JsonObject,
     context: SyncRunContext = { trigger: 'package' },
   ): Promise<SyncSummary> {
+    // A shop's parcel is its own lane's to check (syncShopPackage).
+    if (parcel.api_customer_id) return emptySyncSummary();
     if (this.readerLane && READER_SYNC_REASONS.includes(context.trigger)) return await this.checkParcel(parcel, context);
     return await this.exclusive(() => this.checkParcel(parcel, context));
+  }
+
+  /**
+   * One check of a shop's parcel (shopApi/lane.ts), by the service whose adapter asks carriers alone. It shares what the
+   * readers' checks hold (`holds`) and goes after them: `held` when one runs or waits for the same number, carrier or
+   * browser, and `refused` when `admit`, asked once the way is free, says no.
+   */
+  async syncShopPackage(parcel: JsonObject, context: Omit<SyncRunContext, 'shop'>, admit?: () => Promise<boolean>): Promise<SyncOutcome | 'held' | 'refused'> {
+    if (!parcel.api_customer_id) throw new TypeError('Only a shop\'s parcel is checked in its lane');
+    const keys = checkKeys(parcel, !askedFor(context), 'none');
+    const browser = this.opensBrowser(parcel);
+    if (!this.holds.free(keys, browser, true)) return 'held';
+    const release = this.holds.take({ parcelId: String(parcel.id), keys, browser });
+    try {
+      if (admit && !await admit()) return 'refused';
+      return await this.syncOne(parcel, { ...context, shop: true });
+    } finally {
+      release();
+    }
   }
 
   private async checkParcel(parcel: JsonObject, context: SyncRunContext): Promise<SyncSummary> {
@@ -3357,7 +3378,7 @@ export class TrackingSyncService {
       || (context.trigger === 'opened' && carriersForReader(parcel, this.now().getTime()).length > 0);
     // A check of the same number under way, such as the scheduled run's: this one waits for it and takes its answers
     // rather than asking again. One of the same parcel stands in for this one, which only waits for it to end.
-    const joined = due ? this.#holds.holder(numberKey(parcel)) : undefined;
+    const joined = due ? this.holds.holder(numberKey(parcel)) : undefined;
     const same = joined?.parcelId === id;
     // With the readers' lane on, a check of a parcel's lets another of the number wait for its answers in turn.
     const lookups = joined && !same && joined.lookups ? joined.lookups : this.readerLane ? new SharedLookups([parcel]) : undefined;
@@ -3366,7 +3387,7 @@ export class TrackingSyncService {
       parcelId: id, keys: due ? checkKeys(parcel, !askedFor(context)) : userId ? [`account:${userId}`] : [],
       browser: due && this.opensBrowser(parcel), lookups,
     };
-    const release = await this.#holds.acquire(hold, context.signal);
+    const release = await this.holds.acquire(hold, context.signal);
     const checked = parcel;
     let late: Promise<RoutedResult | null> | undefined;
     try {
@@ -3411,7 +3432,7 @@ export class TrackingSyncService {
       const listed = answer && await this.client.getPackage(id);
       if (!answer || !listed) return;
       // After a check of the parcel or a merge of its account's under way.
-      const release = await this.#holds.acquire({ parcelId: id, browser: false,
+      const release = await this.holds.acquire({ parcelId: id, browser: false,
         keys: [numberKey(listed), ...(typeof listed.user_id === 'string' ? [`account:${listed.user_id}`] : [])] });
       try {
         const parcel = await this.client.getPackage(id);
@@ -3886,6 +3907,7 @@ export class TrackingSyncService {
       const raw = isRecord(event.raw_data) ? event.raw_data : {};
       if (typeof raw.stage_source === 'string') recordStatusMapping(carrierId, raw.stage_source);
     }
+    if (context.shop) return;
     const all = [...events, ...localEvents];
     const copies = carrierCopies(parcel, all, stored, reusedIdentities);
     const observations = collectStatusObservations(all, carrierId, copies, answerCarrier).map((observation) => {
@@ -3952,7 +3974,7 @@ export class TrackingSyncService {
         () => this.check(parcel, context, audit, now, lookups, filed, stored, late), context.signal), context.signal);
       // A number that reads as mistyped is counted for review, never suggested, and apart when
       // its first check found scans all the same.
-      if (firstAnswer && outcome !== 'superseded') {
+      if (firstAnswer && outcome !== 'superseded' && !context.shop) {
         noteTypoCandidate(String(parcel.tracking_number ?? ''), typeof parcel.user_id === 'string' ? 'account' : 'lookup',
           outcome === 'updated' ? 'answered' : 'unanswered');
       }
@@ -4289,7 +4311,7 @@ export class TrackingSyncService {
             // The checks a carrier's own pacing deferred come back a run apart (pacedTurns.ts).
             pacedTurn: (carrier: string, free: number) => pacedTurns.take(carrier, subjectNumber, free, this.now().getTime()),
             ...(unseen !== null ? { hourlyUntil: now.getTime() - unseen + UNSEEN_HOURLY_MS } : {}),
-            takePrefetchedUniversal: takePreflightHistory, preflightInputNeeded, refuses: refusesNumber,
+            ...(context.shop ? {} : { takePrefetchedUniversal: takePreflightHistory }), preflightInputNeeded, refuses: refusesNumber,
             ...(this.adapter.plannedScans ? { plannedScans: (carrier: string) => this.adapter.plannedScans!(carrier) } : {}),
             withoutCopies: (watermark: number, value: RoutedResult, provider?: CarrierResult) => watermarkWithoutCopies(parcel, watermark, value, provider, now.getTime()),
             newScans: (value: RoutedResult) => scansMissing(parcel, value),
@@ -4305,7 +4327,7 @@ export class TrackingSyncService {
             // Someone who just added the parcel waits for this answer: with no carrier to ask, Postal Ninja goes beside 17TRACK.
             ...(late && context.trigger === 'added' && parcel.last_synced_at == null ? { besideAnswer: late } : {}),
             enableTrack123: true,
-            providers: askedProviders(),
+            providers: context.shop ? 'none' : askedProviders(),
             refreshed: context.trigger === 'refresh',
           }).fetch(subject, !askedFor(context), context.signal, addition, sparse)
           : await this.fetchResult(subject, carrierId, checks, askedFor(context), lookupCountry, keep));

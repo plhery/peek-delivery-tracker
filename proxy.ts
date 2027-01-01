@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { assistantsPathLanguage } from './src/assistants/paths';
 import { carrierDestination, namesNoCarrier } from './src/carriers/pageAddresses';
 import { carrierPageLanguage, carrierPathLanguage } from './src/carriers/paths';
+import { isShopApiPage } from './src/developers/paths';
 import { guideIdDestination, namesNoGuide } from './src/guides/guideLookup';
 import { guidePathLanguage } from './src/guides/paths';
 import { APPEARANCE_BOOTSTRAP } from './src/lib/appearanceConfig';
@@ -18,6 +19,7 @@ import { TRACK_PATH, trackPathMeant, trackPathNumber } from './src/peek/trackAdd
 import { assistantsConfigured } from './src/server/assistants/settings';
 import { guidePagesOn } from './src/server/guideSettings';
 import { pageSupabaseOrigins } from './src/server/runtime';
+import { shopApiMode } from './src/server/shopApi/settings';
 import { legacyHostRedirect } from './src/server/siteHosts';
 import { androidStoreApp, appStoreApp, appStoreHeldBackVersions, legalPagesOn } from './src/server/siteSettings';
 import { webMcpOriginTrialToken } from './src/server/webMcp';
@@ -103,7 +105,9 @@ export function proxy(request: NextRequest) {
   // already choose.
   const { pathname } = request.nextUrl;
   const assistants = assistantsPathLanguage(pathname);
-  const language = pathLanguage(pathname) ?? guidePathLanguage(pathname) ?? carrierPathLanguage(pathname) ?? assistants;
+  // The pages on the API for shops are in English alone.
+  const shops = isShopApiPage(pathname);
+  const language = pathLanguage(pathname) ?? guidePathLanguage(pathname) ?? carrierPathLanguage(pathname) ?? assistants ?? (shops ? 'en' : null);
   if (language) request.cookies.set(LOCALE_COOKIE, language);
 
   const requestHeaders = new Headers(request.headers);
@@ -112,11 +116,12 @@ export function proxy(request: NextRequest) {
   // An address below a language's guides that names none of them is the site's 404 page, written whole by the
   // server, and so is one below its carriers that names no carrier written in that language, every guides and
   // carriers address on a site that serves none (`GUIDE_PAGES`), the page on connecting an assistant where none
-  // can connect, `/app` on a site without an iPhone app, `/track/<text>` where the text is no number's, and the
-  // operator's documents on a site that serves none (`LEGAL_PAGES`).
+  // can connect, those on the API for shops where it is off, `/app` on a site without an iPhone app, `/track/<text>`
+  // where the text is no number's, and the operator's documents on a site that serves none (`LEGAL_PAGES`).
   const missing = (pages ? namesNoGuide(pathname) || namesNoCarrier(pathname) : guidePathLanguage(pathname) !== null || carrierPageLanguage(pathname) !== null)
     || (assistants !== null && !assistantsConfigured())
     || (pathname === PHONE_APP_PATH && !appStore)
+    || (shops && shopApiMode() === 'off')
     || (pathname.startsWith(`${TRACK_PATH}/`) && !trackPathNumber(pathname))
     || (LEGAL_PAGE_PATHS.includes(pathname) && !legalPagesOn());
   // A carrier's page in a language with pages alone declares its text's language for the whole document, and the
@@ -143,8 +148,8 @@ export const config = {
       // Nor are the files written for crawlers and other sites' checks, which every host answers itself, the IndexNow key's among them.
       // Nor are the map's tiles, the trucks' liveries and the Windows widget's template and pictures, which are kept like
       // the scripts, nor the guides' pictures, nor what assistants call from their servers, nor the client documents Peek
-      // reads back from its own address.
-      source: '/((?!api|health|_next/static|_next/image|icons|widgets|atlas|liveries|guide-pictures|sw\\.js|push-sw\\.js|og(?:-[a-z]{2}(?:-[a-z]{2})?)?\\.png|favicon\\.ico|robots\\.txt|llms\\.txt|sitemap\\.xml|[0-9a-f]{32}\\.txt|\\.well-known/(?:apple-app-site-association|assetlinks\\.json|windows-app-web-link|oauth-|openai-apps-challenge|poppy\\.json)|mcp|oauth/(?:token|register|revoke|clients/)|email/example).*)',
+      // reads back from its own address, nor what shops call from theirs (`/v1/`).
+      source: '/((?!api|health|_next/static|_next/image|icons|widgets|atlas|liveries|guide-pictures|sw\\.js|push-sw\\.js|og(?:-[a-z]{2}(?:-[a-z]{2})?)?\\.png|favicon\\.ico|robots\\.txt|llms\\.txt|sitemap\\.xml|[0-9a-f]{32}\\.txt|\\.well-known/(?:apple-app-site-association|assetlinks\\.json|windows-app-web-link|oauth-|openai-apps-challenge|poppy\\.json)|mcp|v1/|oauth/(?:token|register|revoke|clients/)|email/example).*)',
       missing: [
         { type: 'header', key: 'next-router-prefetch' },
         { type: 'header', key: 'purpose', value: 'prefetch' },
@@ -158,6 +163,7 @@ export const config = {
     { source: '/carriers/:path*' },
     { source: '/:language(de|fr|it|es|pt|pt-br|pl|ru|zh|uk)/carriers/:path*' },
     { source: '/assistants' },
+    { source: '/developers/:path*' },
     { source: '/:language(de|fr|it|es|pt|pt-br|pl|ru|zh|uk)/assistants' },
     // The languages with pages alone (`PAGE_ONLY_LANGUAGES`), written out: the matcher is read before the app runs.
     { source: '/:language(nl|sv|da|nb|fi|cs|sk|hu|ro|bg|el|hr|sl|lt|lv|et|sr)/carriers/:path*' },

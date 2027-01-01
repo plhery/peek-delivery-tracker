@@ -117,6 +117,10 @@ function ratePolicy(method: string, pathname: string): {
   if (method === 'POST' && pathname === '/api/account/shop-import/samples') {
     return { bucket: 'shop-samples', limit: 6, window: 3600 };
   }
+  // A shop has its own server called, to see it answer.
+  if (pathname === '/api/developers/callback/trial') {
+    return { bucket: 'shop-trial', limit: 10, window: 60 };
+  }
   if (method === 'GET' || method === 'HEAD') {
     return { bucket: 'read', limit: 240, window: 60 };
   }
@@ -216,7 +220,7 @@ function bodyIsNotJson(request: Request): boolean {
   return (length !== null && length !== '0') || request.headers.has('transfer-encoding');
 }
 
-function bearerToken(request: Request): string | null {
+export function bearerToken(request: Request): string | null {
   const authorization = request.headers.get('authorization') ?? '';
   const match = /^Bearer\s+(.+)$/i.exec(authorization);
   return match?.[1]?.trim() || null;
@@ -313,18 +317,19 @@ function failure(error: unknown): Response {
  * The route as logs and error tags name it: without ids, and never with a parcel link id or a relay endpoint, which
  * are capabilities.
  */
-function routeLabel(request: Request): string {
+export function routeLabel(request: Request): string {
   try {
     return new URL(request.url).pathname
       .replace(/\/[0-9a-f]{8}-[0-9a-f-]{27,}/gi, '/:id')
       .replace(/^(\/api\/public\/parcels\/)[^/]+/, '$1:link')
-      .replace(/^(\/api\/public\/relay\/)[^/]+/, '$1:endpoint');
+      .replace(/^(\/api\/public\/relay\/)[^/]+/, '$1:endpoint')
+      .replace(/\/pcl_[0-9A-Za-z]+/g, '/:id');
   } catch {
     return 'unknown';
   }
 }
 
-function logRequest(
+export function logRequest(
   request: Request,
   requestId: string,
   status: number,

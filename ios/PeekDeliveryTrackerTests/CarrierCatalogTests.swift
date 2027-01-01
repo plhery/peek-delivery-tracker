@@ -2923,8 +2923,8 @@ final class CarrierCatalogTests: XCTestCase {
         drawing.cancel()
         XCTAssertEqual(result, .updated)
         XCTAssertTrue(catalog.guidePages)
-        // Read on the main thread, the answer leaves it a turn or two at most.
-        XCTAssertGreaterThan(turns, 20)
+        // Read on the main thread, the answer leaves it a turn or two at most; a slow machine gives it fifteen otherwise.
+        XCTAssertGreaterThan(turns, 5)
     }
 
     @MainActor

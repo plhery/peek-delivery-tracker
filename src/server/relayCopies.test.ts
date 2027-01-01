@@ -652,6 +652,16 @@ describe('relayCopies', () => {
       at('left-later', 'dpd-de', 'in_transit', '12T18:05:09'),
       at('left-copy', 'dpd-fr', 'in_transit', '12T18:05:00'),
     ]))).toEqual(new Map([['sorted-copy', 'sorted'], ['left-copy', 'left']]));
+    // Filed under DPD Germany again: DPD France's rows stay, and the scans both tell are one step each, in one stage.
+    expect(relayCopies({ carrier: 'dpd-de', tracking_events: [
+      at('hub', 'dpd-de', 'in_transit', '12T13:37:52'),
+      at('hub-copy', 'dpd-fr', 'in_transit', '12T13:37:00', 'EXAMPLE DEPOT'),
+      at('depot', 'dpd-de', 'in_transit', '13T10:54:59'),
+      at('depot-problem', 'dpd-fr', 'exception', '13T10:54:00', 'EXAMPLE DEPOT'),
+      at('round', 'dpd-de', 'out_for_delivery', '14T06:41:02'),
+      at('round-provider', 'unknown', 'out_for_delivery', '14T06:41:00'),
+      at('round-before', 'dpd-fr', 'out_for_delivery', '14T06:40:00'),
+    ] })).toEqual(new Map([['hub-copy', 'hub']]));
   });
 
   it('puts the rows of two other carriers that tell one scan both under it, and announces the one stored first', () => {

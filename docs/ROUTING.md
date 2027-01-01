@@ -1804,6 +1804,7 @@ A parcel often changes carrier at the border. The origin history is always kept.
   the same second as a row of the carrier tracking the parcel now, in the same stage or, off a
   minute's first second, in any, from places that do not conflict once their words are read
   (case, accents, countries and state codes left out; a postcode alone conflicts with none), is served with `relay_of` that row's id.
+  So is such a row in the same stage and minute when one of the two carriers keeps minutes and the other seconds.
   So is a third carrier's row in a handed-over parcel that no relay pair holds (Australia Post's
   rows of a Parcelforce parcel EMS carries on), even beside the earlier carrier's copy of the scan.
   A scan takes one such row from each other carrier (Royal Mail's and AliExpress's rows of Spring GDS's

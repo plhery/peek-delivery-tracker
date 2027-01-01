@@ -70,7 +70,8 @@
  * ("UTRECHT NL" and "Utrecht, UT, NL"), goes under that row. So does the row of
  * the carrier the parcel is filed under when one of the two keeps minutes and the
  * other seconds within that minute, in any stage but a delivery only one of them
- * tells (DPD France tells DPD Germany's scans, a problem among them). So does a third carrier's row in a
+ * tells (DPD France tells DPD Germany's scans, a problem among them), and, on a parcel tracked where it is filed,
+ * any other carrier's, in the same stage alone (4PX's of a parcel filed under DHL again). So does a third carrier's row in a
  * handed-over parcel that no relay pair holds (Australia Post's rows of a
  * Parcelforce parcel EMS carries on), even under a scan that has the earlier
  * carrier's copy under it already.
@@ -447,15 +448,18 @@ function otherCarrierCopies(
  * The pairs, with those of a parcel filed under one carrier and tracked at another, no handoff recorded: a row of the
  * first that no pair holds goes under the second's nearest scan of its minute that holds none, when one of the two keeps
  * minutes and the other seconds (`sameMinuteScan`), in its stage first, then in any but a delivery that only one tells.
+ * On a parcel tracked where it is filed, so does a row of any other carrier, in its stage alone: what a carrier it was
+ * filed under before told of its scans stays with it.
  */
 function withMinuteCopies(
   scans: readonly Pick<Scan, 'id' | 'stage' | 'source' | 'at' | 'words'>[], pairs: Map<string, string>, filed: string, current: string,
 ): Map<string, string> {
-  if (filed === current) return pairs;
+  const elsewhere = filed !== current;
   const held = new Set(pairs.values());
-  const copies = scans.filter((scan) => scan.source === filed && !pairs.has(scan.id))
+  const copies = scans.filter((scan) => !pairs.has(scan.id)
+    && (elsewhere ? scan.source === filed : scan.source !== current && scan.source !== UNIVERSAL_SOURCE))
     .sort((a, b) => a.at - b.at || a.id.localeCompare(b.id));
-  for (const sameStage of [true, false]) {
+  for (const sameStage of elsewhere ? [true, false] : [true]) {
     for (const copy of copies) {
       if (pairs.has(copy.id)) continue;
       const scan = scans.filter((other) => other.source === current && !held.has(other.id)

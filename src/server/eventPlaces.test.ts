@@ -690,8 +690,9 @@ describe('withEventPlaces', () => {
       ['customs', undefined, 'Customs clearance'],
     ]);
     expect(served.every((scan) => !('provider_event_id' in scan))).toBe(true);
-    // A parcel of one carrier has none.
-    expect((withEventPlaces({ ...row, carrier_data: {} }) as { tracking_events: Record<string, unknown>[] }).tracking_events
+    // A parcel of one carrier's scans has none.
+    const own = row.tracking_events.filter((stored) => stored.provider_event_id.startsWith('dhl:'));
+    expect((withEventPlaces({ ...row, carrier_data: {}, tracking_events: own }) as { tracking_events: Record<string, unknown>[] }).tracking_events
       .some((scan) => 'relay_of' in scan)).toBe(false);
   });
 

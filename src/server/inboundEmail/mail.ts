@@ -115,12 +115,23 @@ const NO_SUBJECT = new RegExp(String.raw`^\P{L}*(?:${[
   'no subject', '(?:kein|ohne) betreff', '(?:sans|aucun|pas d.)\\s?(?:objet|sujet)', '(?:nessun|senza) oggetto', 'sin asunto', 'sem assunto',
   '(?:geen|zonder) onderwerp', '(?:brak|bez) tematu', '(?:без|нет) темы', 'без теми', '[无無]主[题題旨]', '(?:inget|utan) ämne', '(?:intet|uden|uten|ingen) emne',
 ].join('|')})\P{L}*$`, 'iu');
+const FROM_LABEL = 'from|von|de|da|van|od|от|från|fra|lähettäjä|发件人|寄件者';
 /** The line a forwarded message's own sender is on, below the forward's marker. */
-const FORWARDED_FROM = /^[\s>*]*(?:from|von|de|da|van|od|от|från|fra|lähettäjä|发件人|寄件者)\s*:([^]*)$/i;
+const FORWARDED_FROM = new RegExp(String.raw`^[\s>*]*(?:${FROM_LABEL})\s*:([^]*)$`, 'i');
+const SUBJECT_LABEL = 'subject|betreff|objet|onderwerp|oggetto|asunto|assunto|temat|předmět|тема|ämne|emne|aihe|主题|主旨';
 /** The forwarded message's own subject line, among the headers a mail app writes under its From line. */
-const FORWARDED_HEADER_SUBJECT = /^[\s>*]*(?:subject|betreff|objet|onderwerp|oggetto|asunto|assunto|temat|předmět|тема|ämne|emne|aihe|主题|主旨)\s*:([^]*)$/i;
+const FORWARDED_HEADER_SUBJECT = new RegExp(String.raw`^[\s>*]*(?:${SUBJECT_LABEL})\s*:([^]*)$`, 'i');
 /** Those headers: From, Date or Sent, To, Cc and Subject, in any order. */
 const FORWARDED_HEADER_LINES = 6;
+/**
+ * The forward's marker with those headers on its own line, as Yahoo's apps write the text part: "----- Forwarded
+ * Message ----- From: "Example Shop" <orders@example-shop.com> To: … Subject: …". A From without an address in angle
+ * brackets is left as it stands: the next one is its To's, the reader's own.
+ */
+const HEADERS_BESIDE_MARKER = new RegExp(
+  String.raw`((?<!-)-{2,10}[^\n-]{3,60}-{2,10})[^\S\n]*((?:${FROM_LABEL})[^\S\n]*:(?:[^\S\n]{0,5}"[^"\n]{0,200}"[^\S\n]{0,5}|[^\n<":]{0,200})<[^\s<>@]{1,64}@[^\s<>@]{1,255}>)((?:(?!--)[^\n])*)`, 'gi',
+);
+const SUBJECT_BESIDE = new RegExp(String.raw`[^\S\n](?=(?:${SUBJECT_LABEL})[^\S\n]*:)`, 'i');
 /**
  * The line a mail app quotes a forwarded message under when it forwards it as a reply quotes one, with no From line:
  * when, then who wrote it ("On Sat, Dec 19, 2026 at 9:52 PM Example Shop <notice@example-shop.com> wrote:", "Le … à
@@ -370,6 +381,12 @@ function quotedSender(line: string): { name: string; address: string } | null {
   return senderOfLine(name ? `${name} <${found[2]!}>` : found[2]!);
 }
 
+/** A forward's headers, each on its own line where its text runs them on beside the marker (`HEADERS_BESIDE_MARKER`). */
+function headersApart(text: string): string {
+  return text.replace(HEADERS_BESIDE_MARKER, (_, marker: string, from: string, others: string) =>
+    ['', marker, from, others.trim().replace(SUBJECT_BESIDE, '\n')].join('\n').trimEnd());
+}
+
 /** Whether the forwarded message whose From line is at `index` was itself a forward, by its own subject line. */
 function forwardedAgain(lines: readonly string[], index: number): boolean {
   for (const line of lines.slice(index + 1, index + FORWARDED_HEADER_LINES)) {
@@ -390,7 +407,7 @@ function forwardedAgain(lines: readonly string[], index: number): boolean {
  */
 function senderOf(email: Email, text: string): { name: string; address: string } {
   if (FORWARDED_SUBJECT.test((email.subject ?? '').slice(0, MOST_SUBJECT_LENGTH))) {
-    const lines = text.split('\n', MOST_FORWARD_LINES);
+    const lines = headersApart(text).split('\n', MOST_FORWARD_LINES);
     let outer: { name: string; address: string } | null = null;
     for (const [index, line] of lines.entries()) {
       const found = FORWARDED_FROM.exec(line.slice(0, MOST_LINE_LENGTH));

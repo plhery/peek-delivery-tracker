@@ -98,6 +98,8 @@ describe('reading a forwarded shipping email', () => {
     ['Gmail', 'Fwd: Your order has shipped', '---------- Forwarded message ---------\nFrom: Example Shop <orders@example-shop.com>\nDate: Mon, 2 Nov 2026'],
     ['Gmail\'s plain text, its name in bold', 'Fwd: Your order has shipped', '---------- Forwarded message ---------\nFrom: *Example Shop* <orders@example-shop.com>\nDate: Mon, 2 Nov 2026'],
     ['Apple Mail', 'Fwd: Shipped', 'Begin forwarded message:\n\nFrom: "Example Shop" <orders@example-shop.com>\nSubject: Shipped'],
+    ['Yahoo\'s app, its headers on one line', 'Fw: Shipped', '  ----- Forwarded Message ----- From: "Example Shop" <orders@example-shop.com> To: "alex@example.com" <alex@example.com> Cc:  Sent: Mon, Nov 2, 2026 at 10:00 Subject: Shipped   Your order'],
+    ['Yahoo\'s app in French, its lines wrapped', 'Tr : Expédié', '----- Message transféré ----- De : "Example Shop" <orders@example-shop.com>\nÀ : "alex@example.com" <alex@example.com>\nObjet : Expédié'],
     ['Outlook in French', 'TR: Expédié', '________________________________\nDe : Example Shop <orders@example-shop.com>\nEnvoyé : lundi'],
     ['Outlook in German', 'WG: Versendet', 'Von: Example Shop [mailto:orders@example-shop.com]\nGesendet: Montag'],
     ['Outlook in Swedish', 'VB: Skickat', '________________________________\nFrån: Example Shop <orders@example-shop.com>\nSkickat: måndag 2 november 2026 10:00\nTill: alex@example.com <alex@example.com>\nÄmne: Skickat'],
@@ -107,6 +109,13 @@ describe('reading a forwarded shipping email', () => {
     expect(mail.sender).toBe('Example Shop');
     expect(mail).toMatchObject({ forwardedByHand: true, sentAt: null });
   });
+
+  it.each(['orders@example-shop.com', 'Example Shop', 'Example Shop [mailto:orders@example-shop.com]'])(
+    'never takes the To beside a forward\'s marker for the address of its From, %s', async (from) => {
+      const block = `----- Forwarded Message ----- From: ${from} To: "alex@example.org" <alex@example.org> Sent: Mon, Nov 2, 2026 at 10:00 Subject: Shipped`;
+      const mail = await readInboundMail(mime({ From: 'Alex <alex@example.com>', Subject: 'Fw: Shipped' }, `${block}\n\nTracking: ${UPS}`));
+      expect([mail.sender, mail.origin]).toEqual(['Alex', 'alex@example.com']);
+    });
 
   it('keeps when an email was sent, unless it was forwarded by hand', async () => {
     const dated = async (headers: Record<string, string>, body = UPS) => {
@@ -127,6 +136,8 @@ describe('reading a forwarded shipping email', () => {
       'Begin doorgestuurd bericht:\n\nVan: Sam <sam@example.org>\nDatum: 2 november 2026\nAan: Alex <alex@example.com>\nOnderwerp: Doorst: Onderweg\n\nZie hieronder\n\nBegin doorgestuurd bericht:\n\nVan: "Example Shop" <orders@example-shop.com>\nDatum: 1 november 2026\nAan: Sam <sam@example.org>\nOnderwerp: Onderweg'],
     ['Gmail', 'Fwd: Fwd: Shipped',
       '---------- Forwarded message ---------\nFrom: Sam <sam@example.org>\nDate: Mon, 2 Nov 2026\nSubject: Fwd: Shipped\nTo: Alex <alex@example.com>\n\n---------- Forwarded message ---------\nFrom: Example Shop <orders@example-shop.com>\nDate: Sun, 1 Nov 2026\nSubject: Shipped'],
+    ['Yahoo\'s app', 'Fw: Fw: Shipped',
+      '----- Forwarded Message ----- From: "Sam" <sam@example.org> To: "alex@example.com" <alex@example.com> Sent: Mon, Nov 2, 2026 at 10:00 Subject: Fw: Shipped   ----- Forwarded Message ----- From: "Example Shop" <orders@example-shop.com> To: "sam@example.org" <sam@example.org> Sent: Sun, Nov 1, 2026 at 10:00 Subject: Shipped'],
   ])('labels a forward of a forward in %s with the shop below the first forwarder', async (_, subject, block) => {
     const mail = await readInboundMail(mime({ From: 'Alex <alex@example.com>', Subject: subject }, `See below\n\n${block}\n\nTracking: ${UPS}`));
     expect(mail.sender).toBe('Example Shop');
@@ -596,6 +607,8 @@ describe('a hostile email', () => {
     ['tags left open, then closings of another tag', '<b>'.repeat(65_000) + '</i>'.repeat(50_000), 'text/html'],
     ['one link thousands of times on one line', 'http://a '.repeat(big / 9), 'text/plain'],
     ['a forwarded From line of spaces', `From: a${' '.repeat(big)}x`, 'text/plain'],
+    ['a forward\'s markers on one line', '----- a b ----- From: '.repeat(big / 23), 'text/plain'],
+    ['dashes that never end', '-'.repeat(big), 'text/plain'],
     ['a forwarded named sender of spaces', `From: ${'a '.repeat(big / 2)}<a@example.com>`, 'text/plain'],
   ])('is read in bounded time, with %s', async (_, body, type) => {
     const started = performance.now();

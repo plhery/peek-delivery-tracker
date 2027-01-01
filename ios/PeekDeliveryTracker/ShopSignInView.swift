@@ -48,6 +48,7 @@ struct ShopSignInSheet: View {
             }
             .ignoresSafeArea(.container, edges: .bottom)
         }
+        .shopSheetSize()
         .background(Brand.sheet)
         .presentationDragIndicator(.visible)
         .onDisappear(perform: frame.left)
@@ -82,6 +83,7 @@ struct ShopSignInSheet: View {
                         .foregroundStyle(Brand.secondaryText)
                         .frame(width: 44, height: 44)
                 }
+                .drawnButton()
                 .accessibilityLabel(localizer.text("shopImport.reload"))
                 .accessibilityIdentifier("shopSignIn.reload")
             }
@@ -296,6 +298,16 @@ extension View {
     @ViewBuilder func shopReadPageSize() -> some View {
         #if os(macOS)
         frame(width: ShopWebLook.phoneSize.width, height: ShopWebLook.phoneSize.height)
+        #else
+        self
+        #endif
+    }
+
+    /// A shop's sheet, with room for its page or its list on the Mac, whose sheets are only as tall as what they show:
+    /// a web view and a list have no height of their own. As laid out elsewhere.
+    @ViewBuilder func shopSheetSize() -> some View {
+        #if os(macOS)
+        frame(minWidth: 460, minHeight: 560)
         #else
         self
         #endif

@@ -31,6 +31,7 @@ struct ShopReadSheet: View {
             bar
             content.frame(maxWidth: .infinity, maxHeight: .infinity)
         }
+        .shopSheetSize()
         .background(Brand.sheet)
         .background {
             // A list shown again from the site's last read has no page.
@@ -760,10 +761,8 @@ struct ShopPageSendSheet: View {
             }
             footer
         }
+        .shopSheetSize()
         .background(Brand.sheet)
-        #if os(macOS)
-        .frame(minWidth: 460, minHeight: 560)
-        #endif
         .presentationDragIndicator(.visible)
         .interactiveDismissDisabled(sending)
         .accessibilityIdentifier("shopSend")

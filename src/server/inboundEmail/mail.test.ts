@@ -190,6 +190,10 @@ describe('reading a forwarded shipping email', () => {
     ['with its month in Russian letters', '1 дек. 2026 г. 09:15:42'],
     ['in Chinese', '2026年11月1日 09:15:42'],
     ['in Japanese', '2026/11/01 09:15:42'],
+    ['as software writes it', '2026-11-01T09:15:42Z'],
+    ['as software writes it, to the millisecond', '2026-11-01T09:15:42.000Z'],
+    ['as software writes it, with its zone', '2026-11-01T09:15:42+01:00'],
+    ['with its zone after a space', '2026-11-01 09:15:42 +0100'],
   ])('labels a message forwarded whole under its own subject with the sender on its opening dated line %s', async (_, stamp) => {
     const mail = await readInboundMail(mime(
       { From: 'Alex Example <alex@example.com>', Subject: 'Alex: Parcel 1234: at the sorting centre' },
@@ -214,6 +218,7 @@ describe('reading a forwarded shipping email', () => {
     ['further down the message', `Your parcel ${UPS} is on its way.\nThanks for your order.\nSee you soon.\n01.11.2026 09:15 Example Shop <notice@example-shop.com>:`],
     ['with the forwarder\'s own address', `2026-11-01 09:15 Alex Example <ALEX@example.com>:\nYour parcel ${UPS} is on its way.`],
     ['with the forwarder\'s own address alone', `2026-11-01 09:15 ALEX@example.com:\nYour parcel ${UPS} is on its way.`],
+    ['as software writes it, with the forwarder\'s own address', `2026-11-01T09:15:42Z Alex Example <ALEX@example.com>:\nYour parcel ${UPS} is on its way.`],
     ['without a time', `01.11.2026 Example Shop <notice@example-shop.com>:\nYour parcel ${UPS} is on its way.`],
   ])('keeps the From\'s name for a dated sender line %s', async (_, body) => {
     const mail = await readInboundMail(mime({ From: 'Alex Example <alex@example.com>', Subject: 'Your parcel' }, body));

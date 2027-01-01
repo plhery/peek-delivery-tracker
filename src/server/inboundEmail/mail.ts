@@ -148,7 +148,8 @@ const QUOTED_SENDER_BEFORE = /,|\b(?:schrieb|schreef)\b|\d{1,2}[:.]\d{2}(?:[:.]\
  * The line some mail apps open a message forwarded whole with, under its own subject: its date and time, on a 24- or
  * 12-hour clock, then its sender ("22.11.2026 17:43:04 Example Shop <notice@example-shop.com>:"), or its address alone
  * when the message named none ("22.11.2026 17:43:04 notice@example-shop.com:"). The date is the phone's own medium one,
- * its month in digits or in letters ("Nov 22, 2026", "22 nov. 2026", "22 de nov. de 2026", "22 нояб. 2026 г.").
+ * its month in digits or in letters ("Nov 22, 2026", "22 nov. 2026", "22 de nov. de 2026", "22 нояб. 2026 г."), or the
+ * moment as software writes it ("2026-11-22T16:43:04Z").
  */
 const DATED_SENDER = new RegExp(String.raw`^[\s>*]*(?:${[
   String.raw`\d{1,2}[./-]\d{1,2}[./-]\d{2,4}`,
@@ -156,7 +157,7 @@ const DATED_SENDER = new RegExp(String.raw`^[\s>*]*(?:${[
   String.raw`\d{4}年\d{1,2}月\d{1,2}日`,
   String.raw`\p{L}{3,10}\.?\s\d{1,2},?\s\d{4}`,
   String.raw`\d{1,2}\.?\s(?:de\s)?\p{L}{3,10}\.?\s(?:de\s)?\d{4}(?:\s\p{L}\.)?`,
-].join('|')})[,\s]+\d{1,2}:\d{2}(?::\d{2})?(?:\s*[AaPp]\.?[Mm]\.?)?\s+(\S.*<[^\s<>]+@[^\s<>]+>|[^\s<>@:]+@[^\s<>@:]+)\s*:\s*$`, 'u');
+].join('|')})(?:[,\s]+|T)\d{1,2}:\d{2}(?::\d{2}(?:\.\d{1,9})?)?(?:\s*[AaPp]\.?[Mm]\.?|Z|\s?[+-]\d{2}:?\d{2})?\s+(\S.*<[^\s<>]+@[^\s<>]+>|[^\s<>@:]+@[^\s<>@:]+)\s*:\s*$`, 'u');
 /** That line opens the forwarded message: it is among the body's first lines with words. */
 const DATED_SENDER_LINES = 3;
 /**

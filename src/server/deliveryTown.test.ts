@@ -122,6 +122,35 @@ describe('the town of a delivery no scan places', () => {
     for (const options of [{}, { destination: true }]) expect(deliveredIn(abroad, options)).toEqual([null]);
   });
 
+  it('is the round\'s town for anyone but the owner only as they read it on the round', () => {
+    const places = (town: string, data: Record<string, unknown>) => {
+      const stored = row([DEPOT, [4, 'out_for_delivery', town], DELIVERED], { data });
+      return [serve(stored, { destination: true }), serve(stored)].map((parcel) => parcel.tracking_events!.at(-1)!.place);
+    };
+    // A place that names the recipient or their street is left out of a link's page, with its town.
+    const named = { destination_country: 'FR', receiver_name: 'Rosa Example', receiver_address: '12 Example Street\n69001 Lyon' };
+    for (const town of ['Rosa Example, Lyon, FR', '12 Example Street, Lyon, FR']) {
+      expect(places(town, named)).toMatchObject([{ name: 'Lyon' }, { name: 'France', precision: 'country' }]);
+    }
+    expect(places('Lyon, FR', named)).toMatchObject([{ name: 'Lyon' }, { name: 'Lyon' }]);
+    // The postcode of a street gives a point of its own: a link's page has the town's.
+    const [owner, viewer] = places('SW1A 1AA, GB', { destination_country: 'GB' });
+    expect([owner!.name, viewer!.name]).toEqual(['London', 'London']);
+    expect(viewer!.latitude).not.toBe(owner!.latitude);
+    expect(places('London, GB', { destination_country: 'GB' })[1]).toEqual(viewer);
+  });
+
+  it('serves a parcel whose newest row is another scan of the delivery\'s own second, and counts no step its owner marked', () => {
+    const data = { receiver_address: '13001 Marseille' };
+    const second = { description: 'Scan', occurred_at: '2027-02-05T08:30:15Z' };
+    const tied = row([[3, 'delivered', 'Paris, FR'], [5, 'returned', 'Marseille, FR', second], [5, 'in_transit', 'Strasbourg, FR', second],
+      [5, 'delivered', null, second], [5, 'delivered', 'CN', second]], { data });
+    expect(deliveredIn(tied, { destination: true })).toEqual(deliveredIn(tied, { line: false }));
+    const marked = row([[2, 'in_transit', 'Marseille, FR'], DELIVERED, [8, 'in_transit', 'Marseille, FR']], { data, marked_delivered_at: '2027-02-09T08:00:00Z' });
+    expect(deliveredIn(marked, { destination: true })).toEqual([null]);
+    expect(metrics.recordDeliveryTownServed).not.toHaveBeenCalled();
+  });
+
   it('leaves the passport of a parcel delivered before the town was added', () => {
     const old = { occurred_at: '2026-12-01T08:30:15Z' };
     const round: Scan = [4, 'out_for_delivery', 'Lyon, FR', { occurred_at: '2026-11-30T08:30:15Z' }];

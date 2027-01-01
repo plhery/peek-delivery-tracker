@@ -10,6 +10,7 @@ import { countryPlace } from './countryLine';
 import { addressTown } from './destinationPlace';
 import { recordDeliveryTownServed } from './metrics';
 import { onceADay } from './onceADay';
+import { parcelPrivateValues, viewerScan } from './privateDetails';
 import { isRecord, type JsonObject } from './types';
 
 /** The scans that say a parcel is as good as where it is delivered: its round, a missed attempt, its wait at a pickup point. */
@@ -41,8 +42,9 @@ const counts = onceADay();
  * round was in another country than it goes to, and one whose delivery names a place the gazetteer doesn't know.
  *
  * With `owner`, on the account's own routes, the town of the address the carrier gives (`homeTown`) comes first, and
- * does after depots alone too. Anyone else gets the round's town, or no more than the address's country on a delivery
- * that names none: a friend's copy of the passport counts the same countries as the owner's.
+ * does after depots alone too. Anyone else gets the round's town as they read it on the round itself (`viewerTown`), or
+ * no more than its country, or the address's, on a delivery that names none: a friend's copy of the passport counts the
+ * same countries as the owner's.
  *
  * Only `place` changes, as in countryLine.ts: a parcel's page shows no place beside the delivery. The town is in a
  * country the parcel was seen in, or the one its carrier says it goes to. `count` is whether to count the parcel as shown to
@@ -56,16 +58,20 @@ export function withDeliveryTown(row: JsonObject, served: JsonObject,
   if (currentEvent(parcel.events, parcel.returnHeld)?.stage !== 'delivered') return served;
   const scans = withoutScansPastDelivery(sortEventsDesc(withoutGeneratedScans(parcel.events)));
   const before = scans.findIndex((scan) => scan.stage !== 'delivered');
-  if (before < 0) return served;
+  // Nothing before the delivery; or another scan heads them, as one of the delivery's own second can.
+  if (before < 1) return served;
   const deliveries = scans.slice(0, before);
-  const round = roundTown(scans.slice(before));
+  const last = lastRound(scans.slice(before));
+  const round = last && townOf(last.place);
   const home = homeTown(row, served, scans, before, round);
-  const town = (owner ? home : null) ?? round ?? (home && countryPlace(home.country));
+  const seen = home ?? round;
+  const town = (owner ? home ?? round : last && viewerTown(row, last)) ?? (seen && countryPlace(seen.country));
   if (!town || (parcel.destinationCountry && parcel.destinationCountry.toUpperCase() !== town.country)) return served;
   if (!deliveries.every((scan) => open(scan, town) && (scan.place || Date.parse(scan.occurredAt) >= TOWN_SINCE))) return served;
   const from = town === home ? 'address' : 'round';
+  const placed = new Set(deliveries.filter((scan) => !scan.marked && (inTown(town) || !scan.place)).map((scan) => scan.id));
+  if (!placed.size) return served;
   if (count && inTown(town) && counts(row.id, from)) recordDeliveryTownServed(from);
-  const placed = new Set(deliveries.filter((scan) => inTown(town) || !scan.place).map((scan) => scan.id));
   return { ...served, tracking_events: events.map((event) => placed.has(String(event.id)) ? { ...event, place: town } : event) };
 }
 
@@ -75,14 +81,30 @@ export function withDeliveryTown(row: JsonObject, served: JsonObject,
  * names nothing keeps the round's town: more than nine in ten of the pickup points that are placed are within 50 km of
  * the round before.
  */
-function roundTown(scans: readonly TrackingEvent[]): EventPlace | null {
+function lastRound(scans: readonly TrackingEvent[]): TrackingEvent | null {
   const at = scans.findIndex((scan) => LAST_MILE.has(scan.stage) && inTown(scan.place));
   const round = scans[at]?.place;
   const newest = scans.find((scan) => inTown(scan.place))?.place;
   if (!round || !newest || km(round, newest) > MOVED_ON_KM) return null;
   if (scans.slice(0, at).some((scan) => scan.stage === 'ready_for_pickup' && !open(scan, round))) return null;
-  const { latitude, longitude, country, name } = round;
+  return scans[at]!;
+}
+
+/** A town as a scan's place, with nothing more than the map needs. */
+function townOf(place: unknown): EventPlace | null {
+  if (!inTown(place)) return null;
+  const { latitude, longitude, country, name } = place as EventPlace;
   return { latitude, longitude, precision: 'city', country, name };
+}
+
+/**
+ * The town of a scan as anyone but the parcel's owner reads it on the scan itself (privateDetails.ts): none where its
+ * place names the recipient or their street, and the town's own point where it gives the postcode of that street.
+ */
+function viewerTown(row: JsonObject, scan: TrackingEvent): EventPlace | null {
+  const { place } = viewerScan({ stage: scan.stage, description: scan.description, location: scan.location ?? null, place: scan.place ?? null },
+    parcelPrivateValues(row.carrier_data, row.tracking_events));
+  return townOf(place);
 }
 
 /**

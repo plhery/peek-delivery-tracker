@@ -137,7 +137,8 @@ Key server modules:
   Lines between recorded stops are solid; approximate areas have dotted markers.
   On the web the route is drawn as one stroke, from its first place to the parcel's, and
   the way still to go shows once the stroke has arrived. The way still to go leads to the
-  town the parcel is addressed to when the carrier's address names one the resolver finds
+  town of the pickup point the carrier names for the parcel, else to the one the parcel is
+  addressed to, when the resolver finds it
   in the country the parcel is going to (`destination_place`, [destinationPlace.ts](../src/server/destinationPlace.ts),
   served to the owner alone while the parcel is on its way), else, once its newest placed
   scan is in the country of the town where the account's parcels are usually delivered, to

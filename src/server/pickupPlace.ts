@@ -19,7 +19,8 @@ let reported = false;
 const towns = new Map<string, EventPlace | null>();
 const TOWNS_KEPT = 5_000;
 
-function townOfPoint(point: string, countries: readonly string[]): EventPlace | null {
+/** The town of a pickup point, by the name and address its carrier gives, or null when they leave a doubt. */
+export function townOfPoint(point: string, countries: readonly string[]): EventPlace | null {
   const key = JSON.stringify([point, countries]);
   let town = towns.get(key);
   if (town !== undefined) return town;

@@ -53,6 +53,18 @@ describe('the town the parcel is addressed to', () => {
       .toMatchObject({ name: 'Lyon' });
   });
 
+  it('is that of the pickup point the parcel is on its way to, until it gets there', () => {
+    const point = { pickup_point: 'EXAMPLE RELAY\n1 EXAMPLE STREET\n69100 VILLEURBANNE', destination_country: 'FR' };
+    expect(served(point).destination_place).toMatchObject({ precision: 'city', country: 'FR', name: 'Villeurbanne' });
+    expect(served({ ...point, receiver_address: '1 Sample Street\n13001 Marseille' }).destination_place).toMatchObject({ name: 'Villeurbanne' });
+    expect(served(point, {}, false)).not.toHaveProperty('destination_place');
+    // A point that names no town leaves the address's.
+    expect(served({ ...point, pickup_point: 'EXAMPLE RELAY' })).not.toHaveProperty('destination_place');
+    expect(served({ ...point, pickup_point: 'EXAMPLE RELAY', receiver_address: 'Lyon' }).destination_place).toMatchObject({ name: 'Lyon' });
+    const arrived = { ...scan('FR', 'Lyon', 45.76, 4.84, '2026-11-21T08:00:00Z'), stage: 'ready_for_pickup' };
+    expect(served(point, { tracking_events: [arrived] })).not.toHaveProperty('destination_place');
+  });
+
   it('is left out when the gazetteer fails, reported once', () => {
     const capture = vi.spyOn(observability, 'captureOperationalError').mockReturnValue(null);
     vi.mocked(places.locatePlace).mockImplementation(() => { throw new Error('gazetteer down'); });

@@ -551,6 +551,24 @@ describe('what a link shows', () => {
     expect(owner.planned_events?.map(({ template }) => template?.id)).toEqual(['out_for_delivery', 'departed_facility']);
   });
 
+  it('names the pickup point a parcel is on its way to to everyone but a gift\'s viewer, and neither its town nor who it is for to anyone but its owner', () => {
+    const point = 'EXAMPLE RELAY\n1 EXAMPLE STREET\n69100 VILLEURBANNE';
+    const shown = (link: Record<string, unknown>, stage: string) => publicParcelResponse({
+      link: { id: 'k7Qm2xHd9RtW', created_at: '2026-10-02T08:00:00Z', forget_at: null, shared: true, ...link },
+      package: { id: 'parcel', tracking_number: 'TESTPARCEL983456', carrier: 'chronopost', sync_status: 'ok', current_stage: stage,
+        created_at: '2026-10-02T08:00:00Z', carrier_data: { pickup_point: point, destination_country: 'FR', receiver_name: 'Rosa Sample',
+          receiver_address: '7 Sample Lane\n13001 Marseille', signed_by: 'S. Sample' },
+        tracking_events: [{ id: 'sorted', package_id: 'parcel', stage, description: 'Sorted', location: null, occurred_at: '2026-10-02T09:00:00Z' }] },
+    }, alerts).package;
+    for (const stage of ['registered', 'in_transit', 'out_for_delivery']) {
+      expect(shown({ owner: true }, stage)).toMatchObject({ carrier_data: { pickup_point: point }, destination_place: { name: 'Villeurbanne' } });
+      expect(shown({}, stage).carrier_data).toEqual({ pickup_point: point, destination_country: 'FR' });
+      expect(shown({}, stage)).not.toHaveProperty('destination_place');
+      expect(JSON.stringify(shown({}, stage))).not.toMatch(/Rosa|Marseille|Sample/);
+      expect(shown({ gift: true }, stage).carrier_data).not.toHaveProperty('pickup_point');
+    }
+  });
+
   it('names the town the parcel is addressed to to its owner alone', () => {
     const shown = (link: Record<string, unknown>) => publicParcelResponse({
       link: { id: 'k7Qm2xHd9RtW', created_at: '2026-10-02T08:00:00Z', forget_at: null, show_number: true, ...link },

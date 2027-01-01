@@ -87,9 +87,10 @@ export function carrierInfo(id: CarrierId, locale?: string) {
   return own === scraperCarrierInfo(id) ? scraperCarrierInfo(id, catalogLocale(locale)) : own;
 }
 
-/** The carrier's Latin name, where a reader of `locale` sees its name in their own writing: "ZTO Express" for 中通快递. */
+/** The carrier's Latin name, where a reader of `locale` sees its name in their own writing: "ZTO Express" for 中通快递. None for a carrier newer than the open page. */
 export function latinName(id: CarrierId, locale?: string): string | undefined {
-  return latinNameBeside(carrierInfo(id, locale).name, CARRIER_DEFINITIONS[id]);
+  const known = Object.hasOwn(CARRIER_DEFINITIONS, id) ? CARRIER_DEFINITIONS[id] : null;
+  return known ? latinNameBeside(carrierInfo(id, locale).name, known) : undefined;
 }
 
 /** Its names in every language that has one of its own. */

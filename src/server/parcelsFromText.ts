@@ -2,6 +2,7 @@ import 'server-only';
 
 import { isAmazonTrackingNumber } from '../lib/amazon';
 import { carrierRequirements, detectCarrierMatch, normalizeTrackingNumber, requirementSatisfied } from '../lib/carriers';
+import { checksumRule } from '../lib/doubledDigit';
 import { countryOfPostcode, initialPostcodeCountry, sentPostcodeCountry } from '../lib/postcodeCountry';
 import {
   carrierNumberInText, certainNumbers, codeFollowsOtherLabel, fromCarrier, labelledCodesInText, labelledNumbersInText,
@@ -124,7 +125,8 @@ function underLastColumn(header: string, row: string): string {
  * Mondial Relay", "expédiée par Mondial Relay", "Delivery by: FedEx") names it for a number whose shape fits it and
  * others (`fromCarrierLine`).
  * When nothing else was read, a number a tracking label stands before is the one carrier's the text comes from or names,
- * though no carrier is known to write numbers so (`numbersOfNamedCarrier`).
+ * though no carrier is known to write numbers so (`numbersOfNamedCarrier`), and last a carrier's barcode inside a shop's
+ * link is taken (`numbersInLinks`): a number the text prints always comes before one a link holds.
  *
  * `trust` is for a text someone chose to send, as an assistant does (`TextTrust`). A shop's email that labels a number
  * as short as an order's names one of the couriers it fits (`unnamedShortNumber`), and the number it calls its order's is
@@ -153,12 +155,38 @@ export function trackingNumbersInText(text: string, carriers: readonly CarrierId
   const values = carriers.length ? [] : carrierValues(read);
   const lines = carriersOf(values);
   if (!numbers.length) numbers.push(...numbersOfNamedCarrier(joined, carriers.length ? carriers : lines));
+  if (!numbers.length) numbers.push(...numbersInLinks(read));
   const labels = carriers.length || values.some((value) => namesInLine(value).size) ? []
     : carriersOf([...read.matchAll(CARRIER_LABEL)].map((found) => found[1]!));
   const ofCarriers = halvesJoined(joined, numbers).map((number) => fromCarrier(number, carriers));
   return withTheirLinks(linkedNumbersOnce(ofCarriers)
     .map((number) => fromCarrierLine(number, number.match.confidence === 'none' || !labels.length ? lines : labels)), ofCarriers)
     .slice(0, MOST_NUMBERS_PER_TEXT);
+}
+
+const WEB_LINK = /https?:\/\/[^\s<>"']+/gi;
+/** What stands between a link's parts, those of an address written inside it too, percent-encoded once or more. */
+const BETWEEN_LINK_PARTS = /[/?&=#:;,|]|%(?:25)*[0-9A-F]{2}/i;
+/** A link's part with capital letters and digits, as long as a parcel's barcode: no word, and none of a shop's numbers. */
+const LETTERED_BARCODE = /^(?=[0-9]*[A-Z])(?=(?:[A-Z]*[0-9]){8})[A-Z0-9]{12,24}$/;
+
+/**
+ * The parcels' numbers a shop's links hold where its text prints none: "Track your parcel" opens the shop's own page,
+ * "…/parcel/H00RVA0538924343", or a mailing tool's link with that page inside. A link holds many of a shop's own ids,
+ * and a run of digits passes for a carrier's by chance, so a whole part is taken only when it holds letters and a
+ * check digit proves it the number of the carrier its shape prefers.
+ */
+function numbersInLinks(text: string): NumberInText[] {
+  const found = new Map<string, NumberInText>();
+  for (const link of text.match(WEB_LINK) ?? []) {
+    for (const part of link.split(BETWEEN_LINK_PARTS)) {
+      if (!LETTERED_BARCODE.test(part) || found.has(part) || nonTrackingShape(part)) continue;
+      const detection = detectCarrierMatch(part);
+      if (!detection.preferred.some((carrier) => checksumRule(detection, carrier, part))) continue;
+      found.set(part, { normalized: part, match: { trackingNumber: part, source: 'text', ...detection } });
+    }
+  }
+  return [...found.values()];
 }
 
 /**

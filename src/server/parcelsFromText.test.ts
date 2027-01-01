@@ -339,6 +339,45 @@ describe('an order confirmation or an offer', () => {
   });
 });
 
+describe('a carrier\'s barcode inside a shop\'s link', () => {
+  // A public number from the scraper's corpus (carriers/evri-uk/numbers.json).
+  const EVRI = 'H00RVA0538924343';
+  const page = (code: string) => `https://www.shop.example/secure/account/summary/track/${code}`;
+  const mailing = (address: string) => `https://mail.shop.example/ctt?m=1&r=ABCDEFGH&b=0&kd=${address}&kt=12`;
+  const email = (link: string) => `Your parcel is on its way\nTrack your parcel\n${link}`;
+
+  it('is the parcel\'s number when the text prints none, behind a mailing tool\'s link too', () => {
+    const encoded = encodeURIComponent(page(EVRI));
+    for (const link of [page(EVRI), `${page('parcel')}?code=${EVRI}&lang=en`, mailing(page(EVRI)), mailing(encoded), mailing(encodeURIComponent(encoded))]) {
+      const numbers = trackingNumbersInText(email(link));
+      expect(numbers.map(({ normalized, match }) => [normalized, match.preferred]), link).toEqual([[EVRI, ['evri-uk']]]);
+    }
+  });
+
+  it('is none with a wrong check digit, in small letters, or as a part of a longer code', () => {
+    for (const code of [`${EVRI.slice(0, -1)}4`, EVRI.toLowerCase(), `${EVRI}x7Yb`, `aB${EVRI}`, `${EVRI}-7`]) {
+      expect(read(email(page(code))), code).toEqual([]);
+    }
+  });
+
+  it('leaves a shop\'s own ids alone: digits only, and letters no carrier\'s check digit backs', () => {
+    for (const id of ['10000000000017', 'AB1234567890123', 'C00HHA0123456785']) expect(read(email(page(id))), id).toEqual([]);
+  });
+
+  it('adds nothing to a number the text prints', () => {
+    expect(read(`${email(page(EVRI))}\nUPS tracking number: ${UPS}`)).toEqual([`${UPS} ups`]);
+  });
+
+  it('leaves a carrier\'s own email the number it prints without a label', () => {
+    const numbers = trackingNumbersInText(`Bonjour Kim,\nnous livrons demain :\n01234567890123\nhttps://click.carrier.example/c?cid=${EVRI}`, ['dpd-fr']);
+    expect(numbers.map(({ normalized }) => normalized)).toEqual(['01234567890123']);
+  });
+
+  it('leaves an email the sender\'s own barcode it prints for the carrier it names', () => {
+    expect(read(`Carrier: Veho\nTracking number: XQZ0483920175536\nhttps://click.shop.example/c?cid=${EVRI}`)).toEqual(['XQZ0483920175536 veho']);
+  });
+});
+
 describe('an email\'s mailing-tool redirects', () => {
   const redirect = (p: string) => ({ platform: 'redirect' as const, url: `https://link.shop.example/u/nrd.php?p=${p}` });
   const user = '5b000000-0000-4000-a000-000000000001';

@@ -827,6 +827,92 @@ describe('a check ahead of the landing', () => {
     await expect(watchLookupProof()).resolves.toBe('verified-proof');
   });
 
+  describe('that still runs when the landing opens in the page\'s place', () => {
+    /** Each widget drawn, with what it was asked, in the order they came. */
+    let drawn: Record<string, unknown>[];
+    beforeEach(() => {
+      drawn = [];
+      window.turnstile = { render: vi.fn((_element, config) => { drawn.push(config); return `widget-${drawn.length}`; }), remove: vi.fn() };
+    });
+    afterEach(async () => {
+      // Whatever a test left running ends with it.
+      for (const widget of drawn) (widget['error-callback'] as () => void)();
+      await vi.waitFor(() => expect(frames()).toBe(0));
+      vi.useRealTimers();
+    });
+    const open = () => { mounted = mountLookupVerification(document.createElement('div'), 'en'); mounted.warm(); };
+    const pass = (widget: Record<string, unknown>) => {
+      vi.mocked(fetch).mockResolvedValueOnce(Response.json({ proof: 'verified-proof', expiresAt: Date.now() + 900_000 }));
+      (widget.callback as (token: string) => void)('single-use-token');
+    };
+
+    it('goes on, and the number waits for it alone', async () => {
+      verifyLookupAhead('en');
+      await vi.waitFor(() => expect(drawn).toHaveLength(1));
+      open();
+      const waiting = getLookupProof();
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      expect(drawn).toHaveLength(1);
+      pass(drawn[0]!);
+      await expect(waiting).resolves.toBe('verified-proof');
+      // One token, read by Peek once.
+      expect(vi.mocked(fetch).mock.calls.filter(([, init]) => init?.method === 'POST')).toHaveLength(1);
+      await vi.waitFor(() => expect(frames()).toBe(0));
+      expect(canVerifyLookup()).toBe(true);
+    });
+
+    it('gives way at once to the landing\'s own when it ends without a proof', async () => {
+      verifyLookupAhead('en');
+      await vi.waitFor(() => expect(drawn).toHaveLength(1));
+      open();
+      const waiting = getLookupProof();
+      // Cloudflare wants its box ticked, which only the landing shows.
+      (drawn[0]!['before-interactive-callback'] as () => void)();
+      await vi.waitFor(() => expect(drawn).toHaveLength(2));
+      expect(frames()).toBe(0);
+      pass(drawn[1]!);
+      await expect(waiting).resolves.toBe('verified-proof');
+    });
+
+    it.each([['the one begun ahead', 0], ['the landing\'s own', 1]])('gets one beside it once it is old, and %s may pass first', async (_, winner) => {
+      vi.useFakeTimers({ shouldAdvanceTime: true });
+      verifyLookupAhead('en');
+      await vi.waitFor(() => expect(drawn).toHaveLength(1));
+      await vi.advanceTimersByTimeAsync(6_000);
+      open();
+      const waiting = getLookupProof();
+      await vi.advanceTimersByTimeAsync(3_000);
+      expect(drawn).toHaveLength(1);
+      await vi.advanceTimersByTimeAsync(1_500);
+      expect(drawn).toHaveLength(2);
+      pass(drawn[winner]!);
+      await expect(waiting).resolves.toBe('verified-proof');
+      // The other goes, its token never sent.
+      if (winner === 0) await vi.waitFor(() => expect(window.turnstile?.remove).toHaveBeenCalledWith('widget-2'));
+      (drawn[1 - winner]!.callback as (token: string) => void)('another-token');
+      await vi.advanceTimersByTimeAsync(100);
+      expect(vi.mocked(fetch).mock.calls.filter(([, init]) => init?.method === 'POST')).toHaveLength(1);
+    });
+
+    it('never begins once the landing has its own', async () => {
+      open();
+      await vi.waitFor(() => expect(drawn).toHaveLength(1));
+      verifyLookupAhead('en');
+      const waiting = getLookupProof();
+      pass(drawn[0]!);
+      await expect(waiting).resolves.toBe('verified-proof');
+      expect(drawn).toHaveLength(1);
+      expect(canVerifyLookup()).toBe(true);
+    });
+
+    it('is the only one, however often the field is entered', async () => {
+      verifyLookupAhead('en');
+      verifyLookupAhead('en');
+      await vi.waitFor(() => expect(drawn).toHaveLength(1));
+      expect(frames()).toBe(1);
+    });
+  });
+
   it('contacts Cloudflare for no server that checks no one', async () => {
     vi.mocked(fetch).mockImplementation(async () => Response.json({ siteKey: null }));
     verifyLookupAhead('en');

@@ -13050,13 +13050,188 @@
       }
     },
     {
+      "type": "table",
+      "id": 1960,
+      "title": "From Track on a carrier's page or a guide to the answer, per week",
+      "description": "From pressing Track in the field of a carrier's page or a guide to the answer on Peek's page (the parcel, or that no carrier shows it), as the reader's browser counts the two (Umami's carrier-page-lookup or guide-lookup, then parcel-lookup). It holds the opening of the landing, the browser check, unless it passed while the number was typed, and Peek's own answer; a number this browser already follows opens without a lookup, and with one stopped by a notice or never answered it counts as pressed only. Weeks from Monday, UTC.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 828,
+        "w": 14,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with website_event as not materialized (select e.* from public.website_event e where not exists (select 1 from ops_metrics.mostly_scripts m where m.session_id = e.session_id)),\nsteps as (\n  select e.session_id, e.event_name, e.created_at as at,\n    lead(e.event_name) over reader as next, lead(e.created_at) over reader as next_at, lead(e.event_id) over reader as next_id\n  from website_event e\n  where e.website_id = '1802c52e-466b-47e6-ac7f-f5a497655b1b' and $__timeFilter(e.created_at) and e.event_type = 2\n    and (e.event_name in ('carrier-page-lookup', 'guide-lookup', 'parcel-lookup', 'parcel-lookup-existing')\n      or e.event_name like 'door-%' and e.event_name not in ('door-wait', 'door-verification-wait', 'door-verification-again', 'door-verification-first', 'door-verification-late', 'door-verification-shown'))\n  window reader as (partition by e.session_id order by e.created_at, e.event_id)\n), tracked as (\n  select t.at, t.session_id, case when t.next = 'parcel-lookup' and t.next_at < t.at + interval '3 minutes'\n    and coalesce((select o.string_value from event_data o where o.website_event_id = t.next_id and o.data_key = 'outcome' limit 1), 'success') = 'success'\n    then extract(epoch from t.next_at - t.at) end as seconds\n  from steps t\n  where t.event_name in ('carrier-page-lookup', 'guide-lookup')\n)\nselect date_trunc('week', t.at)::date as \"Week\",\n  case when s.os = 'iOS' then 'iPhone and iPad' when s.os ilike 'android%' then 'Android' when s.os ilike 'windows%' then 'Windows' when s.os ilike 'mac%' then 'Mac' else 'Other' end as \"System\",\n  count(*) as \"Track pressed\", count(seconds) as \"Looked up\",\n  percentile_cont(0.5) within group (order by seconds) as \"Half within\",\n  percentile_cont(0.75) within group (order by seconds) as \"Three in four within\",\n  percentile_cont(0.9) within group (order by seconds) as \"Nine in ten within\",\n  round(100.0 * count(*) filter (where seconds > 10) / nullif(count(seconds), 0), 1) as \"Longer than 10 s\"\nfrom tracked t join session s on s.session_id = t.session_id\ngroup by 1, 2 order by 1 desc, 3 desc"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "-"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Half within"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "s"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Three in four within"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "s"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Nine in ten within"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "s"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Longer than 10 s"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 1961,
+      "title": "From Track on a carrier's page or a guide to the answer, per day",
+      "description": "From pressing Track in the field of a carrier's page or a guide to the answer on Peek's page (the parcel, or that no carrier shows it), as the reader's browser counts the two (Umami's carrier-page-lookup or guide-lookup, then parcel-lookup). It holds the opening of the landing, the browser check, unless it passed while the number was typed, and Peek's own answer; only the numbers looked up count, not those this browser already follows or a notice stopped. Each point is one UTC day with at least 20 of them.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 14,
+        "y": 828,
+        "w": 10,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "time_series",
+          "rawSql": "with website_event as not materialized (select e.* from public.website_event e where not exists (select 1 from ops_metrics.mostly_scripts m where m.session_id = e.session_id)),\nsteps as (\n  select e.session_id, e.event_name, e.created_at as at,\n    lead(e.event_name) over reader as next, lead(e.created_at) over reader as next_at, lead(e.event_id) over reader as next_id\n  from website_event e\n  where e.website_id = '1802c52e-466b-47e6-ac7f-f5a497655b1b' and $__timeFilter(e.created_at) and e.event_type = 2\n    and (e.event_name in ('carrier-page-lookup', 'guide-lookup', 'parcel-lookup', 'parcel-lookup-existing')\n      or e.event_name like 'door-%' and e.event_name not in ('door-wait', 'door-verification-wait', 'door-verification-again', 'door-verification-first', 'door-verification-late', 'door-verification-shown'))\n  window reader as (partition by e.session_id order by e.created_at, e.event_id)\n), tracked as (\n  select t.at, t.session_id, case when t.next = 'parcel-lookup' and t.next_at < t.at + interval '3 minutes'\n    and coalesce((select o.string_value from event_data o where o.website_event_id = t.next_id and o.data_key = 'outcome' limit 1), 'success') = 'success'\n    then extract(epoch from t.next_at - t.at) end as seconds\n  from steps t\n  where t.event_name in ('carrier-page-lookup', 'guide-lookup')\n)\nselect date_trunc('day', t.at) as time, percentile_cont(0.5) within group (order by seconds) as \"Half within\",\n  percentile_cont(0.75) within group (order by seconds) as \"Three in four within\", percentile_cont(0.9) within group (order by seconds) as \"Nine in ten within\"\nfrom tracked t\ngroup by 1\nhaving count(seconds) >= 20\norder by 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "decimals": 1,
+          "min": 0,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "auto",
+            "spanNulls": true,
+            "axisSoftMin": 0
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "interval": "1d"
+    },
+    {
       "type": "row",
       "id": 186,
       "title": "Automated browsers and personal agents",
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 828,
+        "y": 837,
         "w": 24,
         "h": 1
       },
@@ -13073,7 +13248,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 829,
+        "y": 838,
         "w": 12,
         "h": 9
       },
@@ -13137,7 +13312,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 829,
+        "y": 838,
         "w": 12,
         "h": 9
       },
@@ -13231,7 +13406,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 838,
+        "y": 847,
         "w": 24,
         "h": 9
       },
@@ -13295,7 +13470,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 847,
+        "y": 856,
         "w": 24,
         "h": 9
       },
@@ -13360,7 +13535,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 856,
+        "y": 865,
         "w": 24,
         "h": 8
       },
@@ -13450,7 +13625,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 864,
+        "y": 873,
         "w": 24,
         "h": 8
       },
@@ -13540,7 +13715,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 872,
+        "y": 881,
         "w": 24,
         "h": 8
       },
@@ -13646,7 +13821,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 880,
+        "y": 889,
         "w": 24,
         "h": 8
       },
@@ -13704,7 +13879,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 888,
+        "y": 897,
         "w": 24,
         "h": 8
       },
@@ -13794,7 +13969,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 896,
+        "y": 905,
         "w": 24,
         "h": 8
       },
@@ -13854,7 +14029,7 @@
       "collapsed": true,
       "gridPos": {
         "x": 0,
-        "y": 904,
+        "y": 913,
         "w": 24,
         "h": 1
       },
@@ -13870,7 +14045,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 852,
+            "y": 861,
             "w": 14,
             "h": 9
           },
@@ -13944,7 +14119,7 @@
           },
           "gridPos": {
             "x": 14,
-            "y": 852,
+            "y": 861,
             "w": 10,
             "h": 9
           },
@@ -14018,7 +14193,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 861,
+            "y": 870,
             "w": 16,
             "h": 12
           },
@@ -14108,7 +14283,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 873,
+            "y": 882,
             "w": 24,
             "h": 8
           },
@@ -14182,7 +14357,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 881,
+            "y": 890,
             "w": 24,
             "h": 9
           },
@@ -14320,7 +14495,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 890,
+            "y": 899,
             "w": 24,
             "h": 9
           },
@@ -14410,7 +14585,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 899,
+            "y": 908,
             "w": 24,
             "h": 9
           },
@@ -14484,7 +14659,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 908,
+            "y": 917,
             "w": 24,
             "h": 9
           },
@@ -14542,7 +14717,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 917,
+            "y": 926,
             "w": 24,
             "h": 8
           },
@@ -14600,7 +14775,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 925,
+            "y": 934,
             "w": 24,
             "h": 9
           },
@@ -14674,7 +14849,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 934,
+            "y": 943,
             "w": 24,
             "h": 8
           },
@@ -14732,7 +14907,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 942,
+            "y": 951,
             "w": 24,
             "h": 8
           },
@@ -14790,7 +14965,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 950,
+            "y": 959,
             "w": 24,
             "h": 9
           },
@@ -14835,7 +15010,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 959,
+            "y": 968,
             "w": 24,
             "h": 9
           },
@@ -14909,7 +15084,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 968,
+            "y": 977,
             "w": 24,
             "h": 8
           },
@@ -14983,7 +15158,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 976,
+            "y": 985,
             "w": 24,
             "h": 8
           },
@@ -15057,7 +15232,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 984,
+            "y": 993,
             "w": 12,
             "h": 8
           },
@@ -15131,7 +15306,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 992,
+            "y": 1001,
             "w": 24,
             "h": 9
           },
@@ -15221,7 +15396,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 1001,
+            "y": 1010,
             "w": 24,
             "h": 9
           },
@@ -15343,7 +15518,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 1010,
+            "y": 1019,
             "w": 14,
             "h": 9
           },
@@ -15417,7 +15592,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 1019,
+            "y": 1028,
             "w": 24,
             "h": 9
           },
@@ -15491,7 +15666,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 1028,
+            "y": 1037,
             "w": 12,
             "h": 9
           },

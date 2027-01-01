@@ -8,7 +8,8 @@ import { takeCarrierHandoff } from './carrierHandoff';
 import { CARRIER_HANDOFF_BOOTSTRAP } from './carrierHandoffConfig';
 
 vi.mock('./analytics', () => ({ trackAction: vi.fn() }));
-vi.mock('./landingAhead', () => ({ fetchLandingAhead: vi.fn() }));
+const live = vi.hoisted(() => ({ ahead: vi.fn(), open: vi.fn() }));
+vi.mock('./landingAhead', () => ({ useLanding: () => live }));
 
 // Every number here is fictional.
 const NUMBER = '1ZDEMO202600000001';
@@ -29,7 +30,6 @@ afterEach(() => {
   opened.mockClear();
   sessionStorage.clear();
   document.body.replaceChildren();
-  vi.unstubAllGlobals();
 });
 
 /** The page as the server sent it, which React has not reached yet. */
@@ -78,13 +78,11 @@ it('stays on the page, in the field, while nothing is typed', () => {
 });
 
 it('leaves a page that is live, and any other form, to themselves', () => {
-  const assign = vi.fn();
-  vi.stubGlobal('location', { ...window.location, assign });
   const { container, field, press } = sent(tracker);
   render(tracker, { container, hydrate: true });
   field.value = NUMBER;
   press({});
-  expect(assign).toHaveBeenCalledExactlyOnceWith('/home');
+  expect(live.open).toHaveBeenCalledOnce();
   expect(opened).not.toHaveBeenCalled();
   sessionStorage.clear();
   document.body.innerHTML = `<form action="/search"><textarea>${NUMBER}</textarea><button>Search</button></form>`;

@@ -55,6 +55,26 @@ describe('safe analytics collection', () => {
     sessionStorage.clear();
   });
 
+  it.each(['before', 'after'])('counts one app open, on the app\'s screen, where the app opens in the place of a page that is not the app and names it %s it starts', async (named) => {
+    const a = await import('./analytics');
+    a.trackScreen('carriers/en');
+    await a.startAnalytics({ open: false }); await settle();
+    const sent = () => requests.filter((r) => r.url === config.endpoint).map((r) => JSON.parse(r.init!.body as string).payload);
+    const names = () => sent().map((payload) => payload.name);
+    expect(names()).toEqual([undefined]);
+    if (named === 'before') a.trackScreen('front-door');
+    await a.startAnalytics(); await a.startAnalytics(); await settle();
+    if (named === 'after') { expect(names()).toEqual([undefined]); a.trackScreen('front-door'); await settle(); }
+    a.trackScreen('parcel-link'); await settle();
+    expect(sent().map(({ name, url }) => [name, url])).toEqual([
+      [undefined, '/carriers/en'], [undefined, '/front-door'], ['app-open', '/front-door'], [undefined, '/parcel-link'],
+    ]);
+    // Back to that page, and to the app again: the same document, one open.
+    await a.startAnalytics({ open: false }); await a.startAnalytics(); await settle();
+    expect(names().filter((name) => name === 'app-open')).toHaveLength(1);
+    expect(requests.filter((r) => r.url === '/api/analytics/config')).toHaveLength(1);
+  });
+
   it('counts a guides page under its language and the guide, and nothing else shaped like an address', async () => {
     const [{ id }] = GUIDE_LINKS.fr;
     const a = await import('./analytics');

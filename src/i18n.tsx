@@ -158,6 +158,11 @@ function savedLocale(): Locale | null {
   }
 }
 
+/** The language of a page whose address names none: the one chosen in this browser, else the browser's own. */
+export function readerLocale(): Locale {
+  return savedLocale() ?? detectLocale(navigator.languages?.length ? navigator.languages : [navigator.language]);
+}
+
 /** The language of the address, where the landing has an address per language: there it is the page's language. */
 const addressLanguage = () => pathLanguage(window.location.pathname);
 

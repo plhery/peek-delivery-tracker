@@ -442,6 +442,8 @@ path, such as `/front-door`, or an action:
    A number tracked before the landing can read it counts `door-wait` once, with where Track was pressed as `spot`: in
    a carrier's page or a guide (`page`) or on the landing (`door`). The usage dashboard's "Numbers tracked before the
    landing was ready" shows how many then looked a parcel up.
+   How long the readers of these pages wait from Track to the answer, browser check included, is in its "From Track on
+   a carrier's page or a guide to the answer", per week and system and per day.
 3. **Parcel**: `parcel-link` for a parcel's page, `parcel` for one opened from the deliveries.
 4. **Account**: `parcel-link-sign-in` (and `parcel-link-email`), the sign-in actions and
    `sign-in-complete`, then `parcel-link-keep` as the parcel joins the account.

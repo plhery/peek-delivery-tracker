@@ -16,6 +16,8 @@ vi.mock('next/headers', () => ({
 }));
 // Outside a request there is nothing to wait for.
 vi.mock('next/server', async (original) => ({ ...await original<typeof import('next/server')>(), connection: async () => undefined }));
+// The server draws the page's field, whose way to the landing is the browser's.
+vi.mock('next/navigation', async (original) => ({ ...await original<typeof import('next/navigation')>(), useRouter: () => ({}) }));
 
 const { hasCarrierPages } = await import('../carriers/paths');
 const { carrierAddresses, carrierAlternates, carrierLanguages, carrierLinkBySlug, carrierLinks, carrierSummaries, carrierText } = await import('./carrierTexts');

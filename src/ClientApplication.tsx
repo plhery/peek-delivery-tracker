@@ -20,6 +20,7 @@ import { checkForUpdatesOnResume, enablePwaLiveReload, registerPwaServiceWorker 
 import { AppearanceProvider } from './lib/appearance';
 import { useEntryHint } from './lib/entryHint';
 import { useDemoAddress, useEntryExperience } from './lib/experience';
+import { useArrival } from './lib/inPlace';
 import { MovedHost } from './lib/movedHost';
 import { ParcelIllustration } from './components/Icon';
 import { followAlertLanguage } from './peek/alerts';
@@ -74,6 +75,7 @@ function Application({ invitationRoute = false, parcelLinkId = null, demoRoute =
   doorCode.useEarly();
   catalogCode.useEarly();
   demoLinksCode.useEarly();
+  useArrival();
   const { legalPages, auth } = useSite();
   const guidesAlong = useCallback((locale: Locale) => guideLinksFor(initialGuides, locale), [initialGuides]);
 

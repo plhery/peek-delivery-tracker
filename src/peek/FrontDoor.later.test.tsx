@@ -4,7 +4,7 @@ import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { servingGuides } from '../test/guidePages';
 import { LINK_ID, OWNER_KEY, testView } from '../test/parcelLinks';
-import { writeCarrierHandoff } from '../lib/carrierHandoff';
+import { readCarrierHandoff, writeCarrierHandoff } from '../lib/carrierHandoff';
 import { DOOR_BOOTSTRAP } from '../lib/doorWaitConfig';
 import type { Opening } from '../lib/openingTimesConfig';
 import { ownScripts } from '../test/ownScripts';
@@ -39,6 +39,9 @@ vi.mock('./lookup/verification', async (original) => ({
   ...await original<typeof import('./lookup/verification')>(),
   mountLookupVerification: () => ({ warm: check.warm, dispose: vi.fn() }),
 }));
+// The browser loads the landing after all, where the router took too long.
+const browser = vi.hoisted(() => ({ loads: false }));
+vi.mock('../lib/inPlace', () => ({ landingLoads: () => browser.loads }));
 const mocks = vi.hoisted(() => ({ lookup: vi.fn(), detect: vi.fn(), track: vi.fn() }));
 vi.mock('../lib/analytics', async (original) => ({ ...await original<typeof import('../lib/analytics')>(), trackAction: mocks.track }));
 vi.mock('./links', async (original) => ({
@@ -101,6 +104,26 @@ describe('FrontDoor before what reads its field is here', () => {
     expect(document.querySelector('textarea')).toHaveValue(UPS);
     expect(sessionStorage).toHaveLength(1);
     handed.end();
+  });
+
+  it('shows a number handed over with its wait from its first frame, where the landing opened in a page’s place', async () => {
+    writeCarrierHandoff(UPS, Date.now(), { carrier: 'ups' });
+    // No document, so no script behind the field.
+    const view = render(door(), { wrapper: servingGuides });
+    expect(view.container.querySelector('script')).toBeNull();
+    expect(screen.getByRole('textbox', { name: 'Tracking number or link' })).toHaveValue(UPS);
+    expect(document.documentElement).toHaveAttribute('data-door-wait', 'number');
+    expect(waits()).toEqual([['door-wait', undefined, 'page']]);
+    expect(check.warm).toHaveBeenCalledOnce();
+    await act(async () => undefined);
+    view.unmount();
+    // A number whose carrier is to be picked is no lookup that waits.
+    endDoorWait();
+    writeCarrierHandoff(UPS, Date.now(), { pick: true });
+    render(door(), { wrapper: servingGuides });
+    expect(screen.getByRole('textbox', { name: 'Tracking number or link' })).toHaveValue('');
+    expect(doorWaits()).toBe(false);
+    await act(async () => undefined);
   });
 
   it('takes along to sign in what was typed before it is here', async () => {
@@ -216,5 +239,19 @@ describe('FrontDoor before what reads its field is here', () => {
     expect(mocks.lookup).not.toHaveBeenCalled();
     expect(sessionStorage).toHaveLength(0);
     changed.end();
+  });
+
+  it('leaves a number handed over to the document that is on its way after all', async () => {
+    writeCarrierHandoff(UPS, Date.now(), { carrier: 'ups' });
+    browser.loads = true;
+    const view = render(door(), { wrapper: servingGuides });
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 50)); });
+    expect(screen.getByRole('textbox', { name: 'Tracking number or link' })).toHaveValue(UPS);
+    expect(mocks.lookup).not.toHaveBeenCalled();
+    expect(readCarrierHandoff()?.text).toBe(UPS);
+    view.unmount();
+    browser.loads = false;
+    render(door(), { wrapper: servingGuides });
+    await waitFor(() => expect(mocks.lookup).toHaveBeenCalledOnce());
   });
 });

@@ -15,8 +15,12 @@ import { CarrierPage } from './CarrierPage';
 import { CarrierTracker } from './CarrierTracker';
 import { pickCandidate, pressEnter } from '../test/inputMethod';
 
-const mocks = vi.hoisted(() => ({ track: vi.fn(), ahead: vi.fn() }));
-vi.mock('../lib/landingAhead', () => ({ fetchLandingAhead: mocks.ahead }));
+const mocks = vi.hoisted(() => ({ track: vi.fn(), ahead: vi.fn(), open: vi.fn() }));
+/** The way to the landing, told the page's language: what a page asks of it, and that Track takes it. */
+vi.mock('../lib/landingAhead', async () => {
+  const { useMemo } = await import('react');
+  return { useLanding: (locale: string) => useMemo(() => ({ ahead: () => mocks.ahead(locale), open: () => mocks.open(locale) }), [locale]) };
+});
 vi.mock('../lib/analytics', async (original) => ({ ...await original<typeof import('../lib/analytics')>(), trackAction: mocks.track }));
 
 const t = (locale: Locale, messages: Messages): Translate => (key, variables) => translateMessage(locale, key, variables, messages);
@@ -32,13 +36,11 @@ const text = parseCarrierText([
   ':::sources', '- [The carrier](https://carrier.example/)', ':::', '',
 ].join('\n'));
 const others = [{ link: neighbour, description: 'About the other carrier.' }];
-const assign = vi.fn();
 
 beforeEach(() => {
-  assign.mockClear();
   mocks.track.mockClear();
   mocks.ahead.mockClear();
-  vi.stubGlobal('location', { ...window.location, assign });
+  mocks.open.mockClear();
 });
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -188,7 +190,7 @@ describe('the tracker on a carrier’s page', () => {
     tracker('it');
     await user.type(screen.getByRole('textbox'), '  0123456789012  ');
     await user.click(screen.getByRole('button', { name: 'Track your parcel' }));
-    expect(assign).toHaveBeenCalledExactlyOnceWith('/it');
+    expect(mocks.open).toHaveBeenCalledExactlyOnceWith('it');
     expect(JSON.parse(sessionStorage.getItem(CARRIER_HANDOFF_STORAGE_KEY)!)).toMatchObject({ text: '0123456789012', at: expect.any(Number), carrier: 'brt' });
     // Counted as the carrier page's own lookup, with nothing typed in it.
     expect(mocks.track).toHaveBeenCalledExactlyOnceWith('carrier-page-lookup');
@@ -199,7 +201,7 @@ describe('the tracker on a carrier’s page', () => {
     tracker('it');
     expect(mocks.ahead).not.toHaveBeenCalled();
     await user.click(screen.getByRole('textbox'));
-    expect(mocks.ahead).toHaveBeenCalledExactlyOnceWith('/it', 'it');
+    expect(mocks.ahead).toHaveBeenCalledExactlyOnceWith('it');
   });
 
   it('fetches it for someone who was in the field before the page came alive', () => {
@@ -208,7 +210,7 @@ describe('the tracker on a carrier’s page', () => {
     container.innerHTML = renderToString(page);
     container.querySelector('textarea')!.focus();
     render(page, { container, hydrate: true });
-    expect(mocks.ahead).toHaveBeenCalledExactlyOnceWith('/home', 'en');
+    expect(mocks.ahead).toHaveBeenCalledExactlyOnceWith('en');
   });
 
   it('tracks on Enter, and keeps Shift+Enter for a new line in a pasted message', async () => {
@@ -216,11 +218,11 @@ describe('the tracker on a carrier’s page', () => {
     tracker();
     const field = screen.getByRole('textbox');
     await user.type(field, 'Your parcel{Shift>}{Enter}{/Shift}0123456789012');
-    expect(assign).not.toHaveBeenCalled();
+    expect(mocks.open).not.toHaveBeenCalled();
     expect(field).toHaveValue('Your parcel\n0123456789012');
     await user.type(field, '{Enter}');
     // The landing's own address: at `/`, someone signed in sees their deliveries.
-    expect(assign).toHaveBeenCalledExactlyOnceWith('/home');
+    expect(mocks.open).toHaveBeenCalledExactlyOnceWith('en');
     expect(JSON.parse(sessionStorage.getItem(CARRIER_HANDOFF_STORAGE_KEY)!).text).toBe('Your parcel\n0123456789012');
   });
 
@@ -230,9 +232,9 @@ describe('the tracker on a carrier’s page', () => {
     const field = screen.getByRole('textbox');
     await user.type(field, '0123456789012');
     pickCandidate(field);
-    expect(assign).not.toHaveBeenCalled();
+    expect(mocks.open).not.toHaveBeenCalled();
     pressEnter(field);
-    expect(assign).toHaveBeenCalledExactlyOnceWith('/home');
+    expect(mocks.open).toHaveBeenCalledExactlyOnceWith('en');
   });
 
   it('goes nowhere with an empty field, and puts the cursor in it', async () => {
@@ -240,7 +242,7 @@ describe('the tracker on a carrier’s page', () => {
     tracker();
     await user.type(screen.getByRole('textbox'), '   ');
     await user.click(screen.getByRole('button', { name: 'Track your parcel' }));
-    expect(assign).not.toHaveBeenCalled();
+    expect(mocks.open).not.toHaveBeenCalled();
     expect(sessionStorage.getItem(CARRIER_HANDOFF_STORAGE_KEY)).toBeNull();
     expect(mocks.track).not.toHaveBeenCalled();
     expect(screen.getByRole('textbox')).toHaveFocus();

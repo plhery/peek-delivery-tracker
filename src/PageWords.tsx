@@ -1,8 +1,10 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import type { ComponentProps, ComponentType } from 'react';
+import { useState, type ComponentProps, type ComponentType } from 'react';
 import { I18nProvider, type Locale, type Messages } from './i18n';
+import { leftInPlace } from './lib/inPlace';
+import { wordsInHand } from './lib/wordsInHand';
 
 type LanguageProps = Omit<ComponentProps<typeof I18nProvider>, 'initialLocale' | 'initialMessages' | 'initialWords'>;
 
@@ -53,8 +55,12 @@ const LANGUAGES: Record<Locale, ComponentType<LanguageProps>> = {
  * What a page shows, in the language the server wrote it in. A language's words are a file of their own, which the
  * page names beside its scripts: a browser fetches the one language it shows, keeps it for the next page, and comes
  * alive once it is there, with the server's page standing meanwhile.
+ *
+ * A page that opens this one in its place has fetched them (`fetchLandingCode`): nothing is asked for again then.
  */
 export function PageWords({ locale, ...props }: LanguageProps & { locale: Locale }) {
+  const [fetched] = useState(() => (leftInPlace() && wordsInHand.has(locale) ? locale : null));
+  if (fetched === locale) return <I18nProvider initialLocale={locale} {...props} />;
   const Language = LANGUAGES[locale];
   return <Language {...props} />;
 }

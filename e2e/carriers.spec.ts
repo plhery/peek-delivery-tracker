@@ -206,6 +206,51 @@ test('a message with several numbers waits on the landing of the page’s langua
   expect(seen.filter((address) => address.includes('1ZDEMO') || address.includes('99.34'))).toEqual([]);
 });
 
+test('the landing opens in the page’s place, at its top, and Back finds the page as it was', async ({ page }) => {
+  // The page's language is one the app has not: the landing is English, and the page Dutch again.
+  const carrier = CARRIER_LINKS.nl[0];
+  const address = `/nl/carriers/${carrier.slug}`;
+  await page.goto(address);
+  const title = await page.title();
+  const documents: string[] = [];
+  page.on('request', (request) => { if (request.isNavigationRequest() && request.frame() === page.mainFrame()) documents.push(pathOf(request.url())); });
+  const field = page.locator('#carrier-tracking');
+  const typed = `UPS ${NUMBER}\nSwiss Post 99.34.123456.78901234`;
+  await field.fill(typed);
+  await page.evaluate(() => window.scrollTo(0, 120));
+  const stood = 120;
+  await field.press('Enter');
+  // Two numbers wait on the landing for a choice.
+  await expect(page.locator('#door-tracking')).toBeVisible();
+  await expect(page.getByRole('radio')).toHaveCount(2);
+  expect(pathOf(page.url())).toBe('/home');
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(page).not.toHaveTitle(title);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+
+  await page.goBack();
+  await expect(field).toBeVisible();
+  await expect(page.locator('#door-tracking')).toHaveCount(0);
+  expect(pathOf(page.url())).toBe(address);
+  await expect(page).toHaveTitle(title);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'nl');
+  await expect(field).toHaveValue(typed);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(stood);
+  expect(documents).toEqual([]);
+
+  // The app starts once in a document: Forward loads it.
+  await page.goForward();
+  await expect(page.locator('#door-tracking')).toBeVisible();
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  expect(documents).toEqual(['/home']);
+  // Its document is the landing's now, and Back loads the page, whether the app is live yet or not.
+  await page.goBack();
+  await expect(field).toBeVisible();
+  await expect(page).toHaveTitle(title);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'nl');
+  expect(documents).toEqual(['/home', address]);
+});
+
 test('without a script, the tracker opens the landing and sends nothing typed', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
   const page = await context.newPage();

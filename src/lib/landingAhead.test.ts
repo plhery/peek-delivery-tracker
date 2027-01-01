@@ -1,46 +1,167 @@
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { act, renderHook } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { useLanding } from './landingAhead';
 
 const PAGE = `<!DOCTYPE html><html><head><link rel="stylesheet" href="/_next/static/chunks/one.css" data-precedence="next"/>
 <link rel="preload" as="script" href="/_next/static/chunks/two.js"/><link rel="icon" href="/icons/icon.svg"/><script src="/_next/static/chunks/two.js" async=""></script>
 <script src="https://elsewhere.example/_next/static/chunks/three.js"></script></head><body><img src="/liveries/dhl.svg"/></body></html>`;
+const { assign, catalog, code, check, left, router } = vi.hoisted(() => ({
+  assign: vi.fn(), left: { inPlace: false, typed: '' as string | undefined }, catalog: vi.fn(), code: vi.fn(async () => undefined), check: vi.fn(), router: { prefetch: vi.fn(), push: vi.fn() },
+}));
 const fetched = vi.fn();
-const catalog = vi.fn();
-const check = vi.fn();
-let fetchLandingAhead: typeof import('./landingAhead').fetchLandingAhead;
+vi.mock('next/navigation', () => ({ useRouter: () => router }));
+vi.mock('./inPlace', () => ({ leaveInPlace: (typed?: string) => { Object.assign(left, { inPlace: true, typed }); }, leftInPlace: () => left.inPlace, loadLanding: assign, useReturn: vi.fn() }));
+vi.mock('./catalogReaders', () => { catalog(); return {}; });
+vi.mock('../peek/landingCode', () => ({ fetchLandingCode: code }));
+vi.mock('../peek/lookup/verification', () => ({ verifyLookupAhead: check }));
+const field = { current: document.createElement('textarea') };
+const signIn = () => localStorage.setItem('sb-site-auth-token', '{}');
 
-beforeEach(async () => {
-  vi.resetModules();
-  fetched.mockReset();
-  catalog.mockReset();
-  check.mockReset();
-  vi.doMock('./catalogReaders', () => { catalog(); return {}; });
-  vi.doMock('../peek/lookup/verification', () => ({ verifyLookupAhead: check }));
+beforeEach(() => {
+  left.inPlace = false;
+  for (const mock of [fetched, code, check, assign, router.prefetch, router.push]) mock.mockClear();
+  fetched.mockRejectedValue(new TypeError('Failed to fetch'));
   vi.stubGlobal('fetch', fetched);
-  ({ fetchLandingAhead } = await import('./landingAhead'));
 });
 afterEach(() => {
+  vi.useRealTimers();
   vi.unstubAllGlobals();
-  vi.doUnmock('./catalogReaders');
-  vi.doUnmock('../peek/lookup/verification');
+  localStorage.clear();
 });
 
-it('fetches once what the landing starts with, then the catalog', async () => {
-  const kept: string[] = [];
-  fetched.mockImplementation(async (address: string) => ({
-    text: async () => PAGE,
-    arrayBuffer: async () => { expect(catalog).not.toHaveBeenCalled(); kept.push(address); return new ArrayBuffer(0); },
-  }));
-  fetchLandingAhead('/de', 'de');
-  fetchLandingAhead('/de', 'de');
-  // The browser's check doesn't wait for any of it.
-  expect(check).toHaveBeenCalledExactlyOnceWith('de');
-  await vi.waitFor(() => expect(catalog).toHaveBeenCalledOnce());
-  expect(fetched.mock.calls.map(([address]) => address)).toEqual(['/de', '/_next/static/chunks/one.css', '/_next/static/chunks/two.js']);
-  expect(kept).toEqual(['/_next/static/chunks/one.css', '/_next/static/chunks/two.js']);
+describe('someone writes in a field that opens the landing', () => {
+  it('fetches the landing for the page\'s place and what reads a number there, and checks the browser, once', async () => {
+    const page = renderHook(() => useLanding('de', field));
+    expect(router.prefetch).not.toHaveBeenCalled();
+    page.result.current.ahead();
+    page.result.current.ahead();
+    // The browser's check doesn't wait for any of it.
+    expect(check).toHaveBeenCalledExactlyOnceWith('de');
+    expect(router.prefetch).toHaveBeenCalledExactlyOnceWith('/de', { kind: 'full' });
+    await vi.waitFor(() => expect(code).toHaveBeenCalledExactlyOnceWith('de'));
+    // The router names the landing's files: they are not fetched a second time.
+    expect(fetched).not.toHaveBeenCalled();
+    page.unmount();
+  });
+
+  it('fetches it again for the page the browser\'s Back brings in the same document', () => {
+    const page = renderHook(() => useLanding('en', field));
+    page.result.current.ahead();
+    page.unmount();
+    const back = renderHook(() => useLanding('en', field));
+    back.result.current.ahead();
+    expect(check).toHaveBeenCalledTimes(2);
+    back.unmount();
+  });
+
+  it('fetches nothing for a page that is gone: a guide asks once it can read a number, which may be after Track', () => {
+    const page = renderHook(() => useLanding('en', field));
+    const { ahead } = page.result.current;
+    page.unmount();
+    ahead();
+    expect(check).not.toHaveBeenCalled();
+    expect(router.prefetch).not.toHaveBeenCalled();
+  });
+
+  it('fetches what the document of the landing starts with where a sign-in is saved, then the catalog', async () => {
+    signIn();
+    const kept: string[] = [];
+    fetched.mockImplementation(async (address: string) => ({
+      text: async () => PAGE,
+      arrayBuffer: async () => { expect(catalog).not.toHaveBeenCalled(); kept.push(address); return new ArrayBuffer(0); },
+    }));
+    const page = renderHook(() => useLanding('de', field));
+    page.result.current.ahead();
+    expect(check).toHaveBeenCalledExactlyOnceWith('de');
+    await vi.waitFor(() => expect(catalog).toHaveBeenCalledOnce());
+    expect(fetched.mock.calls.map(([address]) => address)).toEqual(['/de', '/_next/static/chunks/one.css', '/_next/static/chunks/two.js']);
+    expect(kept).toEqual(['/_next/static/chunks/one.css', '/_next/static/chunks/two.js']);
+    expect(router.prefetch).not.toHaveBeenCalled();
+    page.unmount();
+  });
 });
 
-it('fetches the catalog all the same where the landing can\'t be read, and fails in silence', async () => {
-  fetched.mockRejectedValue(new TypeError('Failed to fetch'));
-  fetchLandingAhead('/home', 'en');
-  await vi.waitFor(() => expect(catalog).toHaveBeenCalledOnce());
+describe('Track opens the landing', () => {
+  it('in the page\'s place, so the check that runs goes on, and keeps what was typed for Back', () => {
+    vi.useFakeTimers();
+    field.current.value = '1Z999AA10123456784';
+    const page = renderHook(() => useLanding('en', field));
+    act(() => page.result.current.open());
+    expect(router.push).toHaveBeenCalledExactlyOnceWith('/home', { scroll: false });
+    expect(left).toEqual({ inPlace: true, typed: '1Z999AA10123456784' });
+    // The landing took the page's place.
+    page.unmount();
+    vi.advanceTimersByTime(60_000);
+    expect(assign).not.toHaveBeenCalled();
+  });
+
+  it('as a new document when it isn\'t there soon, once however often Track is pressed', () => {
+    vi.useFakeTimers();
+    const page = renderHook(() => useLanding('fr', field));
+    act(() => page.result.current.open());
+    act(() => page.result.current.open());
+    expect(router.push).toHaveBeenCalledOnce();
+    vi.advanceTimersByTime(3_999);
+    expect(assign).not.toHaveBeenCalled();
+    act(() => { vi.advanceTimersByTime(1); });
+    expect(assign).toHaveBeenCalledExactlyOnceWith('/fr');
+    page.unmount();
+  });
+
+  it('and loads it again for a Track after a load that failed', () => {
+    vi.useFakeTimers();
+    const page = renderHook(() => useLanding('en', field));
+    act(() => page.result.current.open());
+    act(() => { vi.advanceTimersByTime(4_000); });
+    act(() => page.result.current.open());
+    expect(assign).toHaveBeenCalledTimes(2);
+    page.unmount();
+  });
+
+  it('and has the router drop it once the browser loads it', () => {
+    vi.useFakeTimers();
+    const replaced = vi.spyOn(window.history, 'replaceState');
+    const page = renderHook(() => useLanding('en', field));
+    act(() => page.result.current.open());
+    expect(replaced).not.toHaveBeenCalled();
+    act(() => { vi.advanceTimersByTime(4_000); });
+    expect(replaced).toHaveBeenCalledExactlyOnceWith(null, '', window.location.href);
+    replaced.mockRestore();
+    page.unmount();
+  });
+
+  it('and leaves the browser to a link the reader taps meanwhile', () => {
+    vi.useFakeTimers();
+    const page = renderHook(() => useLanding('en', field));
+    act(() => page.result.current.open());
+    const link = document.body.appendChild(Object.assign(document.createElement('a'), { href: '#elsewhere' }));
+    link.appendChild(document.createElement('b')).click();
+    vi.advanceTimersByTime(60_000);
+    expect(assign).not.toHaveBeenCalled();
+    link.remove();
+    page.unmount();
+  });
+
+  it.each(['beforeunload', 'pagehide'])('and leaves a load the browser has begun meanwhile alone (%s)', (leaving) => {
+    vi.useFakeTimers();
+    const page = renderHook(() => useLanding('en', field));
+    act(() => page.result.current.open());
+    // The router found a newer build and loads the landing itself, or the reader tapped a link.
+    window.dispatchEvent(new Event(leaving));
+    vi.advanceTimersByTime(60_000);
+    expect(assign).not.toHaveBeenCalled();
+    page.unmount();
+  });
+
+  it.each([
+    ['a sign-in is saved', signIn],
+    ['the reader came back to the page from the landing', () => { left.inPlace = true; }],
+  ])('as a new document at once where %s', (_, given) => {
+    given();
+    const page = renderHook(() => useLanding('en', field));
+    act(() => page.result.current.open());
+    expect(assign).toHaveBeenCalledExactlyOnceWith('/home');
+    expect(router.push).not.toHaveBeenCalled();
+    page.unmount();
+  });
 });

@@ -15,8 +15,12 @@ import { pickCandidate, pressEnter } from '../test/inputMethod';
 
 const analytics = vi.hoisted(() => ({ trackScreen: vi.fn(), trackAction: vi.fn(), startAnalytics: vi.fn(async () => undefined) }));
 vi.mock('../lib/analytics', () => analytics);
-const ahead = vi.hoisted(() => vi.fn());
-vi.mock('../lib/landingAhead', () => ({ fetchLandingAhead: ahead }));
+const landing = vi.hoisted(() => ({ ahead: vi.fn(), open: vi.fn() }));
+/** The way to the landing, told the page's language: what a page asks of it, and that Track takes it. */
+vi.mock('../lib/landingAhead', async () => {
+  const { useMemo } = await import('react');
+  return { useLanding: (locale: string) => useMemo(() => ({ ahead: () => landing.ahead(locale), open: () => landing.open(locale) }), [locale]) };
+});
 
 const t = (locale: Locale, messages: Messages): Translate => (key, variables) => translateMessage(locale, key, variables, messages);
 const guideSource = [
@@ -31,16 +35,13 @@ const guide = parseGuide(guideSource);
 const page = (locale: GuideLanguage, messages: Messages) => render(<GuidePage guide={guide} id="tracking-number-formats" locale={locale} t={t(locale, messages)} links={[]} others={[]} />);
 const carrier = (locale: Locale, id: string) => CARRIER_LINKS[locale].find((link) => link.id === id)!;
 const yunexpress = (locale: Locale) => carrier(locale, 'yunexpress');
-const assign = vi.fn();
 
 beforeEach(() => {
-  assign.mockClear();
   analytics.trackAction.mockClear();
-  ahead.mockClear();
-  vi.stubGlobal('location', { ...window.location, assign });
+  landing.ahead.mockClear();
+  landing.open.mockClear();
 });
 afterEach(() => {
-  vi.unstubAllGlobals();
   sessionStorage.clear();
 });
 
@@ -58,9 +59,9 @@ describe('the number checker in a guide', () => {
   it('fetches the landing ahead once someone is in the field, not before', async () => {
     const user = userEvent.setup();
     page('en', en);
-    expect(ahead).not.toHaveBeenCalled();
+    expect(landing.ahead).not.toHaveBeenCalled();
     await user.click(screen.getByRole('textbox', { name: 'Which carrier is this number?' }));
-    await waitFor(() => expect(ahead).toHaveBeenCalledExactlyOnceWith('/home', 'en'));
+    await waitFor(() => expect(landing.ahead).toHaveBeenCalledExactlyOnceWith('en'));
   });
 
   it('names the one carrier a number’s shape proves, leading to its page where the guide’s language has one', async () => {
@@ -154,12 +155,12 @@ describe('the number checker in a guide', () => {
     page('de', de);
     const field = screen.getByRole('textbox', { name: de['guides.checker.label'] });
     await user.click(screen.getByRole('button', { name: de['sample.yours.action'] }));
-    expect(assign).not.toHaveBeenCalled();
+    expect(landing.open).not.toHaveBeenCalled();
     expect(field).toHaveFocus();
     await user.type(field, '1Z999AA10123456784');
     expect(analytics.trackAction).not.toHaveBeenCalled();
     await user.type(field, '{Enter}');
-    expect(assign).toHaveBeenCalledExactlyOnceWith('/de');
+    expect(landing.open).toHaveBeenCalledExactlyOnceWith('de');
     // Counted once as it is sent, with nothing typed in it.
     expect(analytics.trackAction).toHaveBeenCalledExactlyOnceWith('guide-lookup');
     expect(JSON.parse(sessionStorage.getItem(CARRIER_HANDOFF_STORAGE_KEY)!)).toMatchObject({ text: '1Z999AA10123456784' });
@@ -174,7 +175,7 @@ describe('the number checker in a guide', () => {
     const named = parseGuide(guideSource.replace(':::checker\n', ':::checker celeritas\n'));
     render(<GuidePage guide={named} id="el-corte-ingles-orders" locale="es" t={t('es', es)} links={[]} others={[]} />);
     await user.type(screen.getByRole('textbox', { name: es['guides.checker.label'] }), '1234567890123{Enter}');
-    expect(assign).toHaveBeenCalledExactlyOnceWith('/es');
+    expect(landing.open).toHaveBeenCalledExactlyOnceWith('es');
     expect(JSON.parse(sessionStorage.getItem(CARRIER_HANDOFF_STORAGE_KEY)!)).toMatchObject({ text: '1234567890123', carrier: 'celeritas' });
     // An El Corte Inglés order number goes on alone: no carrier tracks it.
     const field = screen.getByRole('textbox', { name: es['guides.checker.label'] });
@@ -196,9 +197,9 @@ describe('the number checker in a guide', () => {
     const field = screen.getByRole('textbox', { name: 'Which carrier is this number?' });
     await user.type(field, 'RR123456785CH');
     pickCandidate(field);
-    expect(assign).not.toHaveBeenCalled();
+    expect(landing.open).not.toHaveBeenCalled();
     pressEnter(field);
-    expect(assign).toHaveBeenCalledExactlyOnceWith('/home');
+    expect(landing.open).toHaveBeenCalledExactlyOnceWith('en');
   });
 
   it('opens the landing at its own address from an English guide', async () => {
@@ -206,6 +207,6 @@ describe('the number checker in a guide', () => {
     page('en', en);
     await user.type(screen.getByRole('textbox', { name: 'Which carrier is this number?' }), 'RR123456785CH');
     await user.click(screen.getByRole('button', { name: en['sample.yours.action'] }));
-    expect(assign).toHaveBeenCalledExactlyOnceWith('/home');
+    expect(landing.open).toHaveBeenCalledExactlyOnceWith('en');
   });
 });

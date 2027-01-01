@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 
 import { CarrierSwatch } from '../carriers/CarrierIndex';
 import { trackAction } from '../lib/analytics';
 import { carrierHandoffLanding, writeCarrierHandoff } from '../lib/carrierHandoff';
-import { fetchLandingAhead } from '../lib/landingAhead';
+import { useLanding } from '../lib/landingAhead';
 import type { Locale } from '../lib/locale';
 import type { OrderShop } from '../peek/lookup/reading';
 import type { CheckedNumber, NumberCheck, ShapeCarrier } from './numberReading';
@@ -52,7 +52,7 @@ export function NumberChecker({ locale, words, carrier }: { locale: Locale; word
   const field = useRef<HTMLTextAreaElement>(null);
   const [text, setText] = useState('');
   const [check, setCheck] = useState<NumberCheck | null>(null);
-  const landing = carrierHandoffLanding(locale);
+  const { ahead, open } = useLanding(locale, field);
   const shown = text.trim() ? check : null;
 
   // The field is the browser's own until the page is live: what was typed meanwhile is read once.
@@ -77,7 +77,7 @@ export function NumberChecker({ locale, words, carrier }: { locale: Locale; word
     // Counted here, before the page goes, with nothing typed in it, as a carrier's page counts its own.
     trackAction('guide-lookup');
     writeCarrierHandoff(text, Date.now(), { carrier: ORDER_NUMBER.test(text) ? undefined : carrier });
-    window.location.assign(landing);
+    open();
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
@@ -88,12 +88,12 @@ export function NumberChecker({ locale, words, carrier }: { locale: Locale; word
     event.currentTarget.form?.requestSubmit();
   }
 
-  return <form className="carrier-tracker number-checker" action={landing} method="get" noValidate onSubmit={track} data-handoff={carrier ?? ''}>
+  return <form className="carrier-tracker number-checker" action={carrierHandoffLanding(locale)} method="get" noValidate onSubmit={track} data-handoff={carrier ?? ''}>
     <label className="field__label" htmlFor="number-checker">{words.label}</label>
     <div className="carrier-tracker__row">
       <textarea ref={field} id="number-checker" className="field__input" rows={1} placeholder={words.placeholder} value={text}
         autoComplete="off" autoCapitalize="characters" autoCorrect="off" spellCheck={false} enterKeyHint="go"
-        aria-describedby="number-checker-result" onChange={(event) => setText(event.target.value)} onFocus={() => void loadReader().catch(() => undefined).then(() => fetchLandingAhead(landing, locale))}
+        aria-describedby="number-checker-result" onChange={(event) => setText(event.target.value)} onFocus={() => void loadReader().catch(() => undefined).then(ahead)}
         onKeyDown={onKeyDown} />
       <button className="button button--primary" type="submit">{words.action}</button>
     </div>

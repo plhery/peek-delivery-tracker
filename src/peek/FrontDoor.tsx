@@ -10,6 +10,7 @@ import { trackAction, trackScreen } from '../lib/analytics';
 import { readCarrierHandoff, takeCarrierHandoff } from '../lib/carrierHandoff';
 import { DOOR_FIELD_ID } from '../lib/carrierHandoffConfig';
 import { DOOR_BOOTSTRAP } from '../lib/doorWaitConfig';
+import { landingLoads } from '../lib/inPlace';
 import { takeAppShortcut } from '../lib/appShortcutLaunch';
 import { clearSharedParcelInput, readSharedParcel } from '../lib/shareTarget';
 import { carrierBrand } from '../lib/carrierBrand';
@@ -269,6 +270,15 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
     }
   }, [account, covered, touch]);
 
+  // A page whose field opened the landing in its place brought no document, whose script behind the field shows what was
+  // handed over (`DOOR_BOOTSTRAP`): the door does it as it is first drawn.
+  useLayoutEffect(() => {
+    const handed = account === 'checking' || covered ? null : readCarrierHandoff();
+    if (!handed || handed.pick || !field.current || field.current.value) return;
+    field.current.value = handed.text;
+    startDoorWait(handed.text);
+  }, [account, covered]);
+
   // The field is the browser's own until what reads it is here: what was typed meanwhile is read once, and looked up if
   // it was tracked. What a carrier's page handed over stands in it too (`DOOR_BOOTSTRAP`), and is taken below.
   useEffect(() => {
@@ -315,7 +325,7 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
   // carrier to be chosen: once the page has left the door, the number waits in the field with the picker open, or
   // with the carrier the page named chosen and its field ready.
   useEffect(() => {
-    if (account === 'checking' || covered || !works) return;
+    if (account === 'checking' || covered || !works || landingLoads()) return;
     const handed = takeCarrierHandoff();
     if (!handed) return;
     if (!handed.pick) {

@@ -73,6 +73,8 @@ interface PrometheusRuntime {
   countryLineServedTotal: Counter<'end'>;
   pointAheadServedTotal: Counter<'carrier'>;
   deliveryTownServedTotal: Counter<'from'>;
+  parcelMapServedTotal: Counter<'map' | 'carrier'>;
+  scanPlaceServedTotal: Counter<'place' | 'carrier'>;
   placeCountryImplausibleTotal: Counter<'carrier'>;
   restDeferredTotal: Counter<'carrier'>;
   rateLimitAwaitedTotal: Counter<'carrier' | 'check'>;
@@ -87,6 +89,7 @@ interface PrometheusRuntime {
   parcelAlertSetTotal: Counter<'outcome' | 'app'>;
   parcelAlertRemovedTotal: Counter<'reason'>;
   parcelAlertSentTotal: Counter<'outcome' | 'app'>;
+  roundAlertSilencedTotal: Counter<'to' | 'app'>;
   accountPushSentTotal: Counter<'outcome' | 'app' | 'transport'>;
   parcelFeedbackTotal: Counter<'answer' | 'via' | 'app' | 'outcome'>;
   deliveryEmailTotal: Counter<'outcome' | 'reason'>;
@@ -295,6 +298,18 @@ function createRuntime(): PrometheusRuntime {
       labelNames: ['from'] as const,
       registers: [registry],
     }),
+    parcelMapServedTotal: new Counter({
+      name: 'parcel_map_served_total',
+      help: 'Parcels served that moved in the last week by what their map has to draw (town, country for countries alone, none for no map) and carrier, once a day each.',
+      labelNames: ['map', 'carrier'] as const,
+      registers: [registry],
+    }),
+    scanPlaceServedTotal: new Counter({
+      name: 'scan_place_served_total',
+      help: 'Scans of the last week served by where the map draws them (town, country, unread for a place it does not find, none for a scan that names none) and the carrier whose words they are, once each.',
+      labelNames: ['place', 'carrier'] as const,
+      registers: [registry],
+    }),
     placeCountryImplausibleTotal: new Counter({
       name: 'place_country_implausible_total',
       help: 'Scans served whose words name a country the parcel could not have reached between its neighbours, by carrier.',
@@ -377,6 +392,12 @@ function createRuntime(): PrometheusRuntime {
       name: 'parcel_alert_sent_total',
       help: 'Batches of new scans handled for a parcel link alert by outcome (sent, skipped, failed, expired) and app (web, ios, android).',
       labelNames: ['outcome', 'app'] as const,
+      registers: [registry],
+    }),
+    roundAlertSilencedTotal: new Counter({
+      name: 'round_alert_silenced_total',
+      help: 'Alerts not sent because their reader was told of the same delivery round, by reader (account, link) and app (web, ios, android).',
+      labelNames: ['to', 'app'] as const,
       registers: [registry],
     }),
     accountPushSentTotal: new Counter({
@@ -961,6 +982,16 @@ export function recordDeliveryTownServed(from: 'round' | 'address'): void {
   count(runtime.deliveryTownServedTotal, 'delivery_town_served_total', { from });
 }
 
+/** A parcel that moved in the last week, served with a map that has a town, only countries, or nothing to draw (placesServed.ts). */
+export function recordParcelMapServed(map: 'town' | 'country' | 'none', carrier: string): void {
+  count(runtime.parcelMapServedTotal, 'parcel_map_served_total', { map, carrier });
+}
+
+/** A scan of the last week as it is served: placed, naming a place that isn't found (`unread`), or naming none (placesServed.ts). */
+export function recordScanPlaceServed(place: 'town' | 'country' | 'unread' | 'none', carrier: string): void {
+  count(runtime.scanPlaceServedTotal, 'scan_place_served_total', { place, carrier });
+}
+
 /** A served scan whose words name a country the parcel could not have reached (`trackingLocationCountries`' implausible). */
 export function recordPlaceCountryImplausible(carrier: string): void {
   count(runtime.placeCountryImplausibleTotal, 'place_country_implausible_total', { carrier });
@@ -1092,6 +1123,11 @@ export function recordParcelAlertRemoved(reason: 'asked' | 'delivered' | 'expire
 /** One batch of new scans for one alert: announced, passed over, failed, or sent to a subscription that is gone. */
 export function recordParcelAlertSent(outcome: 'sent' | 'skipped' | 'failed' | 'expired', app: ParcelAlertApp): void {
   count(runtime.parcelAlertSentTotal, 'parcel_alert_sent_total', { outcome, app });
+}
+
+/** An alert only the round its reader was told of keeps silent (`roundTold` in push.ts), skipped like any other batch. */
+export function recordRoundAlertSilenced(to: 'account' | 'link', app: ParcelAlertApp): void {
+  count(runtime.roundAlertSilencedTotal, 'round_alert_silenced_total', { to, app });
 }
 
 /** How a batch reaches a browser or phone: Web Push, or a native transport (Android's inbox is read by the app itself). */

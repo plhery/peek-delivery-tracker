@@ -6304,7 +6304,7 @@
       "gridPos": {
         "x": 0,
         "y": 288,
-        "w": 24,
+        "w": 16,
         "h": 8
       },
       "targets": [
@@ -6455,6 +6455,70 @@
             ]
           }
         ]
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "interval": "1d"
+    },
+    {
+      "type": "timeseries",
+      "id": 1981,
+      "title": "Alerts kept silent, one per round, per day",
+      "description": "Alerts Peek did not send because their reader was told of the same delivery round already: a second scan out for delivery, as the van leaves or by a second carrier. One per browser or phone, each UTC day; they are among the skipped ones beside. From round_alert_silenced_total.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${prometheus}"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 288,
+        "w": 8,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "A",
+          "expr": "sum by (to, app) (increase(round_alert_silenced_total[1d] offset -1d))",
+          "legendFormat": "{{to}} · {{app}}",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "spanNulls": true,
+            "axisSoftMin": 0,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            },
+            "barAlignment": 1
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
       },
       "options": {
         "legend": {
@@ -14108,7 +14172,7 @@
       "gridPos": {
         "x": 0,
         "y": 921,
-        "w": 24,
+        "w": 8,
         "h": 8
       },
       "targets": [
@@ -14146,6 +14210,272 @@
           }
         },
         "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "interval": "1d"
+    },
+    {
+      "type": "timeseries",
+      "id": 1982,
+      "title": "Parcels by what their map shows, per day",
+      "description": "Parcels Peek sent to an app or a parcel's link that moved in the last seven days, each once a day (from midnight UTC): a town on the map, countries alone, or no map, as no scan is placed. The line is the share without a map. By carrier in the counter, parcel_map_served_total.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${prometheus}"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 921,
+        "w": 8,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "A",
+          "expr": "sum(increase(parcel_map_served_total{map=\"town\"}[1d] offset -1d))",
+          "legendFormat": "A town",
+          "range": true
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "B",
+          "expr": "sum(increase(parcel_map_served_total{map=\"country\"}[1d] offset -1d))",
+          "legendFormat": "Countries alone",
+          "range": true
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "C",
+          "expr": "sum(increase(parcel_map_served_total{map=\"none\"}[1d] offset -1d))",
+          "legendFormat": "No map",
+          "range": true
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "D",
+          "expr": "100 * sum(increase(parcel_map_served_total{map=\"none\"}[1d] offset -1d)) / sum(increase(parcel_map_served_total[1d] offset -1d))",
+          "legendFormat": "No map, share",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "spanNulls": true,
+            "axisSoftMin": 0,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            },
+            "barAlignment": 1
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "No map, share"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "custom.axisPlacement",
+                "value": "right"
+              },
+              {
+                "id": "custom.drawStyle",
+                "value": "line"
+              },
+              {
+                "id": "custom.fillOpacity",
+                "value": 0
+              },
+              {
+                "id": "custom.lineWidth",
+                "value": 2
+              },
+              {
+                "id": "custom.showPoints",
+                "value": "always"
+              },
+              {
+                "id": "custom.stacking",
+                "value": {
+                  "mode": "none",
+                  "group": "A"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "interval": "1d"
+    },
+    {
+      "type": "timeseries",
+      "id": 1983,
+      "title": "Scans without a place on the map, per day",
+      "description": "Scans of the last seven days Peek sent to an app or a parcel's link, each once until the server starts anew, that the map draws nowhere: they name a place Peek does not find, or none. The line is the share of the first among the scans that name a place. By the carrier whose words they are in the counter, scan_place_served_total.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${prometheus}"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 921,
+        "w": 8,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "A",
+          "expr": "sum(increase(scan_place_served_total{place=\"unread\"}[1d] offset -1d))",
+          "legendFormat": "Place not found",
+          "range": true
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "B",
+          "expr": "sum(increase(scan_place_served_total{place=\"none\"}[1d] offset -1d))",
+          "legendFormat": "Names no place",
+          "range": true
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "C",
+          "expr": "100 * sum(increase(scan_place_served_total{place=\"unread\"}[1d] offset -1d)) / sum(increase(scan_place_served_total{place!=\"none\"}[1d] offset -1d))",
+          "legendFormat": "Place not found, share",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "spanNulls": true,
+            "axisSoftMin": 0,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            },
+            "barAlignment": 1
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Place not found, share"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "custom.axisPlacement",
+                "value": "right"
+              },
+              {
+                "id": "custom.drawStyle",
+                "value": "line"
+              },
+              {
+                "id": "custom.fillOpacity",
+                "value": 0
+              },
+              {
+                "id": "custom.lineWidth",
+                "value": 2
+              },
+              {
+                "id": "custom.showPoints",
+                "value": "always"
+              },
+              {
+                "id": "custom.stacking",
+                "value": {
+                  "mode": "none",
+                  "group": "A"
+                }
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "legend": {

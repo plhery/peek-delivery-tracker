@@ -28,7 +28,7 @@ import { parcelNumberMask } from './hiddenNumbers';
 import { EVENING_HOUR } from './deliveryRound';
 import { NonPublicAddressError, postToPublicEndpoint, type AddressLookup } from './publicAddress';
 import { servedPlannedSteps, servedWrittenSteps } from './plannedSteps';
-import { recordAccountPushSent, recordParcelAlertRemoved, recordParcelAlertSent } from './metrics';
+import { recordAccountPushSent, recordParcelAlertRemoved, recordParcelAlertSent, recordRoundAlertSilenced } from './metrics';
 import { errorType, logOperationalEvent } from './observability';
 import { outdatedTimetable } from './forwarderTimetable';
 import { providerCopyScans } from './providerCopies';
@@ -1380,7 +1380,7 @@ async function parcelTimes(
  */
 function announcedScan(
   events: readonly JsonObject[], times: Pick<ParcelTimes, 'known' | 'stepsOf' | 'returnStep' | 'wayBackOf' | 'estimated' | 'joined' | 'now'>,
-  batch: readonly JsonObject[] = events,
+  batch: readonly JsonObject[] = events, oncePerRound = true,
 ): JsonObject | undefined {
   const { known, stepsOf, returnStep: stepOf, wayBackOf } = times;
   const told = known(batch);
@@ -1411,7 +1411,7 @@ function announcedScan(
     const told = news.find((event) => { const { steps, index } = stepsOf(event); return steps[index]?.id === end.id; });
     return told && !had(told, page.steps[page.steps.indexOf(end) + 1]) ? { ...told, ended: true } : undefined;
   }
-  if (behindPage(newest, page) || roundTold(newest, page, waiting, times)) return undefined;
+  if (behindPage(newest, page) || oncePerRound && roundTold(newest, page, waiting, times)) return undefined;
   if (newest.stage === 'delivered') return had(newest, page.steps[page.index - 1]) || had(newest, until[1]) ? undefined : newest;
   if (!CLOSING_STAGES.has(newest.stage) || currentScan(until)?.stage !== 'delivered') return newest;
   const at = Date.parse(stringField(newest, 'occurred_at'));
@@ -1543,6 +1543,12 @@ function putAway(newest: JsonObject, { archived }: Pick<ParcelTimes, 'archived'>
   return archived.has(stringField(newest, 'package_id'));
 }
 
+/** Whether a batch that isn't told would be, had its reader not been told of the round it is on (`roundTold`). */
+function silentForRound(events: readonly JsonObject[], times: ParcelTimes, now: number, batch: readonly JsonObject[] = events): boolean {
+  const scan = announcedScan(events, times, batch, false);
+  return scan !== undefined && scan.account_endpoint !== true && !putAway(scan, times) && !isOldNews(scan, times, now);
+}
+
 export class WebPushNotificationService {
   constructor(
     readonly client: SupabaseServiceClient,
@@ -1570,6 +1576,7 @@ export class WebPushNotificationService {
       if (!newest || putAway(newest, times) || isOldNews(newest, times, this.now())) {
         await this.client.recordPushDeliveries(subscriptionId, eventIds);
         recordAccountPushSent('skipped', 'webpush');
+        if (silentForRound(events, times, this.now())) recordRoundAlertSilenced('account', 'web');
         continue;
       }
       if (!await this.client.stillPending('pending_push_notifications', newest)) continue;
@@ -1801,6 +1808,7 @@ export class ParcelLinkAlertService {
         || isOldNews(newest, times, this.now())) {
         await settle(failures);
         recordParcelAlertSent('skipped', channel);
+        if (silentForRound(announced, owner ? { ...times, archived: archive.ids! } : times, this.now(), events)) recordRoundAlertSilenced('link', channel);
         continue;
       }
       if (transport === 'unifiedpush' && unifiedPushTime.over) continue;
@@ -2198,6 +2206,7 @@ abstract class AppPushNotificationService {
         || isOldNews(newest, times, this.now() * 1_000)) {
         await this.client.recordNativePushDeliveries(deviceId, eventIds);
         recordAccountPushSent('skipped', this.transport);
+        if (silentForRound(events, times, this.now() * 1_000)) recordRoundAlertSilenced('account', this.transport === 'apns' ? 'ios' : 'android');
         continue;
       }
       if ((this.#retries.get(deviceId)?.at ?? 0) > this.now() * 1_000) continue;

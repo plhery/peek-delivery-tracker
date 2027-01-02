@@ -24,7 +24,7 @@ const ARRIVED: ReadonlySet<unknown> = new Set(['arrived_destination_country', 'a
 const LAST_MILE: ReadonlySet<unknown> = new Set(['out_for_delivery', 'failed_attempt', 'ready_for_pickup', 'delivered']);
 
 /** The stages of a scan that says nothing of where the parcel is: an announcement or a notice. */
-const NOT_MOVING: ReadonlySet<unknown> = new Set(['pending', 'registered']);
+export const NOT_MOVING: ReadonlySet<unknown> = new Set(['pending', 'registered']);
 
 /** A scan abroad this soon after the collection says the parcel was never in China. */
 const FLIGHT_MS = 24 * 60 * 60_000;

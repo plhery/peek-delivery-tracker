@@ -72,6 +72,24 @@ describe('a second scan out for delivery on one round', () => {
     expect(counted.mock.calls).toEqual([['skipped', 'webpush']]);
   });
 
+  it('counts apart from what else is not told, by reader and app', async () => {
+    const counted = vi.spyOn(metrics, 'recordRoundAlertSilenced');
+    await told([leg, loaded, left]);
+    await told([leg, loaded, left], { channel: 'app' });
+    await told([leg, loaded, left], { channel: 'link' });
+    expect(counted.mock.calls).toEqual([['account', 'web'], ['account', 'android'], ['link', 'web']]);
+    counted.mockClear();
+    // Told, put away by its account, stored with the parcel's history, and known to an account on the same browser.
+    await told([leg, loaded]);
+    vi.mocked(SupabaseServiceClient.prototype.archivedPackageIds).mockResolvedValue(new Set(['pkg']));
+    await told([leg, loaded, left]);
+    await told([leg, loaded, left], { channel: 'link', row: { owner: true } });
+    vi.mocked(SupabaseServiceClient.prototype.archivedPackageIds).mockResolvedValue(new Set());
+    await told([leg, loaded, { ...left, stored: '09:00' }], { joined: instant('08:57').toISOString() });
+    await told([leg, loaded, left], { channel: 'link', row: { account_endpoint: true } });
+    expect(counted).not.toHaveBeenCalled();
+  });
+
   it('is told once when one check brings both, or while the first one still waits', async () => {
     expect(await told([leg, { ...loaded, stored: '08:55' }, left], { pending: ['loaded', 'left'] })).toEqual(['left']);
     expect(await told([leg, loaded, left], { pending: ['loaded', 'left'] })).toEqual(['left']);

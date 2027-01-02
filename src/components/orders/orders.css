@@ -21,16 +21,17 @@
 /* The page's tracking number: a field that takes it, with its one action inside. */
 .detail--postcard .detail__information.order-number { padding: 16px 0 18px; }
 .order-number__label { display: flex; align-items: center; min-height: 20px; margin-bottom: 6px; font-size: 12px; }
-.order-number__row { display: flex; align-items: center; gap: 6px; min-height: 50px; padding: 4px 5px 4px 14px; border: 1px solid color-mix(in srgb, var(--ochre) 30%, transparent); border-radius: 15px; background: color-mix(in srgb, var(--yellow-soft) 42%, var(--paper)); transition: border-color .2s, box-shadow .2s; }
+.order-number__row { display: flex; align-items: center; gap: 6px; min-height: 50px; padding: 4px 5px 4px 14px; border: 1px solid var(--line); border-radius: 15px; background: var(--paper); transition: border-color .2s, box-shadow .2s; }
 .order-number__row:focus-within { border-color: var(--ochre); box-shadow: 0 0 0 3px color-mix(in srgb, var(--yellow) 20%, transparent); }
 /* 16px: a smaller field makes an iPhone zoom into the page. */
 .order-number__input { flex: 1; min-width: 0; min-height: 40px; padding: 0; border: 0; background: none; color: var(--ink); font-size: 16px; outline: none; }
 .order-number__row[data-typed] .order-number__input { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; letter-spacing: -.2px; }
-.order-number__action { flex: none; display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 6px 13px 6px 11px; border-radius: 11px; background: var(--yellow); color: var(--on-yellow); font-size: 13px; font-weight: 600; transition: scale .18s; }
+/* Grey while it says Paste, as on the front door; yellow as Add, once there is a number to add. */
+.order-number__action { flex: none; display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 6px 13px 6px 11px; border-radius: 11px; background: var(--control); color: var(--ink); font-size: 13px; font-weight: 600; transition: scale .18s; }
 .order-number__action:active:not(:disabled) { scale: .975; }
 .order-number__action:disabled { opacity: .6; }
 .order-number__action svg { width: 15px; height: 15px; }
-.order-number__action--add { padding: 6px 16px; }
+.order-number__action--add { padding: 6px 16px; background: var(--yellow); color: var(--on-yellow); }
 .order-number__error { margin: 10px 2px 0; font-size: 12px; line-height: 1.4; color: var(--orange-text); }
 .order-number__error .text-button { display: block; min-height: 36px; padding: 6px 0; color: var(--ink); }
 

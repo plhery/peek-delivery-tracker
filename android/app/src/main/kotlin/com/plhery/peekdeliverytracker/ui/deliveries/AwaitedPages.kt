@@ -39,7 +39,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
@@ -57,7 +56,6 @@ import androidx.compose.ui.unit.dp
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.CarrierCatalog
 import com.plhery.peekdeliverytracker.core.DateParser
-import com.plhery.peekdeliverytracker.core.ExperimentalPalette
 import com.plhery.peekdeliverytracker.core.ParcelAddition
 import com.plhery.peekdeliverytracker.core.ParcelLookupCountry
 import com.plhery.peekdeliverytracker.core.ShopShown
@@ -291,8 +289,8 @@ private fun OrderPageParts(state: DeliveriesState, order: ParcelOrder, pageId: U
 }
 
 /**
- * "Tracking number" and its field: pale yellow with a soft ochre edge, what is typed in the monospaced face, and at its end
- * one yellow button: Paste while empty, Add once it holds text.
+ * "Tracking number" and its field: the paper with the note card's line around it, what is typed in the monospaced face, and
+ * at its end one button: a grey Paste while empty, a yellow Add once it holds text.
  * Return does what Add does ([DeliveriesState.addOrderNumber]). Opened from the card's "Add number", the field takes the
  * keyboard as the page comes. Why a paste or an Add failed is said under it.
  */
@@ -309,7 +307,6 @@ private fun OrderNumberField(state: DeliveriesState, field: TextFieldState, page
     val buttonFocus = remember { AccessibilityFocus() }
     val working = state.pageWorking(pageId)
     val empty = field.text.isBlank()
-    val ochre = colors.resolve(ExperimentalPalette.ochre)
     val shape = ContinuousRoundedShape(FIELD_RADIUS)
     val label = localizer.text("detail.trackingNumber")
     val add = {
@@ -342,8 +339,8 @@ private fun OrderNumberField(state: DeliveriesState, field: TextFieldState, page
             Modifier
                 .fillMaxWidth()
                 .heightIn(min = FIELD_HEIGHT)
-                .background(lerp(colors.paper, colors.yellowSoft, 0.42f), shape)
-                .border(1.dp, ochre.copy(alpha = ochre.alpha * 0.3f), shape)
+                .background(colors.paper, shape)
+                .border(1.dp, colors.secondaryLabel.copy(alpha = colors.secondaryLabel.alpha * 0.3f), shape)
                 .padding(start = 14.dp, top = 4.dp, end = 5.dp, bottom = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -364,6 +361,7 @@ private fun OrderNumberField(state: DeliveriesState, field: TextFieldState, page
                 onKeyboardAction = { add() },
             )
             val buttonShape = ContinuousRoundedShape(BUTTON_RADIUS)
+            val onButton = if (empty) colors.ink else colors.onAccent
             Row(
                 Modifier
                     .heightIn(min = BUTTON_HEIGHT)
@@ -372,14 +370,14 @@ private fun OrderNumberField(state: DeliveriesState, field: TextFieldState, page
                     .button(interactionSource = null, indication = PlainPress, enabled = !working, role = Role.Button, shape = buttonShape) {
                         if (empty) paste() else add()
                     }
-                    .background(colors.accent, buttonShape)
+                    .background(if (empty) colors.ink.copy(alpha = colors.ink.alpha * 0.07f) else colors.accent, buttonShape)
                     .padding(start = 11.dp, top = 6.dp, end = 13.dp, bottom = 6.dp),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 val words = type.style(IosTextStyle.Footnote, FontWeight.SemiBold).sfLines()
-                if (empty) PeekSymbol("doc.on.doc", font = type.style(IosTextStyle.Footnote, FontWeight.SemiBold), tint = colors.onAccent)
-                Text(localizer.text(if (empty) "add.paste" else "order.add"), color = colors.onAccent, style = words, maxLines = 1)
+                if (empty) PeekSymbol("doc.on.doc", font = type.style(IosTextStyle.Footnote, FontWeight.SemiBold), tint = onButton)
+                Text(localizer.text(if (empty) "add.paste" else "order.add"), color = onButton, style = words, maxLines = 1)
             }
         }
         val failure = if (pasteFailed) localizer.text("add.pasteFailed") else state.source.pageWork.failure(pageId)

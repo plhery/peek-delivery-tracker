@@ -495,7 +495,8 @@ struct OrderPage: View {
         .parcelPageCard(identity.surface)
     }
 
-    /// "Tracking number", and the field with its one button: Paste while it is empty, Add once it holds text.
+    /// "Tracking number", and the field with its one button: a grey Paste while it is empty, a yellow Add once it holds
+    /// text. The field is drawn as the note's card below it.
     private var numberRow: some View {
         let typed = !number.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
@@ -530,10 +531,10 @@ struct OrderPage: View {
                         Text(localizer.text(typed ? "order.add" : "add.paste"))
                     }
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Brand.onAccent)
+                    .foregroundStyle(typed ? Brand.onAccent : Brand.ink)
                     .padding(.horizontal, 14)
                     .frame(minHeight: 40)
-                    .background(Brand.accent, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    .background(typed ? Brand.accent : Brand.ink.opacity(0.07), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                     .contentShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                     .fixedSize()
                 }
@@ -545,8 +546,8 @@ struct OrderPage: View {
             .padding(.trailing, 6)
             .padding(.vertical, 6)
             .frame(minHeight: 50)
-            .background(Brand.yellowSoft.opacity(0.55), in: shape)
-            .overlay(shape.strokeBorder(ExperimentalPalette.ochre.opacity(numberFocused ? 0.8 : 0.45), lineWidth: 1))
+            .background(Brand.paper, in: shape)
+            .overlay(shape.strokeBorder(numberFocused ? ExperimentalPalette.ochre.opacity(0.8) : Color.secondary.opacity(0.3), lineWidth: 1))
             .contentShape(shape)
             .onTapGesture { numberFocused = true }
             if let problem {

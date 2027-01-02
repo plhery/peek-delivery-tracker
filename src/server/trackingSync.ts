@@ -1944,7 +1944,8 @@ export interface SyncSummary extends JsonObject {
   release_checks?: number;
   /** The out-for-delivery checks a scheduled run started while a check queued ahead of it waited. */
   last_mile_first?: number;
-  /** The parcels due a scheduled run left to a carrier's rest after a rate limit, or past the one it takes of it (carrierLimits.ts). */
+  /** The parcels due a scheduled run left to a carrier's rest after a rate limit, past the one it takes of it, or for want
+   * of room in the carrier's reads (carrierLimits.ts). */
   limit_left?: number;
   /**
    * The followed lookups a scheduled run found due when it started, and how long, in seconds, the longest-waiting of them
@@ -3158,6 +3159,9 @@ export class TrackingSyncService {
       const waiting = [...parcels];
       const keys = new Map([...parcels, ...spare].map((parcel) => [parcel, checkKeys(parcel, !askedForCheck(context.trigger))]));
       const browser = new Map([...parcels, ...spare].map((parcel) => [parcel, this.opensBrowser(parcel)]));
+      // A carrier read only a few times in a minute takes a check only while its reads leave room: meanwhile the run
+      // goes on with its other parcels, and those it ends without stay due for the next (carrierLimits.ts).
+      const limits = new Map([...parcels, ...spare].map((parcel) => [parcel, limitedBy(parcel, now)]));
       const running = new Set<Promise<void>>();
       // What the run's checks under way hold, but for the lookups past its share.
       const holding = new Set<CheckNeeds>();
@@ -3235,6 +3239,8 @@ export class TrackingSyncService {
         // Whether the run could start none of the parcels it has left because checks outside it, a reader's, hold what they need.
         let blocked = false;
         while (!stopped && running.size < SCHEDULED_RUN_LANES && waiting.length > 0) {
+          const at = this.now().getTime();
+          const room = (parcel: JsonObject) => carrierLimits.hasRoom(limits.get(parcel), at);
           // At shutdown the run starts no more checks; once those under way end, its job goes back to
           // the queue, and the replacement checks the parcels still due.
           if (context.stopping?.aborted) {
@@ -3251,7 +3257,7 @@ export class TrackingSyncService {
           // checks; once it has started those, it starts no more and, once the checks under way end, is
           // queued again behind it (background.ts), with this run's lookups.
           const ahead = summary.checked > 0 ? await this.jobQueuedAhead() : null;
-          if (ahead !== null && !waiting.some((parcel) => lastMile.has(parcel))) {
+          if (ahead !== null && !waiting.some((parcel) => lastMile.has(parcel) && room(parcel))) {
             const to = ahead < LIST_REFRESH_PRIORITY ? 'lookup' : 'account';
             logOperationalEvent('scheduled_sync_gave_way', { checked: summary.checked, left: waiting.length, to });
             recordScheduledRunGaveWay(to);
@@ -3263,8 +3269,8 @@ export class TrackingSyncService {
           // The first parcel in the run's order that holds nothing a check under way holds, nor a reader's check waits
           // for, with a browser slot free if its lookups open a browser; an out-for-delivery one while a check waits
           // ahead of the run; a recheck only once every other parcel has started.
-          const others = waiting.some((parcel) => !rechecks.has(parcel));
-          const eligible = (parcel: JsonObject) => (ahead === null || lastMile.has(parcel)) && !(others && rechecks.has(parcel));
+          const others = waiting.some((parcel) => !rechecks.has(parcel) && room(parcel));
+          const eligible = (parcel: JsonObject) => room(parcel) && (ahead === null || lastMile.has(parcel)) && !(others && rechecks.has(parcel));
           const free = (parcel: JsonObject) => this.holds.free(keys.get(parcel)!, browser.get(parcel)!, true);
           const next = waiting.findIndex((parcel) => eligible(parcel) && free(parcel));
           if (next < 0) {
@@ -3279,7 +3285,8 @@ export class TrackingSyncService {
             };
             // The lane would idle until a check under way ends: a lookup past the run's share takes it, unless a check
             // waits ahead of the run. With an account's parcel left, only a lookup that holds none of the parcels left up.
-            const filler = ahead !== null ? -1 : spare.findIndex(waiting.every((parcel) => parcel.one_off === true) ? free : besides());
+            const fills = waiting.every((parcel) => parcel.one_off === true) ? free : besides();
+            const filler = ahead !== null ? -1 : spare.findIndex((parcel) => room(parcel) && fills(parcel));
             if (filler >= 0) {
               summary.spare_lookups = (summary.spare_lookups ?? 0) + 1;
               start(spare.splice(filler, 1)[0], true);
@@ -3299,6 +3306,10 @@ export class TrackingSyncService {
       }
       if (failed) throw (failed as { error: unknown }).error;
       if (shutdown) throw context.stopping!.reason;
+      if (!stopped && waiting.length) {
+        for (const parcel of waiting) carrierLimits.noteLeft(limits.get(parcel)!, this.now().getTime());
+        summary.limit_left = (summary.limit_left ?? 0) + waiting.length;
+      }
       // The worker would otherwise wait for the next window with parcels due: the run that checked
       // every parcel it took and left lookups due, or ran out of its time with parcels it took left, is
       // queued again at once (background.ts). It checked one at least, so the next run finds that one
@@ -5438,7 +5449,11 @@ export class TrackingSyncService {
     const lookup = () => (phoneDigits
       ? this.adapter.fetch(carrierId, trackingNumber, trackingUrl, dpdPostcode, language, postcodeCountry, phoneDigits)
       : this.adapter.fetch(carrierId, trackingNumber, trackingUrl, dpdPostcode, language, ...(postcodeCountry ? [postcodeCountry] : []))).then(
-      (result) => { carrierRests.noteLookup(carrierId, undefined, this.now().getTime()); return result; },
+      (result) => {
+        carrierRests.noteLookup(carrierId, undefined, this.now().getTime());
+        carrierLimits.noteLookup(carrierId, undefined, this.now().getTime());
+        return result;
+      },
       (error: unknown) => {
         if (this.adapter.turnedAway?.(error)) throw error;
         carrierRests.noteLookup(carrierId, error, this.now().getTime());

@@ -18,6 +18,46 @@ const taken = (limits: CarrierLimits, now: number, count = 3, carrier = 'correio
   return Array.from({ length: count }, () => admits(carrier)).filter(Boolean).length;
 };
 
+describe('the reads scheduled checks leave room for', () => {
+  it('has room for AliExpress while fewer than five lookups asked it in the last 70 seconds', () => {
+    const limits = new CarrierLimits();
+    const seconds = (count: number) => start + count * 1_000;
+    for (let read = 0; read < 4; read += 1) limits.noteLookup('aliexpress', undefined, seconds(read * 10));
+    expect(limits.hasRoom('aliexpress', seconds(31))).toBe(true);
+    // One our own pacing refused asked nobody, and leaves no room until the wait it gave is over.
+    limits.noteLookup('aliexpress', paced(3_000), seconds(32));
+    expect(limits.hasRoom('aliexpress', seconds(34))).toBe(false);
+    expect(limits.hasRoom('aliexpress', seconds(35))).toBe(true);
+    // One that failed on the way asked it too.
+    limits.noteLookup('aliexpress', new TransportError('AliExpress', 'reset'), seconds(40));
+    expect(limits.hasRoom('aliexpress', seconds(41))).toBe(false);
+    expect(limits.hasRoom('aliexpress', seconds(69))).toBe(false);
+    expect(limits.hasRoom('aliexpress', seconds(70))).toBe(true);
+    limits.noteLookup('aliexpress', undefined, seconds(70));
+    expect(limits.hasRoom('aliexpress', seconds(79))).toBe(false);
+    // It never rests: its own pacing's refusal still defers the parcel that met it alone.
+    expect(limits.rests('aliexpress', seconds(33))).toBe(false);
+    expect(taken(limits, seconds(33), 7, 'aliexpress')).toBe(7);
+  });
+
+  it('has room for every other carrier, whatever asked it', () => {
+    const limits = new CarrierLimits();
+    for (const carrier of ['correios-br', 'swiss-post', 'usps']) {
+      for (let read = 0; read < 9; read += 1) limits.noteLookup(carrier, undefined, start);
+      expect(limits.hasRoom(carrier, start)).toBe(true);
+    }
+    expect(limits.hasRoom(undefined, start)).toBe(true);
+  });
+
+  it('says the parcels a run ended without were held back', () => {
+    const limits = new CarrierLimits();
+    limits.noteLeft('aliexpress', start);
+    expect(limits.heldBackSince('aliexpress', start - minutes(5))).toBe(true);
+    expect(limits.heldBackSince('aliexpress', start)).toBe(false);
+    expect(limits.heldBackSince('swiss-post', start - minutes(5))).toBe(false);
+  });
+});
+
 describe('a carrier\'s rest after a refusal', () => {
   it('after our own pacing\'s refusal, leaves its parcels only until the wait is over, and starts no spell', () => {
     const limits = new CarrierLimits();

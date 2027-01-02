@@ -664,6 +664,12 @@ delay (`scheduled_sync_held_overdue_seconds`), but for lookups nobody follows. A
 for, whose wait isn't over, is not left: its check asks the providers alone. A check someone asked
 for and a release's re-check read the carrier all the same. A server starts with no rest (`src/server/carrierLimits.ts`).
 
+Cainiao, which AliExpress's parcels are read from, takes six reads in 70 seconds by our own pacing, whoever asks. A
+scheduled run starts an AliExpress check only while fewer than five lookups asked it in the last 70 seconds: the sixth
+read is for a check someone asks for. Nor does it start one while a wait our own pacing gave lasts, such as in the two
+minutes after a server's start. Meanwhile the run goes on with its other parcels. The AliExpress parcels it ends
+without stay due, and the next run takes the longest due first. Their wait is measured as held back too.
+
 ## The first answer, early
 
 A first check often has the parcel's own carrier's answer long before it ends: it goes on to the carrier that delivers

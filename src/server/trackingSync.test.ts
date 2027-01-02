@@ -5897,6 +5897,58 @@ describe('TrackingSyncService', () => {
     expect(after.summary.limit_left).toBeUndefined();
   });
 
+  it('starts AliExpress checks only while the last 70 seconds leave room, and leaves the others due for the next run', async () => {
+    // A day of its own: the reads are the server's, kept across runs.
+    const day = '2025-03-13';
+    const now = new Date(`${day}T10:00:00Z`);
+    const parcel = (id: string, number: number, last: string, carrier = 'aliexpress', extra: JsonObject = {}): JsonObject => ({ id, user_id: id,
+      carrier, current_stage: 'in_transit', tracking_number: `TEST${number}`, last_synced_at: `${day}T${last}Z`, sync_status: 'ok', ...extra });
+    const swiss = parcel('swiss', 9173, '09:00:00', 'swiss-post');
+    // Its number unanswered since it was added the day before: its recheck comes after every other parcel.
+    const recheck = parcel('recheck', 8261, '00:00:00', 'unknown', { current_stage: 'pending', sync_status: 'waiting',
+      created_at: '2025-03-12T00:00:00Z', last_synced_at: '2025-03-12T05:00:00Z',
+      carrier_data: { routing: { version: 1, configured_carrier: 'unknown', failures: {}, probe_cursor: 0, discovery_cursor: 0 } } });
+    vi.stubEnv('TRACKING_ENABLE_UNSEEN_RECHECKS', 'true');
+    onTestFinished(() => { vi.unstubAllEnvs(); });
+    const client = fakeClient();
+    client.getPackage.mockResolvedValue(recheck);
+    const fetch = vi.fn(async (carrier: string): Promise<CarrierResult> => { void carrier; return { status: 'in_transit' }; });
+    const heldBack = vi.spyOn(metrics, 'recordScheduledHeldBack');
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, { fetch }, null, () => now);
+    const run = async (time: string, parcels: JsonObject[]) => {
+      now.setTime(Date.parse(`${day}T${time}Z`));
+      client.listActivePackages.mockResolvedValue(parcels);
+      client.startSyncAttempt.mockClear();
+      heldBack.mockClear();
+      const summary = await service.sync();
+      return { summary, checked: client.startSyncAttempt.mock.calls.map(([, values]) => String(values.package_id)).sort(),
+        held: Math.round((heldBack.mock.calls[0][0]?.get('aliexpress') ?? 0) / 60_000) };
+    };
+    // Due for an hour and more, the later ones longer.
+    const seven = [1, 2, 3, 4, 5, 6, 7].map((place) => parcel(`ali-${place}`, 1000 + place, `0${8 - place}:00:00`));
+    const first = await run('10:00:00', [...seven, swiss, recheck]);
+    // Five reads of the six our own pacing allows; the run goes on with its other parcels, a recheck too.
+    expect(first.checked).toEqual(['ali-3', 'ali-4', 'ali-5', 'ali-6', 'ali-7', 'recheck', 'swiss']);
+    expect(first.summary).toMatchObject({ limit_left: 2 });
+    expect(fetch.mock.calls.filter(([carrier]) => carrier === 'aliexpress')).toHaveLength(5);
+    // Left, not lost: nothing was stored of them, and the run is not queued again for them.
+    expect(first.summary.lookups_left).toBeUndefined();
+    const left = [seven[0], seven[1]];
+    // A run that follows at once has no room yet, and their wait is the carrier's pace, not the run's delay.
+    const soon = await run('10:01:00', left);
+    expect(soon.checked).toEqual([]);
+    expect(soon.summary).toMatchObject({ limit_left: 2 });
+    expect(soon.held).toBeGreaterThanOrEqual(1);
+    const next = await run('10:02:00', left);
+    expect(next.checked).toEqual(['ali-1', 'ali-2']);
+    expect(next.summary.limit_left).toBeUndefined();
+    // A check someone asks for reads the carrier all the same, and takes its part of the reads.
+    now.setTime(Date.parse(`${day}T10:03:00Z`));
+    for (let read = 0; read < 6; read += 1) await service.syncPackage(seven[0], { trigger: 'refresh' });
+    expect(fetch.mock.calls.filter(([carrier]) => carrier === 'aliexpress')).toHaveLength(13);
+    expect((await run('10:03:30', [seven[6]])).checked).toEqual([]);
+  });
+
   it('gives the one a run of a resting carrier to its parcel due longest, a lookup\'s before an account\'s that came due since', async () => {
     // A day of its own: the rest and the spell are the server's, kept across runs.
     const day = '2025-03-05';

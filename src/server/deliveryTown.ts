@@ -30,7 +30,7 @@ const KM_AN_HOUR = 100;
  * no country either stays as it is: the passport counts a parcel delivered in the country it came from, and every app
  * would announce its stamp for a parcel of weeks ago.
  */
-export const TOWN_SINCE = Date.parse('2026-12-31T22:00:00Z');
+export const TOWN_SINCE = Date.parse('2027-01-02T09:00:00Z');
 
 const counts = onceADay();
 

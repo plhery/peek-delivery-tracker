@@ -125,7 +125,7 @@ a.guide__crumb:hover { color: var(--ink); }
 .guide-more { margin-top: 64px; }
 .guide-more h2 { margin: 0 0 18px; font-size: 24px; letter-spacing: -.025em; }
 .guide-index .guide-lead { max-width: 640px; margin: 16px 0 0; color: var(--ink-soft); font-size: 20px; line-height: 1.55; letter-spacing: -.01em; }
-.guide-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+.guide-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
 .guide-index .guide-cards { margin-top: 36px; }
 .guide-card { display: grid; align-content: start; gap: 6px; height: 100%; padding: 0 0 20px; border-radius: 24px; overflow: hidden; background: var(--paper); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; transition: translate .2s var(--spring); }
 .guide-card:hover { translate: 0 -2px; }

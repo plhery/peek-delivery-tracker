@@ -67,6 +67,17 @@ test('keeps a parcel link’s page inside an enlarged screen, down to its way to
 });
 
 // The longest way out of the demo, the longest heading of the parcels a reader brings along, and the longest button of the front page.
+test('keeps the guides, the carriers’ pages, the privacy policy and a page that isn’t there inside an enlarged screen', async ({ page }) => {
+  for (const [zoom, width] of ZOOMS) {
+    await page.setViewportSize({ width, height: 700 });
+    for (const path of ['/guides', '/carriers', '/carriers/dhl', '/privacy.html', '/not-a-page']) {
+      await page.goto(path);
+      await expect(page.locator('h1').first()).toBeVisible();
+      expect(await fits(page), `${path} at ${zoom}`).toBe(true);
+    }
+  }
+});
+
 for (const [locale, words] of [['pt-PT', { field: 'Número ou ligação de seguimento', track: 'Seguir' }], ['de-DE', { field: 'Sendungsnummer oder Link', track: 'Verfolgen' }]] as const) test.describe(locale, () => {
   test.use({ locale });
   test('keeps the front page inside an enlarged screen, on a first visit and with parcels of the device', async ({ page }) => {

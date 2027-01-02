@@ -4,7 +4,7 @@ description: Paket verloren? Ab wann es als verloren gilt, wer haftet, was DHL, 
 slug: paket-verloren-was-tun
 picture: Ein Regal im Paketzentrum voller Kartons mit einer leeren, gestrichelten Lücke, eine Lupe darüber und Pip neben einer Taschenlampe, die die Lücke anleuchtet.
 published: 2026-10-14
-updated: 2026-10-27
+updated: 2027-01-02
 ---
 
 Ist ein bestelltes Paket verloren gegangen, holst du dir Ersatz oder dein Geld beim Händler, nicht beim Paketdienst. Melde dich, sobald die Frist des Paketdienstes vorbei ist: bei [DHL](carrier:dhl) nach mehr als 5 Werktagen ohne neuen Status, bei der [Schweizerischen Post](carrier:swiss-post) mehr als zwei Tage nach der erwarteten Laufzeit. Der Händler hat den Paketdienst beauftragt und bekommt dessen Entschädigung, und in Deutschland und Österreich trägt er das Risiko, bis du das Paket in den Händen hältst. In der Schweiz entscheiden die AGB des Shops.
@@ -69,7 +69,7 @@ Weniger, als du denkst. Paketdienste haften nur bis zu einer Grenze und nur für
 
 | Paketdienst | Ohne Aufpreis | Mehr Schutz |
 | --- | --- | --- |
-| DHL (DE) | Paket bis 500 €. Päckchen S und M: keine Haftung. Kleinpaket (für Geschäftskunden): bis 20 € | Transportversicherung bis 2.500 € (6,99 €) oder 25.000 € (19,99 €) |
+| DHL (DE) | Paket bis 500 €. Päckchen S und M: bis 20 €, wenn sie seit dem 1. Januar 2027 verschickt wurden. Kleinpaket (für Geschäftskunden): bis 20 € | Transportversicherung bis 2.500 € (7,99 €) oder 25.000 € (22,99 €) |
 | Hermes (DE) | Päckchen bis 50 €, Paket bis 500 € | Lässt sich nicht erhöhen |
 | DPD (DE) | 520 € bei Zustellung an die Adresse, 265 € bei Zustellung in den Paketshop und bei Retouren | Nur für Geschäftskunden |
 | [GLS](carrier:gls-de) (DE) | Warenwert bis 750 € je Paket (AGB für Geschäftskunden) | – |
@@ -111,7 +111,8 @@ Hilft weder der Händler noch die Plattform, bleibt der Zahlungsweg, und den geh
 - [DHL: Nachforschungsauftrag](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/sendungsverfolgung/nachforschungsauftrag.html) – Formular
 - [DHL: AGB Paket/Express National (englische Fassung)](https://www.dhl.de/dam/jcr:939f6bf6-5864-474c-a21c-08c009931ccf/agb-paket-express-national-en-07-2025.pdf) – verloren nach 20 Kalendertagen
 - [DHL: Transportversicherung](https://www.dhl.de/de/privatkunden/information/service-transportversicherung.html) – Haftung bis 500 € inkludiert, 2.500 € und 25.000 €, Preise, auch ohne Verschulden
-- [DHL: Päckchen](https://www.dhl.de/de/privatkunden/pakete-versenden/deutschlandweit-versenden/paeckchen.html) – Päckchen ohne Haftung
+- [DHL: Päckchen](https://www.dhl.de/de/privatkunden/pakete-versenden/deutschlandweit-versenden/paeckchen.html) – Päckchen mit Haftung bis 20 €
+- [Deutsche Post: Brief und Paket: Das ändert sich 2027](https://www.deutschepost.de/de/a/aenderungen2027.html) – Päckchen mit Haftung ab dem 1. Januar 2027
 - [DHL: Leistungsbeschreibung DHL Paket](https://www.dhl.de/dam/jcr:4756b8a3-a693-48fe-bcf2-a4e0fd6af320/dhl-paket-leistungsbeschreibung-de-092026.pdf) – Kleinpaket bis 20 €
 - [DHL: Probleme mit meinem internationalen Paket](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/themen/international/probleme-loesungen.html) – bis zu 8 Wochen
 - [Hermes: Wo ist meine Sendung?](https://www.myhermes.de/service/fragen/schaden-und-verlust/wo-ist-meine-sendung.html) – wenige Werktage, 5 Werktage, 3 Wochen, 20 und 30 Tage, Abgabequittung, Wertnachweis, Screenshot, Erstattung nach Gewicht

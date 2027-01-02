@@ -3,7 +3,7 @@ title: Rastreamento Česká pošta (Correios da Tchéquia) e status
 description: Rastreie encomendas da Česká pošta ou Balíkovna: onde achar o código, significado dos status em inglês, entregas não realizadas, prazos de retirada e contatos.
 slug: ceska-posta-czech-post-tracking
 published: 2026-11-26
-updated: 2026-12-26
+updated: 2027-01-02
 ---
 
 A Česká pošta (Correios da Tchéquia / Czech Post) é o operador postal nacional da República Tcheca, e a Balíkovna é sua marca de encomendas. Rastreie no [Track & Trace em inglês](https://www.postaonline.cz/en/trackandtrace), no aplicativo Pošta Online ou colando o código na caixa acima. O código está na etiqueta de envio, no SMS ou e-mail da Česká pošta ou no aviso deixado na caixa de correio.
@@ -55,7 +55,7 @@ O Track & Trace funciona em tcheco e inglês. Veja os textos em inglês; nomes d
 
 ## Encomenda Česká pošta parada, atrasada, extraviada ou danificada
 
-Se o rastreamento parar, veja [por que o rastreamento para de atualizar](guide:tracking-not-updating). Envios vindos de fora da UE podem exigir desembaraço aduaneiro: a Česká pošta pode pedir por e-mail, SMS ou carta que você preencha o formulário em `postaonline.cz/celni-rizeni` e cobra eventuais tributos na entrega. Veja [encomendas retidas na alfândega](guide:customs).
+Se o rastreamento parar, veja [por que o rastreamento para de atualizar](guide:tracking-not-updating). Envios vindos de fora da UE podem exigir desembaraço aduaneiro: a Česká pošta pode pedir por e-mail, SMS ou carta que você preencha o formulário em `postaonline.cz/celni-rizeni` e cobra eventuais tributos na entrega. Pelo desembaraço de uma encomenda particular com o seu formulário, ela cobra 350 CZK. Veja [encomendas retidas na alfândega](guide:customs).
 
 Pedidos de indenização por extravio ou atraso cabem ao remetente (um ano da postagem na Tchéquia, seis meses em envios internacionais), então fale com a loja. Como destinatário, comunique dano ou conteúdo faltante em qualquer agência postal em até **dois dias úteis** do recebimento, com a embalagem ou fotos (a Česká pošta avisa que prazos internacionais podem ser menores). Se o dano for visível na porta, peça para guardar na agência e faça o pedido de indenização lá, ou recuse o recebimento — se aceitar, perde o direito de pedir indenização. Se a reclamação não for atendida em 30 dias, você pode recorrer à Autoridade Tcheca de Telecomunicações (ČTÚ).
 

@@ -3,7 +3,7 @@ title: Śledzenie Česká pošta (Poczta Czeska) i Balíkovna
 description: Śledź przesyłkę Česká pošta lub Balíkovna: format numeru, statusy po polsku, awizo, terminy odbioru w punktach i automatach, cło oraz kontakt.
 slug: sledzenie-ceska-posta
 published: 2026-11-22
-updated: 2026-12-26
+updated: 2027-01-02
 ---
 
 Česká pošta (Poczta Czeska) to narodowy operator pocztowy Czech, a Balíkovna to jej marka paczkowa. Przesyłkę możesz śledzić na angielskiej stronie [Track & Trace](https://www.postaonline.cz/en/trackandtrace) Česká pošta, w aplikacji Pošta Online lub wklejając numer w pole powyżej. Numer znajdziesz na etykiecie, w SMS-ie albo e-mailu od Česká pošta lub na awizie w skrzynce.
@@ -55,7 +55,7 @@ Track & Trace działa po czesku i po angielsku. Poniżej znajdują się angielsk
 
 ## Paczka Česká pošta stoi w miejscu, spóźniona, zaginiona lub uszkodzona
 
-Gdy śledzenie nie rusza, sprawdź [śledzenie nie aktualizuje się](guide:tracking-not-updating). Przesyłki spoza UE mogą wymagać odprawy celnej: Česká pošta może poprosić Cię e-mailem, SMS-em lub listem o wypełnienie formularza na postaonline.cz/celni-rizeni i pobiera ewentualne należności przy doręczeniu. Więcej w [paczka zatrzymana na cle](guide:customs).
+Gdy śledzenie nie rusza, sprawdź [śledzenie nie aktualizuje się](guide:tracking-not-updating). Przesyłki spoza UE mogą wymagać odprawy celnej: Česká pošta może poprosić Cię e-mailem, SMS-em lub listem o wypełnienie formularza na postaonline.cz/celni-rizeni i pobiera ewentualne należności przy doręczeniu. Za odprawę prywatnej paczki na podstawie Twojego formularza bierze 350 CZK. Więcej w [paczka zatrzymana na cle](guide:customs).
 
 Reklamację za zaginięcie lub opóźnienie składa nadawca (rok od nadania w Czechach, sześć miesięcy międzynarodowo), więc zacznij od sklepu. Jako odbiorca zgłoś uszkodzenie lub brak zawartości w dowolnej placówce w ciągu dwóch dni roboczych od odbioru, z opakowaniem lub dowodami (Česká pošta zaznacza, że terminy międzynarodowe mogą być krótsze). Gdy uszkodzenie widać już przy drzwiach, poproś o złożenie paczki na poczcie do reklamacji albo odmów przyjęcia — przyjęcie odbiera prawo do reklamacji. Jeśli reklamacja nie zostanie uznana lub rozpatrzona w 30 dni, możesz zwrócić się do Czeskiego Urzędu Telekomunikacyjnego (ČTÚ).
 

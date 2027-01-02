@@ -4,7 +4,7 @@ description: Welcher Paketdienst steckt hinter deiner Sendungsnummer? Erkenne DH
 slug: sendungsnummer-welcher-paketdienst
 picture: Drei Etiketten mit Sendungsnummern, in farbige Teile zerlegt, eine Lupe auf dem Ländercode CH, und Pip schaut neugierig zu.
 published: 2026-10-09
-updated: 2026-12-26
+updated: 2027-01-02
 ---
 
 Füge deine Sendungsnummer unten ein: Peek erkennt an Anfang, Länge und Prüfziffer, welcher Paketdienst dein Paket hat, und mit „Dein Paket verfolgen“ siehst du den Status. Zeigt das Feld „Könnte sein“, teilen sich mehrere Anbieter das Format – dann entscheidet die Versandmail; fügst du eine Bestellnummer von Amazon, Shein oder Temu ein, zeigt Peek, wo die Sendungsnummer steht. Auf einen Blick: `1Z` plus 16 Zeichen ist UPS, `H` plus 16 bis 19 Ziffern ist Hermes, 18 Ziffern ab `98` oder `99` gehören zur [Schweizerischen Post](carrier:swiss-post), und 13 Zeichen aus zwei Buchstaben, neun Ziffern und einem Ländercode wie `DE`, `AT` oder `CH` stammen meist von einer nationalen Post. Reine Zahlenfolgen mit 10, 12, 14 oder 22 Stellen passen dagegen zu mehreren Paketdiensten.
@@ -31,7 +31,7 @@ Das schreiben die Paketdienste selbst und der internationale Poststandard über 
 
 | Paketdienst | So sieht die Nummer aus |
 | --- | --- |
-| [DHL Paket](carrier:dhl) | 10 bis 39 Stellen, Ziffern und Buchstaben, je nach Produkt. DHL Päckchen haben keine Sendungsverfolgung, außer DHL Päckchen International mit dem Service „Versicherung“ |
+| [DHL Paket](carrier:dhl) | 10 bis 39 Stellen, Ziffern und Buchstaben, je nach Produkt. DHL Päckchen innerhalb Deutschlands haben [seit dem 1. Januar 2027](https://www.deutschepost.de/de/a/aenderungen2027.html) eine Sendungsverfolgung, DHL Päckchen International nur mit dem Service „Versicherung“ |
 | [DHL Express](carrier:dhl-express) | 10 Ziffern, nie Buchstaben, sagt DHL Express in den Niederlanden |
 | Deutsche Post (Briefe) | kein Format veröffentlicht. Verfolgen lassen sich Einschreiben, Nachnahme, PRIO und Wert National, dazu als Basis-Sendungsverfolgung Briefe mit Matrixcode-Briefmarke, die du vorher in der Post & DHL App scannst |
 | [Hermes](carrier:hermes-de) (Deutschland) | 14 bis 20 Zeichen, Buchstaben und Ziffern |
@@ -144,7 +144,7 @@ Ein Paket, das eine Grenze überquert, wechselt oft den Paketdienst, und jeder k
 
 ### Sendungsnummer ungültig oder nicht gefunden?
 
-Findet die Sendungsverfolgung nichts, ist die Nummer nicht unbedingt falsch abgetippt. Meldet die DHL-Sendungsverfolgung `Die eingegebene Sendungsnummer ist ungültig`, nennt DHL außer einem Zahlendreher diese Gründe: Bei DHL Paket kann es bis zu 24 Stunden dauern, bis die Sendung erscheint. Es ist ein DHL Päckchen, und Päckchen haben keine Sendungsverfolgung. Es ist ein Paket aus dem Ausland, eine Express- oder eine Briefsendung, die du in einer anderen Sendungsverfolgung findest. Oder die Sendung wurde gar nicht mit DHL verschickt. Hat die Nummer für einen Paketdienst ein Zeichen zu wenig oder zu viel und antwortet keiner, sagt Peek das auf peektracker.com. Bei einer `1Z`-Nummer mit 17 Zeichen steht dort „Das beginnt wie eine Sendungsnummer von UPS, aber ein Zeichen fehlt. Vielleicht ist es ein Tippfehler: Vergleiche die Nummer mit deiner Versandnachricht.“ Ist die Nummer gültig, tut sich aber nichts, lies nach, [warum sich die Sendungsverfolgung nicht aktualisiert](guide:tracking-not-updating).
+Findet die Sendungsverfolgung nichts, ist die Nummer nicht unbedingt falsch abgetippt. Meldet die DHL-Sendungsverfolgung `Die eingegebene Sendungsnummer ist ungültig`, nennt DHL außer einem Zahlendreher diese Gründe: Bei DHL Paket kann es bis zu 24 Stunden dauern, bis die Sendung erscheint. Es ist ein DHL Päckchen ohne Sendungsverfolgung, also ein DHL Päckchen International oder ein vor 2027 verschicktes. Es ist ein Paket aus dem Ausland, eine Express- oder eine Briefsendung, die du in einer anderen Sendungsverfolgung findest. Oder die Sendung wurde gar nicht mit DHL verschickt. Hat die Nummer für einen Paketdienst ein Zeichen zu wenig oder zu viel und antwortet keiner, sagt Peek das auf peektracker.com. Bei einer `1Z`-Nummer mit 17 Zeichen steht dort „Das beginnt wie eine Sendungsnummer von UPS, aber ein Zeichen fehlt. Vielleicht ist es ein Tippfehler: Vergleiche die Nummer mit deiner Versandnachricht.“ Ist die Nummer gültig, tut sich aber nichts, lies nach, [warum sich die Sendungsverfolgung nicht aktualisiert](guide:tracking-not-updating).
 
 :::sources
 - [UPU: S10 standard, Identification of postal items](https://www.upu.int/UPU/media/upu/files/postalSolutions/programmesAndServices/standards/S10-12.pdf) – das Postformat, seine Buchstaben, Prüfziffer und Ländercode, die zusätzliche Nummer der Zielpost

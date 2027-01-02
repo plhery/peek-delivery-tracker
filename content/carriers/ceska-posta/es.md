@@ -3,7 +3,7 @@ title: Seguimiento Česká pošta (Correos Checos) y Balíkovna
 description: Sigue un envío de Česká pošta o Balíkovna: formato del número, estados en español, entrega fallida, plazos de recogida, aduanas y contacto.
 slug: seguimiento-ceska-posta
 published: 2026-11-22
-updated: 2026-12-26
+updated: 2027-01-02
 ---
 
 Česká pošta es el correo nacional de Chequia y Balíkovna es su marca de paquetería. Puedes seguir un paquete en la página en inglés [Track & Trace](https://www.postaonline.cz/en/trackandtrace) de Česká pošta, en la app Pošta Online o pegando el código en el cuadro de arriba. El número aparece en la etiqueta de envío, en el SMS o correo de Česká pošta, o en el aviso dejado en tu buzón.
@@ -55,7 +55,7 @@ Track & Trace está disponible en checo y en inglés. Estos son sus textos en in
 
 ## Envío de Česká pošta atascado, retrasado, perdido o dañado
 
-Si el seguimiento no avanza, consulta [seguimiento que no se actualiza](guide:tracking-not-updating). Los envíos de fuera de la UE pueden pasar por aduana: Česká pošta puede pedirte por correo, SMS o carta que rellenes el formulario en postaonline.cz/celni-rizeni y cobra derechos y tasas al entregar. Más detalles en [paquetes retenidos en aduanas](guide:customs).
+Si el seguimiento no avanza, consulta [seguimiento que no se actualiza](guide:tracking-not-updating). Los envíos de fuera de la UE pueden pasar por aduana: Česká pošta puede pedirte por correo, SMS o carta que rellenes el formulario en postaonline.cz/celni-rizeni y cobra derechos y tasas al entregar. Por despachar un envío particular con tu formulario cobra 350 CZK. Más detalles en [paquetes retenidos en aduanas](guide:customs).
 
 Por pérdida o retraso reclama el remitente (un año desde el envío en Chequia, seis meses en envíos internacionales), así que habla primero con la tienda. Como destinatario, comunica daños o falta de contenido en cualquier oficina dentro de los dos días laborables siguientes a la recepción, con el embalaje o pruebas (Česká pošta advierte que los plazos internacionales pueden ser más cortos). Si el daño es visible en la puerta, pide dejarlo en la oficina para reclamar allí o recházalo; si lo aceptas, pierdes la opción de reclamar. Si una reclamación no se acepta o no se resuelve en 30 días, puedes recurrir a la Oficina Checa de Telecomunicaciones (ČTÚ).
 

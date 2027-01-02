@@ -3,7 +3,7 @@ title: Śledzenie Poșta Română: numery RO, statusy i cło
 description: Śledź przesyłkę Poșta Română: format RO, rumuńskie statusy po polsku, paczki z zagranicy, opłaty celne, reklamacje i kontakt.
 slug: sledzenie-posta-romana
 published: 2026-11-23
-updated: 2026-12-26
+updated: 2027-01-02
 ---
 
 Poșta Română (Compania Națională Poșta Română, CNPR) świadczy powszechne usługi pocztowe w Rumunii i doręcza przesyłki do każdego miasta i wsi w kraju. Śledź przesyłkę na jej stronie [Track & Trace](https://www.posta-romana.ro/track-trace.html) albo wklej numer w polu powyżej. Każda poczta podaje informacje tylko ze swojego odcinka trasy, więc śledzenie Poșta Română obejmuje wyłącznie Rumunię: paczka z zagranicznego sklepu najpierw pojawia się u poczty nadania, a w Poșta Română dopiero po dotarciu do Rumunii. Nie możesz znaleźć numeru? Zobacz [jak znaleźć numer śledzenia](guide:find-tracking-number).
@@ -45,7 +45,7 @@ Peek przypisuje te komunikaty do własnych etapów, takich jak „W transporcie�
 
 **Cło dla paczek spoza UE.** Rumunia należy do UE, więc paczka z Chin, Wielkiej Brytanii czy USA przechodzi odprawę celną, a każda przesyłka z towarami wymaga elektronicznego zgłoszenia celnego, także prezenty. Poșta Română zgłasza za ciebie zakupy internetowe do 150 € jako przedstawiciel i pobiera podstawowy VAT 21%, chyba że sprzedawca pobrał go przez IOSS i potwierdzają to dane przesłane z paczką. Od 1 lipca 2026 roku towary kupione online spoza UE w zamówieniach do 150 € podlegają unijnemu cłu 3 € za pozycję, o czym informuje też strona celna Poșta Română. Od 1 listopada 2026 roku dochodzi unijna opłata manipulacyjna 2 € za pozycję niezależnie od wartości. Pozycja obejmuje towary w paczce o tej samej klasyfikacji taryfowej, opisie oraz — gdy wymagane — pochodzeniu.
 
-Poșta Română pobiera opłatę za przedstawienie do odprawy od takich przesyłek niskiej wartości, włącznie z prezentami i paczkami IOSS. Jeśli urząd celny wybierze paczkę do kontroli ryzyka, otrzymujesz wezwanie o dokumenty, a zamiast niej obowiązuje wyższa opłata za obsługę celną za paczkę. Do formalności celnych potrzebujesz numeru EORI, nawet jako osoba prywatna odbierająca wymagający ich prezent. Podatki importowe płacisz gotówką albo kartą na pocztach z obsługą celną mających terminal. Więcej w [paczki zatrzymane na cle](guide:customs).
+Poșta Română pobiera opłatę 20 lei za przedstawienie do odprawy od takich przesyłek niskiej wartości, włącznie z prezentami i paczkami IOSS. Jeśli urząd celny wybierze paczkę do kontroli ryzyka, otrzymujesz wezwanie o dokumenty, a zamiast niej obowiązuje wyższa opłata za obsługę celną za paczkę. Do formalności celnych potrzebujesz numeru EORI, nawet jako osoba prywatna odbierająca wymagający ich prezent. Podatki importowe płacisz gotówką albo kartą na pocztach z obsługą celną mających terminal. Więcej w [paczki zatrzymane na cle](guide:customs).
 
 **Opóźnienia i zwroty na cle.** Poșta Română obsługuje te paczki w Bukareszcie na podstawie danych elektronicznych przesłanych z wyprzedzeniem przez pocztę nadania. Brakujące lub niepełne dane opóźniają paczkę; bez nich albo bez prawidłowych formularzy celnych CN22/CN23 paczka wraca do nadawcy. Zakup z [AliExpress](guide:aliexpress-orders), [Temu](guide:temu-orders) lub [Shein](guide:shein-orders)? Zobacz [śledzenie z Chin](guide:tracking-from-china).
 

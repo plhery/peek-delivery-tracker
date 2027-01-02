@@ -3,7 +3,7 @@ title: Rastreio Česká pošta (Correios Checos) e Balíkovna
 description: Rastreia uma encomenda Česká pošta ou Balíkovna: formato do número, estados em português, entrega falhada, prazos de levantamento e contactos.
 slug: rastreio-ceska-posta
 published: 2026-11-22
-updated: 2026-12-26
+updated: 2027-01-02
 ---
 
 A Česká pošta é o serviço postal nacional da Chéquia e a Balíkovna é a sua marca de encomendas. Podes seguir uma encomenda na página em inglês [Track & Trace](https://www.postaonline.cz/en/trackandtrace) da Česká pošta, na app Pošta Online ou colando o código na caixa acima. O número está na etiqueta de envio, no SMS ou email da Česká pošta, ou no aviso deixado na caixa do correio.
@@ -55,7 +55,7 @@ O Track & Trace existe em checo e em inglês. Estes são os seus textos em ingl�
 
 ## Encomenda Česká pošta parada, atrasada, perdida ou danificada
 
-Se o seguimento não mexe, consulta [rastreio que não atualiza](guide:tracking-not-updating). Encomendas de fora da UE podem precisar de alfândega: a Česká pošta pode pedir-te por email, SMS ou carta que preenchas o formulário em postaonline.cz/celni-rizeni e cobra direitos e taxas na entrega. Sabe mais em [encomendas retidas na alfândega](guide:customs).
+Se o seguimento não mexe, consulta [rastreio que não atualiza](guide:tracking-not-updating). Encomendas de fora da UE podem precisar de alfândega: a Česká pošta pode pedir-te por email, SMS ou carta que preenchas o formulário em postaonline.cz/celni-rizeni e cobra direitos e taxas na entrega. Pelo desalfandegamento de uma encomenda particular com o teu formulário, cobra 350 CZK. Sabe mais em [encomendas retidas na alfândega](guide:customs).
 
 Em caso de perda ou atraso reclama o remetente (um ano após envio na Chéquia, seis meses para o estrangeiro): fala primeiro com a loja. Como destinatário, comunica danos ou conteúdo em falta em qualquer estação no prazo de dois dias úteis após a receção, com a embalagem ou provas (a Česká pošta indica que prazos internacionais podem ser mais curtos). Se o dano for visível à porta, pede depósito na estação para reclamar lá ou recusa a entrega; ao aceitá-la perdes o direito de reclamação. Se uma reclamação não for aceite ou tratada em 30 dias, podes recorrer à Autoridade Checa de Telecomunicações (ČTÚ).
 

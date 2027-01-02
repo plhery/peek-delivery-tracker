@@ -3,7 +3,7 @@ title: DHL Paket 德国包裹查询：单号格式、Packstation 自提与客服
 description: 查询德国 DHL Paket 快递包裹：JJD、20 位条码与 DE 单号格式、英文与德文轨迹含义、Packstation 取件期限、海关费用及客服电话。
 slug: dhl-paket-deguo-chaxun
 published: 2026-11-24
-updated: 2026-12-26
+updated: 2027-01-02
 ---
 
 DHL Paket 是 DHL 集团旗下的德国包裹快递服务，以 Deutsche Post（德国邮政）和 DHL 品牌对外运营。你可以凭运单号在 `dhl.de`（支持英文与德文）、Post & DHL App 中查询包裹，也可以直接将运单号粘贴到上方查询框中。运单号由寄件人提供，网店通常会写在发货确认邮件里。
@@ -21,7 +21,7 @@ DHL 将运单号称为 *Sendungsnummer*，按产品类型长度为 10 至 39 位
 | `CA482917367DE` | 国际邮政单号：`C` 或 `L` 加另一位字母、9 位数字并以 `DE` 结尾。 |
 | `482917360583` | 12 位 Identcode 运单号。 |
 
-新生成的单号最多可能需要 24 小时才会显示记录。若 DHL 提示单号无效，请先核对拼写；否则它可能是无追踪服务的 Päckchen 小件、普通信件、DHL Express 国际特快（通常为 10 位运单号）、经 DHL eCommerce 追踪的境外包裹或其他承运商的单号。
+新生成的单号最多可能需要 24 小时才会显示记录。若 DHL 提示单号无效，请先核对拼写；否则它可能是无追踪服务的 Päckchen International 或 2027 年之前寄出的 Päckchen 小件、普通信件、DHL Express 国际特快（通常为 10 位运单号）、经 DHL eCommerce 追踪的境外包裹或其他承运商的单号。
 
 ## DHL Paket 物流状态含义解析
 
@@ -100,12 +100,12 @@ DHL 说明德国境内包裹通常在寄出后 **1 至 2 个工作日**内送达
 
 ### DHL Päckchen 可以查物流追踪吗？
 
-不可以。DHL Päckchen 和 DHL Päckchen International 不含物流追踪服务，只有包裹（Paket）提供追踪。
+德国境内可以：[2027 年 1 月 1 日起](https://www.deutschepost.de/de/a/aenderungen2027.html)寄出的 DHL Päckchen 均含物流追踪。此前寄出的 Päckchen 和 DHL Päckchen International 没有追踪。
 
 :::sources
 - [DHL: 我的物流状态是什么意思？](https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/was-bedeutet-mein-sendungsstatus.html) – 英文状态文案、24 小时更新、重复分拣与保管期
 - [DHL: 国际包裹状态说明](https://www.dhl.de/en/privatkunden/hilfe-kundenservice/themen/international/sendungsverfolgung/was-bedeutet-mein-sendungsstatus.html) – 清关流程及切勿联系德国海关提示
-- [DHL: 运单查询常见问题](https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/probleme-loesungen.html) – 单号长度、无效单号与 Päckchen 无追踪
+- [DHL: 运单查询常见问题](https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/probleme-loesungen.html) – 单号长度、无效单号与 2027 年前的 Päckchen 无追踪
 - [DHL: 国际包裹常见问题](https://www.dhl.de/en/privatkunden/hilfe-kundenservice/themen/international/probleme-loesungen.html) – Päckchen International 无追踪说明
 - [DHL: 包裹未送达](https://www.dhl.de/en/privatkunden/hilfe-kundenservice/empfangen/zustellung/paket-nicht-geliefert.html) – 1–2 个工作日时效与 5 个工作日查询门槛
 - [DHL: 包裹已到但存在问题](https://www.dhl.de/en/privatkunden/hilfe-kundenservice/empfangen/zustellung/paket-geliefert.html) – 签收未收到与 7 天破损申报

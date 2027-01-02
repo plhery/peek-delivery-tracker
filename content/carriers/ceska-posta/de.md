@@ -3,7 +3,7 @@ title: Česká pošta (Tschechische Post): Sendungsverfolgung
 description: Česká pošta und Balíkovna Paket verfolgen: Sendungsnummer, Status auf Deutsch, verpasste Zustellung, Abholfristen, Zoll und Kontakt im Überblick.
 slug: ceska-posta-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-26
+updated: 2027-01-02
 ---
 
 Česká pošta (Tschechische Post) ist die nationale Post Tschechiens, und Balíkovna ist ihre Paketmarke. Du verfolgst ein Paket im englischen [Track & Trace](https://www.postaonline.cz/en/trackandtrace) von Česká pošta, in der App Pošta Online oder indem du die Nummer oben einfügst. Die Nummer steht auf dem Versandetikett, in der SMS oder E-Mail von Česká pošta oder auf der Benachrichtigung im Briefkasten.
@@ -55,7 +55,7 @@ Track & Trace gibt es auf Tschechisch und Englisch. Dies sind die englischen For
 
 ## Česká pošta Paket hängt, verspätet, verloren oder beschädigt
 
-Bewegt sich das Tracking nicht mehr, siehe [Sendungsverfolgung aktualisiert sich nicht](guide:tracking-not-updating). Bei Sendungen von außerhalb der EU kann Zoll anfallen: Česká pošta fordert dich per E-Mail, SMS oder Brief zum Ausfüllen des Formulars unter postaonline.cz/celni-rizeni auf und zieht Abgaben sowie Gebühren bei Übergabe ein. Mehr unter [Paket hängt beim Zoll](guide:customs).
+Bewegt sich das Tracking nicht mehr, siehe [Sendungsverfolgung aktualisiert sich nicht](guide:tracking-not-updating). Bei Sendungen von außerhalb der EU kann Zoll anfallen: Česká pošta fordert dich per E-Mail, SMS oder Brief zum Ausfüllen des Formulars unter postaonline.cz/celni-rizeni auf und zieht Abgaben sowie Gebühren bei Übergabe ein. Für die Verzollung einer privaten Sendung über dein Formular berechnet sie 350 CZK. Mehr unter [Paket hängt beim Zoll](guide:customs).
 
 Bei Verlust oder Verspätung reklamiert der Absender (ein Jahr ab Einlieferung im Inland, sechs Monate international): Wende dich daher an den Shop. Als Empfänger meldest du Schäden oder fehlenden Inhalt innerhalb von zwei Werktagen nach Erhalt in jeder Postfiliale samt Verpackung oder Belegen (laut Česká pošta können internationale Fristen kürzer sein). Ist der Schaden schon an der Tür sichtbar, lasse das Paket zur Reklamation in der Filiale hinterlegen oder verweigere die Annahme; nimmst du es an, entfällt der Anspruch. Wird eine Beschwerde nicht anerkannt oder binnen 30 Tagen nicht bearbeitet, kannst du dich an die Tschechische Telekommunikationsbehörde (ČTÚ) wenden.
 

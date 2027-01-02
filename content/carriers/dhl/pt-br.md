@@ -3,7 +3,7 @@ title: Rastreamento DHL Paket: códigos, status e Packstation
 description: Rastreie encomendas DHL Paket na Alemanha: formatos de código, significado dos status, Packstation, entrega não realizada, taxas e contato.
 slug: rastreamento-dhl-paket
 published: 2026-11-24
-updated: 2026-12-26
+updated: 2027-01-02
 ---
 
 A DHL Paket é o serviço alemão de encomendas do Grupo DHL, comercializado sob as marcas Deutsche Post e DHL. Você pode rastrear um pacote em `dhl.de` (em inglês ou alemão), no aplicativo Post & DHL ou colando o código na caixa acima. O número vem do remetente — geralmente no e-mail de confirmação de envio da loja.
@@ -21,7 +21,7 @@ Os formatos mais comuns (dígitos inventados):
 | `CA482917367DE` | Código postal internacional: `C` ou `L`, outra letra, 9 dígitos e `DE`. |
 | `482917360583` | *Identcode* de 12 dígitos. |
 
-Um código recém-criado pode levar até 24 horas para aparecer. Se a DHL indicar código inválido, confira se há erro de digitação; caso contrário, pode ser um *Päckchen* (sem rastreio), uma carta, um envio expresso da DHL Express (geralmente 10 dígitos), um pacote vindo do exterior via DHL eCommerce ou outra transportadora.
+Um código recém-criado pode levar até 24 horas para aparecer. Se a DHL indicar código inválido, confira se há erro de digitação; caso contrário, pode ser um *Päckchen International* ou um *Päckchen* enviado antes de 2027 (ambos sem rastreio), uma carta, um envio expresso da DHL Express (geralmente 10 dígitos), um pacote vindo do exterior via DHL eCommerce ou outra transportadora.
 
 ## O que significam os status de rastreamento da DHL Paket
 
@@ -100,12 +100,12 @@ A DHL informa que uma encomenda doméstica costuma chegar em **1 a 2 dias úteis
 
 ### Posso rastrear um DHL Päckchen?
 
-Não. Tanto o DHL Päckchen quanto o DHL Päckchen International não têm rastreamento; apenas pacotes (*Pakete*) são rastreados.
+Dentro da Alemanha, sim: os DHL Päckchen enviados [desde 1º de janeiro de 2027](https://www.deutschepost.de/de/a/aenderungen2027.html) incluem rastreamento. Os enviados antes e o DHL Päckchen International não têm.
 
 :::sources
 - [DHL: What does my shipment status mean?](https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/was-bedeutet-mein-sendungsstatus.html) – status em inglês, prazo de 24h, triagem repetida e guarda
 - [DHL: What does my international shipment status mean?](https://www.dhl.de/en/privatkunden/hilfe-kundenservice/themen/international/sendungsverfolgung/was-bedeutet-mein-sendungsstatus.html) – desembaraço aduaneiro e aviso sobre a alfândega alemã
-- [DHL: Help with problems in shipment tracking](https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/probleme-loesungen.html) – comprimento do código, códigos inválidos e Päckchen sem rastreio
+- [DHL: Help with problems in shipment tracking](https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/probleme-loesungen.html) – comprimento do código, códigos inválidos e Päckchen sem rastreio antes de 2027
 - [DHL: General questions about international parcels](https://www.dhl.de/en/privatkunden/hilfe-kundenservice/themen/international/probleme-loesungen.html) – Päckchen International sem rastreio
 - [DHL: Parcel was not delivered](https://www.dhl.de/en/privatkunden/hilfe-kundenservice/empfangen/zustellung/paket-nicht-geliefert.html) – prazo de entrega e limite de 5 dias úteis
 - [DHL: Parcel has arrived, but there is a problem](https://www.dhl.de/en/privatkunden/hilfe-kundenservice/empfangen/zustellung/paket-geliefert.html) – entregue não recebido e prazo de 7 dias para avaria

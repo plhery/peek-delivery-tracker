@@ -3,7 +3,7 @@ title: DHL Paket Sendungsverfolgung: Nummer, Status, Packstation
 description: DHL Paket Sendungsverfolgung: Sendungsnummer (JJD, 00340434), Status-Bedeutungen, 7 Tage Filiale & Packstation, Live-Tracking, Nachforschung und 0228 4333112.
 slug: dhl-paket-sendungsverfolgung
 published: 2026-10-13
-updated: 2026-12-26
+updated: 2027-01-02
 ---
 
 DHL Paket ist der deutsche Paketdienst der DHL Group (Deutsche Post und DHL) mit meist 1 bis 2 Werktagen Laufzeit innerhalb Deutschlands. Verfolge dein Paket kostenlos mit der 10- bis 39-stelligen Sendungsnummer aus der Versandbestätigung auf dhl.de, in der Post & DHL App oder direkt oben im Feld – inklusive Status-Erklärungen, Lagerfristen für Filiale und Packstation sowie Kontakt bei Problemen.
@@ -21,7 +21,7 @@ Diese Formen siehst du am häufigsten (Ziffern erfunden):
 | `CA000000005DE` | Eine internationale Sendungsnummer: `C` oder `L`, ein weiterer Buchstabe, neun Ziffern und `DE`. |
 | `123456789016` | Ein 12-stelliger Identcode. |
 
-Eine neue Nummer kann laut DHL bis zu 24 Stunden brauchen, bis sie in der Sendungsverfolgung auftaucht. Meldet DHL sie als ungültig, prüf sie zuerst auf Tippfehler. Sonst ist es vielleicht ein Päckchen (ohne Sendungsverfolgung), ein Brief, eine Express-Sendung, ein Paket aus dem Ausland, das [DHL eCommerce](carrier:dhl-ecommerce) verfolgt, oder die Sendung eines anderen Paketdiensts. Eine 10-stellige Nummer gehört meist zu [DHL Express](carrier:dhl-express).
+Eine neue Nummer kann laut DHL bis zu 24 Stunden brauchen, bis sie in der Sendungsverfolgung auftaucht. Meldet DHL sie als ungültig, prüf sie zuerst auf Tippfehler. Sonst ist es vielleicht ein Päckchen International oder ein vor 2027 verschicktes Päckchen (beide ohne Sendungsverfolgung), ein Brief, eine Express-Sendung, ein Paket aus dem Ausland, das [DHL eCommerce](carrier:dhl-ecommerce) verfolgt, oder die Sendung eines anderen Paketdiensts. Eine 10-stellige Nummer gehört meist zu [DHL Express](carrier:dhl-express).
 
 ## DHL Sendungsverfolgung: was die Status bedeuten
 
@@ -103,7 +103,7 @@ In einer Filiale oder einem Paketshop lagert das Paket 7 Werktage (inklusive Sam
 
 ### Kann ich ein DHL Paket ohne Sendungsnummer oder ein DHL Päckchen verfolgen?
 
-Nein. DHL verfolgt Sendungen nur mit gültiger Sendungsnummer (auch der Kundenservice unter 0228 4333112 braucht sie), und DHL Päckchen sowie DHL Päckchen International enthalten keine Sendungsverfolgung.
+Ohne Sendungsnummer nein: Auch der Kundenservice unter 0228 4333112 braucht sie. Ein DHL Päckchen innerhalb Deutschlands kannst du verfolgen, wenn es [seit dem 1. Januar 2027](https://www.deutschepost.de/de/a/aenderungen2027.html) verschickt wurde. Ältere Päckchen und DHL Päckchen International enthalten keine Sendungsverfolgung.
 
 ### Kann ich Liefertag, Ablageort oder Adresse bei einem laufenden DHL Paket ändern?
 
@@ -131,7 +131,7 @@ Die Lieferadresse lässt sich unterwegs nicht mehr ändern. Vor der Zustellung k
 - [DHL: Einfuhrabgaben](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/themen/international/zoll/fragen-zu-kosten.html) – Einfuhrabgaben, 7,50 € Auslagepauschale, 3 € Zoll
 - [Europäische Kommission: EU Customs Reform (Englisch)](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – 3 € Zoll je Warenart bis 150 € seit 1. Juli 2026, 2 € Bearbeitungsgebühr seit 1. November 2026
 - [DHL: Sicherheitshinweise](https://www.dhl.de/de/toolbar/footer/sicherheitshinweise.html) – gefälschte SMS und E-Mails, phishing@dhl.com
-- [DHL: Hilfe bei Problemen mit der Sendungsverfolgung](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/sendungsverfolgung/probleme-loesungen.html) – Länge der Sendungsnummer, wo sie steht, ungültige Nummern, Päckchen ohne Sendungsverfolgung
+- [DHL: Hilfe bei Problemen mit der Sendungsverfolgung](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/sendungsverfolgung/probleme-loesungen.html) – Länge der Sendungsnummer, wo sie steht, ungültige Nummern, Päckchen vor 2027 ohne Sendungsverfolgung
 - [DHL: Packstation, Sendungen empfangen](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/packstation/empfangen.html) – 7 und 9 Kalendertage, keine Verlängerung
 - [DHL: Hilfe zum Packstation Abholcode](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/packstation/abholcode.html) – Abholcode, Karte nach verpasstem Zustellversuch
 - [DHL: Problemlösungen zur Packstation](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/packstation/probleme-loesungen.html) – ohne Karte zuerst in die Sendungsverfolgung schauen

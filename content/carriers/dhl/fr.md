@@ -3,7 +3,7 @@ title: Suivi colis DHL Paket : numéro, statuts et livraison
 description: Suivi colis DHL Paket d'Allemagne vers France (La Poste), Belgique (bpost) ou Suisse : numéro JJD/00340434, statuts, Packstation, délais et +49 228 4333112.
 slug: dhl-paket-suivi-colis
 published: 2026-10-22
-updated: 2026-12-26
+updated: 2027-01-02
 ---
 
 DHL Paket est le service colis allemand de Deutsche Post et DHL. Cette page couvre les livraisons en Allemagne (Filiale et Packstation) ainsi que les colis partis d'Allemagne vers la France ([La Poste / Colissimo](carrier:la-poste), 2–4 jours ouvrables), la Belgique ([bpost](carrier:bpost), 2–3 jours ouvrables) et la Suisse (DHL Express Suisse ou Poste suisse, 2–5 jours ouvrables), délais indicatifs selon DHL. Colle ton *Sendungsnummer* (10 à 39 caractères) ci-dessus ou suis-le sur dhl.de ou l'app Post & DHL.
@@ -21,7 +21,7 @@ Les formes que tu croiseras le plus (chiffres inventés) :
 | `CA000000005DE` | Un numéro postal : `C` ou `L`, une autre lettre, neuf chiffres et `DE`. |
 | `123456789016` | Un Identcode à 12 chiffres. |
 
-Un nouveau numéro peut mettre jusqu'à 24 heures à apparaître. Si DHL le dit invalide, vérifie d'abord la saisie. Sinon, c'est peut-être un Päckchen (sans suivi), une lettre, un envoi express ou le colis d'un autre transporteur. Un numéro à 10 chiffres appartient le plus souvent à [DHL Express](carrier:dhl-express).
+Un nouveau numéro peut mettre jusqu'à 24 heures à apparaître. Si DHL le dit invalide, vérifie d'abord la saisie. Sinon, c'est peut-être un Päckchen International ou un Päckchen envoyé avant 2027 (tous deux sans suivi), une lettre, un envoi express ou le colis d'un autre transporteur. Un numéro à 10 chiffres appartient le plus souvent à [DHL Express](carrier:dhl-express).
 
 ## Statuts DHL Paket : ce qu'ils veulent dire
 
@@ -110,7 +110,7 @@ En Filiale ou Paketshop : 7 jours ouvrables (samedis compris) à partir du lende
 
 ### Peut-on suivre un DHL Päckchen ou changer l'adresse d'un colis DHL Paket ?
 
-Non : DHL Päckchen et Päckchen International n'ont aucun suivi, et l'adresse d'un DHL Paket ne se modifie plus une fois expédié (en Allemagne, tu peux toutefois reporter la livraison jusqu'à 6 jours ouvrables ou choisir un lieu sûr/voisin avant passage).
+Le suivre, oui, à l'intérieur de l'Allemagne : les DHL Päckchen envoyés [depuis le 1er janvier 2027](https://www.deutschepost.de/de/a/aenderungen2027.html) comprennent le suivi ; les plus anciens et les Päckchen International, non. L'adresse d'un DHL Paket ne se modifie plus une fois expédié (en Allemagne, tu peux toutefois reporter la livraison jusqu'à 6 jours ouvrables ou choisir un lieu sûr/voisin avant passage).
 
 ### Comment contacter DHL Paket, La Poste ou bpost en cas de problème ?
 
@@ -124,7 +124,7 @@ Appelle DHL Paket au +49 228 4333112 (0228 4333112 en Allemagne, lun–ven 8 h�
 - [DHL : Paket nach Belgien versenden](https://www.dhl.de/de/privatkunden/pakete-versenden/weltweit-versenden/land/belgien.html) – bpost, une tentative, 2 à 3 jours
 - [DHL : Paket in die Schweiz versenden](https://www.dhl.de/de/privatkunden/pakete-versenden/weltweit-versenden/land/schweiz.html) – DHL Express Suisse, Premium, retrait sans Premium, lundi à vendredi, 2 à 5 jours, déclaration en douane
 - [DHL : DHL Paket International – Informationen zu Destinationen & Zielgebieten](https://www.dhl.de/dam/jcr:75e9d96c-e4f1-4282-9b80-a4ee7f334fcf/dhl-paket-international-infoblatt-destinationen-de-092026.pdf) – La Poste / Colissimo, BPost, DHL Express CH / SwissPost, CN23 et facture, suivi sur dhl.de
-- [DHL : Help with problems in shipment tracking](https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/probleme-loesungen.html) – longueur du numéro, numéros invalides, Päckchen sans suivi
+- [DHL : Help with problems in shipment tracking](https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/probleme-loesungen.html) – longueur du numéro, numéros invalides, Päckchen sans suivi avant 2027
 - [DHL : Hilfe bei Problemen mit der Zustellung](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/empfangen/zustellung/paket-nicht-geliefert.html) – 1 à 2 jours, 5 jours ouvrables, Nachforschung, adresse non modifiable
 - [DHL : Sendung ist da, aber es gibt ein Problem](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/empfangen/zustellung/paket-geliefert.html) – livré non reçu, voisin après deux jours, Rücksendung eingeleitet, dommage sous 7 jours
 - [DHL : Hilfe zur Lieferung an eine Filiale](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/empfangen/filiale-direkt.html) – 7 jours ouvrables, rappel, pièce d'identité, procuration, nouvelle livraison

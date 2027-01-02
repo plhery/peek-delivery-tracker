@@ -3,7 +3,7 @@ title: Česká pošta (Czech Post) pakket volgen: nummers en status
 description: Volg een Česká pošta (Czech Post) of Balíkovna pakket op postaonline.cz: track & trace-nummers, Engelse statussen, afhaaltermijn en contact.
 slug: ceska-posta-pakket-volgen
 published: 2026-11-27
-updated: 2026-12-26
+updated: 2027-01-02
 ---
 
 Om een pakket van Česká pošta (Czech Post, de Tsjechische nationale post, en haar pakketmerk Balíkovna) te volgen, vul je je trackingnummer in op de Engelse pagina [Track & Trace](https://www.postaonline.cz/en/trackandtrace) op postaonline.cz, in de Pošta Online-app of in het zoekvak hierboven. Je vindt het nummer op het verzendlabel, in de sms of e-mail van Česká pošta, of op het afhaalbericht in je brievenbus.
@@ -55,7 +55,7 @@ Track & Trace is beschikbaar in het Tsjechisch en het Engels. Hieronder staan de
 
 ## Česká pošta pakket vast, vertraagd, kwijt of beschadigd
 
-Als de tracking niet meer beweegt, bekijk dan [tracking die niet bijwerkt](guide:tracking-not-updating) (Engels). Pakketten van buiten de EU kunnen inklaringsformaliteiten vereisen: Česká pošta kan je per e-mail, sms of brief vragen haar formulier in te vullen op postaonline.cz/celni-rizeni en int eventuele invoerrechten en kosten bij aflevering. Meer informatie staat in [pakketten bij de douane](guide:customs) (Engels).
+Als de tracking niet meer beweegt, bekijk dan [tracking die niet bijwerkt](guide:tracking-not-updating) (Engels). Pakketten van buiten de EU kunnen inklaringsformaliteiten vereisen: Česká pošta kan je per e-mail, sms of brief vragen haar formulier in te vullen op postaonline.cz/celni-rizeni en int eventuele invoerrechten en kosten bij aflevering. Voor het inklaren van een particulier pakket met jouw formulier rekent zij 350 CZK. Meer informatie staat in [pakketten bij de douane](guide:customs) (Engels).
 
 Een claim voor een vermiste of vertraagde zending ligt bij de afzender: binnen één jaar na verzending binnen Tsjechië, en binnen zes maanden voor internationale zendingen. Neem daarom contact op met de webwinkel. Als ontvanger meld je schade of ontbrekende inhoud binnen twee werkdagen na ontvangst bij een willekeurig postkantoor, met de verpakking of foto's; volgens Česká pošta kunnen internationale termijnen korter zijn. Is de schade al aan de deur zichtbaar, dan kun je vragen het pakket op het postkantoor op te slaan om daar een klacht in te dienen, of het weigeren. Accepteer je het toch, dan verlies je het recht om te claimen. Wordt een klacht niet toegewezen of niet binnen 30 dagen afgehandeld, dan kun je je wenden tot de Tsjechische Telecommunicatieautoriteit (ČTÚ).
 

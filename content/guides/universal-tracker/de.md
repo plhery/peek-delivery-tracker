@@ -4,7 +4,7 @@ description: Paketverfolgung aller Anbieter im Vergleich: wie Universal-Tracker 
 slug: paketverfolgung-aller-anbieter
 picture: Fünf bunte Lieferwagen, deren gepunktete Wege alle in einer Liste auf einem Handy enden, und Pip, der strahlend aus einem offenen Karton schaut.
 published: 2026-10-09
-updated: 2026-11-27
+updated: 2027-01-02
 ---
 
 Eine Paketverfolgung aller Anbieter (Universal-Tracker) nimmt Sendungsnummern verschiedener Paketdienste an, erkennt den jeweiligen Dienst, ruft seine Scans ab und bündelt alle Pakete in einer Liste. Weil sie nur bereits erfasste Scans übernimmt, ist sie dem Paketdienst nie voraus. Die Tracker unterscheiden sich bei Konto, Postfach-Zugriff, Werbung, Abo-Kosten und Datenschutz — und genau daran prüfst du auch, ob Dienste wie 17TRACK oder ParcelsApp seriös sind.
@@ -131,7 +131,7 @@ Alles, was der Paketdienst nicht veröffentlicht hat. ParcelsApp schreibt es off
 
 Manchmal gibt es noch gar nichts zu sehen: Laut ParcelsApp kann eine Sendungsnummer schon existieren, bevor sich das Paket bewegt, etwa wenn der Verkäufer zuerst das Etikett erstellt und das Paket erst später übergibt. Bis zum ersten Scan kann es dann heißen, die Nummer sei nicht zu finden oder nur das Etikett sei erstellt.
 
-**Für DHL Päckchen gibt es nichts zu sehen.** DHL schreibt: „Päckchen haben keine Sendungsverfolgung.“ Sendungsverfolgung gibt es laut DHL nur für DHL Pakete und für DHL Päckchen International mit dem Service „Versicherung“. Für ein normales DHL Päckchen findet also auch kein Tracker Scans.
+**Für manche DHL Päckchen gibt es nichts zu sehen.** Innerhalb Deutschlands enthalten sie erst [seit dem 1. Januar 2027](https://www.deutschepost.de/de/a/aenderungen2027.html) eine Sendungsverfolgung. Für ein früher verschicktes Päckchen und für ein DHL Päckchen International ohne den Service „Versicherung“ findet auch kein Tracker Scans.
 
 Handeln kann ein Tracker auch nicht für dich: Um eine Zustellung zu ändern, eine Gebühr zu bezahlen oder einen Verlust zu melden, schickt dich ParcelsApp auf die Website des Paketdienstes. Bewegt sich die Sendungsverfolgung seit Tagen nicht, lies nach, [warum sich die Sendungsverfolgung nicht aktualisiert](guide:tracking-not-updating). Steht dort „Zugestellt“, aber bei dir ist nichts angekommen, hilft [Paket zugestellt, aber nicht erhalten](guide:delivered-not-received).
 
@@ -189,7 +189,7 @@ Ja, und die Sendungsnummer darin beweist nichts. Die Schweizerische Post warnt: 
 - [ParcelsApp: Startseite](https://parcelsapp.com/en) – verknüpfte Nummern
 - [ParcelsApp: Privacy policy](https://parcelsapp.com/en/privacy) – Weiterleiten von E-Mails und Löschfristen, Anmeldung beim Shop in der App, EU-Vertreter, Werbe-Cookies, AdMob und Einwilligungsformular
 - [ParcelsApp: Why is my parcel not tracking?](https://parcelsapp.com/en/faq/why-is-my-parcel-not-tracking) – Nummer vor dem ersten Scan, neue Nummern, keine zusätzlichen Scans, Website des Paketdienstes
-- [DHL: Probleme mit der Sendungsverfolgung](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/sendungsverfolgung/probleme-loesungen.html) – bis zu 24 Stunden, Päckchen ohne Sendungsverfolgung
+- [DHL: Probleme mit der Sendungsverfolgung](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/sendungsverfolgung/probleme-loesungen.html) – bis zu 24 Stunden, Päckchen vor 2027 ohne Sendungsverfolgung
 - [Universal Parcel Scraper: UPS](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/ups) – 1Z-Nummern und ihre Prüfziffer
 - [UPU: Standards](https://www.upu.int/en/postal-solutions/programmes-services/standards) – 13-stellige Postnummern
 - [Universal Parcel Scraper: Carrier catalog](https://github.com/plhery/universal-parcel-scraper/blob/main/data/catalog.json) – gemeinsames 14-stelliges Format

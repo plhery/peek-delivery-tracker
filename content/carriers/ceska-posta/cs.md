@@ -3,7 +3,7 @@ title: Česká pošta sledování zásilek: podací číslo a stavy
 description: Sledování a hledání zásilky České pošty a Balíkovny: podací číslo, stavy, úložní doba, vyzvednutí na kód a kontakt (+420 210 123 456 / Balíkovna 218 218 218).
 slug: ceska-posta-sledovani-zasilek
 published: 2026-10-22
-updated: 2026-12-26
+updated: 2027-01-02
 ---
 
 Česká pošta je národní poštovní operátor a Balíkovna je její balíková služba s vlastními výdejními místy a boxy. Hledání a sledování zásilky najdeš ve [Sledování zásilek](https://www.postaonline.cz/trackandtrace) na postaonline.cz (až 20 čísel najednou), v aplikaci Pošta Online nebo po vložení podacího čísla do pole nahoře. Podací číslo je na podacím lístku, v SMS či e-mailu od pošty a na výzvě ve schránce; zákaznická linka České pošty je +420 210 123 456 (po–pá 8:00–18:00, info@cpost.cz) a linka Balíkovny 218 218 218.
@@ -15,7 +15,7 @@ updated: 2026-12-26
 | Tvar (vymyšlený) | Co to je |
 | --- | --- |
 | `DR4829173654E` | Vnitrostátní balík: dvě písmena, 10 číslic a písmeno. |
-| `RR482917367CZ` | Zásilka podaná v Česku: dvě písmena, 9 číslic a `CZ`. Takové číslo mají zásilky do zahraničí (RR je doporučená zásilka), ale `CZ` na konci může mít i doporučené psaní nebo EMS v rámci Česka. |
+| `RR482917367CZ` | Zásilka podaná v Česku: dvě písmena, 9 číslic a `CZ`. Takové číslo mají zásilky do zahraničí (RR je doporučené psaní do zahraničí), ale `CZ` na konci může mít i doporučené psaní nebo EMS v rámci Česka. |
 | `RR482917367CN` | Zásilka ze zahraničí. Má číslo zahraniční pošty s kódem země původu na konci (tady Čína), případně i úplně jiný formát. |
 
 Šestimístný kód pro vyzvednutí, který ti přijde v SMS nebo e-mailu, podací číslo není: slouží jen k vyzvednutí balíku.
@@ -70,7 +70,7 @@ Když je tvoje Balíkovna plná, převeze balík na náhradní výdejní místo 
 
 Když se stav dlouho nemění, projdi si návod [co dělat, když se sledování neaktualizuje](guide:tracking-not-updating) (v angličtině).
 
-**Clo.** Zásilka ze země mimo EU prochází celním řízením. Česká pošta tě může e-mailem, SMS nebo dopisem vyzvat, abys vyplnil formulář na postaonline.cz/celni-rizeni. Když znáš podací číslo, můžeš ho vyplnit i sám, ještě než zásilka do Česka dorazí. Vyměřené DPH, případně clo, a poplatek České poště za zastoupení v celním řízení zaplatíš při převzetí. Víc v návodu [zásilka zadržená na celnici](guide:customs) (v angličtině).
+**Clo.** Zásilka ze země mimo EU prochází celním řízením. Česká pošta tě může e-mailem, SMS nebo dopisem vyzvat, abys vyplnil formulář na postaonline.cz/celni-rizeni. Když znáš podací číslo, můžeš ho vyplnit i sám, ještě než zásilka do Česka dorazí. Vyměřené DPH, případně clo, a poplatek České poště za zastoupení v celním řízení (350 Kč za zásilku pro soukromou potřebu, za zásilku v režimu IOSS nic) zaplatíš při převzetí. Víc v návodu [zásilka zadržená na celnici](guide:customs) (v angličtině).
 
 **Ztracená nebo zpožděná zásilka.** Tu reklamuje odesílatel. Elektronicky to udělá ve Sledování zásilek tlačítkem „Reklamovat zásilku“ nebo v aplikaci Pošta Online v detailu zásilky pod „Možnosti“ a „Reklamace“; na kterékoli poště potřebuje podací stvrzenku. Lhůta je u vnitrostátních zásilek nejvýš jeden rok od podání, u mezinárodních šest měsíců. Napiš tedy e-shopu nebo tomu, kdo zásilku poslal.
 

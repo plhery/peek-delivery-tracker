@@ -3,7 +3,7 @@ title: Poșta Română Sendungsverfolgung: RO-Nummern und Zoll
 description: Poșta Română Sendung verfolgen: RO-Nummernformat, rumänische Status erklärt, Pakete aus dem Ausland, Zollgebühren, Reklamationen und Kontakt.
 slug: posta-romana-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-12-26
+updated: 2027-01-02
 ---
 
 Poșta Română (Compania Națională Poșta Română, CNPR) erbringt den Universaldienst für Post in Rumänien und liefert in jede Stadt und jedes Dorf des Landes. Verfolge eine Sendung auf ihrer [Track-&-Trace-Seite](https://www.posta-romana.ro/track-trace.html) oder füge die Nummer oben ein. Jede Post zeigt nur ihren eigenen Abschnitt des Weges, sodass das Tracking von Poșta Română ausschließlich Rumänien abdeckt: Ein Paket aus einem ausländischen Shop erscheint zunächst bei der Absenderpost und erst nach Ankunft in Rumänien bei Poșta Română. Du findest deine Nummer nicht? Siehe [Sendungsnummer finden](guide:find-tracking-number).
@@ -45,7 +45,7 @@ Peek ordnet diese Zeilen eigenen Stufen zu, etwa „Unterwegs“ oder „Abholbe
 
 **Zoll auf Pakete von außerhalb der EU.** Rumänien gehört zur EU, daher durchläuft jedes Paket aus China, Großbritannien oder den USA den Zoll, und jede Warensendung braucht eine elektronische Zollanmeldung, einschließlich Geschenken. Poșta Română meldet Online-Bestellungen bis 150 € als Vertreter für dich an und erhebt darauf 21 % Standard-Mehrwertsteuer, sofern der Verkäufer sie nicht über IOSS eingezogen hat und die vorab gesendeten Daten dies belegen. Seit dem 1. Juli 2026 gilt für Online-Käufe von außerhalb der EU bis 150 € ein EU-Zoll von 3 € je Warenposten, wie auch die Zollseite von Poșta Română erklärt. Seit dem 1. November 2026 kommt unabhängig vom Wert eine Unions-Bearbeitungsgebühr von 2 € je Warenposten hinzu. Ein Posten umfasst Waren im Paket mit gleicher Zolltarifnummer, Beschreibung und – sofern erforderlich – Herkunft.
 
-Poșta Română berechnet für diese Kleinsendungen eine Zollgestellungsgebühr, auch für Geschenke und IOSS-Pakete. Wählt der Zoll das Paket für eine Risikoprüfung aus, erhältst du eine Aufforderung für Unterlagen, und stattdessen fällt eine höhere Zollabwicklungsgebühr je Paket an. Für Zollformalitäten brauchst du eine EORI-Nummer, selbst als Privatperson für ein zollpflichtiges Geschenk. Einfuhrabgaben zahlst du bar oder per Karte in Postfilialen mit Zollabfertigung und Kartenterminal. Mehr unter [Pakete beim Zoll](guide:customs).
+Poșta Română berechnet für diese Kleinsendungen eine Zollgestellungsgebühr von 20 Lei, auch für Geschenke und IOSS-Pakete. Wählt der Zoll das Paket für eine Risikoprüfung aus, erhältst du eine Aufforderung für Unterlagen, und stattdessen fällt eine höhere Zollabwicklungsgebühr je Paket an. Für Zollformalitäten brauchst du eine EORI-Nummer, selbst als Privatperson für ein zollpflichtiges Geschenk. Einfuhrabgaben zahlst du bar oder per Karte in Postfilialen mit Zollabfertigung und Kartenterminal. Mehr unter [Pakete beim Zoll](guide:customs).
 
 **Verzögerungen und Rücksendungen beim Zoll.** Poșta Română bearbeitet diese Pakete in Bukarest anhand elektronischer Vorabdaten der Absenderpost. Fehlende oder unvollständige Daten verzögern die Sendung; ohne sie oder ordnungsgemäße Zollinhaltserklärungen CN22/CN23 geht das Paket zurück an den Absender. Bestellt auf [AliExpress](guide:aliexpress-orders), [Temu](guide:temu-orders) oder [Shein](guide:shein-orders)? Siehe [Sendungsverfolgung aus China](guide:tracking-from-china).
 

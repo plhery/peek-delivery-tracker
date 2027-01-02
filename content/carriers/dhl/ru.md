@@ -3,7 +3,7 @@ title: Отслеживание посылки DHL Paket: статусы и Pack
 description: Отслеживание DHL Paket в Германии: трек-номер JJD и 00340434, расшифровка статусов, 7 дней в Filiale и Packstation, таможня из РФ (до 20 недель) и 0228 4333112.
 slug: dhl-paket-otslezhivanie
 published: 2026-11-03
-updated: 2026-12-26
+updated: 2027-01-02
 ---
 
 DHL Paket — посылочная служба DHL Group в Германии (обычно доставляет по стране за 1–2 рабочих дня). Отследить посылку по трек-номеру *Sendungsnummer* (от 10 до 39 символов из письма магазина) можно бесплатно на dhl.de, в приложении Post & DHL или прямо в поле выше — ниже разобраны английские и немецкие статусы, сроки хранения в Filiale и Packstation, таможенные сборы (включая задержки посылок из России) и телефон поддержки.
@@ -21,7 +21,7 @@ DHL Paket — посылочная служба DHL Group в Германии (�
 | `CA000000005DE` | Почтовый номер: `C` или `L`, ещё одна буква, девять цифр и `DE`. |
 | `123456789016` | 12-значный Identcode. |
 
-Новый номер появляется в отслеживании не всегда сразу: на это может уйти до 24 часов. Если DHL не находит номер, проверьте, нет ли опечатки. Если номер верный, это может быть Päckchen (маленький пакет DHL без отслеживания), письмо, отправление DHL Express, посылка из-за границы, которую отслеживает DHL eCommerce, или номер другой службы доставки. 10-значный номер часто оказывается накладной DHL Express.
+Новый номер появляется в отслеживании не всегда сразу: на это может уйти до 24 часов. Если DHL не находит номер, проверьте, нет ли опечатки. Если номер верный, это может быть Päckchen International или Päckchen, отправленный до 2027 года (маленькие пакеты DHL без отслеживания), письмо, отправление DHL Express, посылка из-за границы, которую отслеживает DHL eCommerce, или номер другой службы доставки. 10-значный номер часто оказывается накладной DHL Express.
 
 ## Статусы DHL Paket: что значат отметки
 
@@ -111,13 +111,13 @@ Deutsche Post DHL оплачивает ввозной НДС и пошлины �
 
 ### Можно ли отследить DHL Päckchen и какой телефон поддержки DHL Paket?
 
-Нет: у DHL Päckchen отслеживания нет, оно доступно только для DHL Paket. Телефон поддержки DHL Paket — 0228 4333112 (из-за границы +49 228 4333112, пн–пт 8:00–20:00, сб 8:00–18:00 по Германии).
+Внутри Германии можно: у DHL Päckchen, отправленных [с 1 января 2027 года](https://www.deutschepost.de/de/a/aenderungen2027.html), есть отслеживание. У отправленных раньше и у Päckchen International его нет. Телефон поддержки DHL Paket — 0228 4333112 (из-за границы +49 228 4333112, пн–пт 8:00–20:00, сб 8:00–18:00 по Германии).
 
 :::sources
 - [DHL: What does my shipment status mean?](https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/was-bedeutet-mein-sendungsstatus.html) – английские статусы и их смысл, 24 часа, повторные отметки, вторая попытка, хранение в отделении, доверенность, фактическое место выдачи, Packstation
 - [DHL: Bedeutung des Sendungsstatus](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/sendungsverfolgung/was-bedeutet-mein-sendungsstatus.html) – немецкие формулировки, кто принял посылку, Vollmacht
 - [DHL: Meaning of the international shipment status](https://www.dhl.de/en/privatkunden/hilfe-kundenservice/themen/international/sendungsverfolgung/was-bedeutet-mein-sendungsstatus.html) – таможенные статусы, просьба не обращаться в таможню, задержка посылок из России до 20 недель
-- [DHL: Help with problems in shipment tracking](https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/probleme-loesungen.html) – длина номера и где его найти, ненайденный номер, Päckchen без отслеживания, поле Delivered to, сосед через два дня
+- [DHL: Help with problems in shipment tracking](https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/probleme-loesungen.html) – длина номера и где его найти, ненайденный номер, Päckchen до 2027 года без отслеживания, поле Delivered to, сосед через два дня
 - [DHL: My shipment has not been delivered yet](https://www.dhl.de/en/privatkunden/hilfe-kundenservice/empfangen/zustellung/paket-nicht-geliefert.html) – 1–2 рабочих дня, служба поддержки не ускоряет, адрес не изменить
 - [DHL: Meine Sendung wurde noch nicht geliefert](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/empfangen/zustellung/paket-nicht-geliefert.html) – 5 рабочих дней, Nachforschung, сначала отправитель
 - [DHL: My parcel was delivered, but there's a problem](https://www.dhl.de/en/privatkunden/hilfe-kundenservice/empfangen/zustellung/paket-geliefert.html) – повреждение в течение 7 дней, бесплатный забор, сдача в отделение

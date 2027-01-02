@@ -3,7 +3,7 @@ title: DHL Paket tracking: numbers, statuses and pickup help
 description: Track a DHL Paket parcel in Germany: the tracking number shapes, what DHL's statuses mean, missed deliveries, Packstation pickup, claims and contacts.
 slug: dhl-paket-tracking
 published: 2026-10-13
-updated: 2026-12-26
+updated: 2027-01-02
 ---
 
 DHL Paket is the German parcel service of DHL Group, sold under the Deutsche Post and DHL brands. Track a parcel with its tracking number on dhl.de (in English or German), in the Post & DHL app or by pasting it in the box above. The number comes from the sender: shops usually put it in the shipping confirmation.
@@ -21,7 +21,7 @@ The shapes you'll meet most (digits invented):
 | `CA482917367DE` | A postal number: `C`, `L`, `R` or `U` (except `UU`), another letter, nine digits and `DE`. |
 | `482917365426` | A 12-digit Identcode. |
 
-A new number can take up to 24 hours to appear. If DHL calls it invalid, check for typos; otherwise it may be a Päckchen (no tracking), a letter, an Express shipment, a parcel from abroad tracked by [DHL eCommerce](carrier:dhl-ecommerce) or another carrier's. A 10-digit waybill usually belongs to [DHL Express](carrier:dhl-express).
+A new number can take up to 24 hours to appear. If DHL calls it invalid, check for typos; otherwise it may be a Päckchen International or a Päckchen sent before 2027 (neither has tracking), a letter, an Express shipment, a parcel from abroad tracked by [DHL eCommerce](carrier:dhl-ecommerce) or another carrier's. A 10-digit waybill usually belongs to [DHL Express](carrier:dhl-express).
 
 ## What DHL Paket tracking statuses mean
 
@@ -83,7 +83,7 @@ Paste the number in the box at the top of this page: [Peek](/) shows the status 
 :::sources
 - [DHL: What does my shipment status mean?](https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/was-bedeutet-mein-sendungsstatus.html) – English status wordings, 24 hours, repeated scans, storage periods
 - [DHL: What does my international shipment status mean?](https://www.dhl.de/en/privatkunden/hilfe-kundenservice/themen/international/sendungsverfolgung/was-bedeutet-mein-sendungsstatus.html) – customs clearance, don't contact German Customs
-- [DHL: Help with problems in shipment tracking](https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/probleme-loesungen.html) – number length, where to find it, invalid numbers, Päckchen untracked
+- [DHL: Help with problems in shipment tracking](https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/probleme-loesungen.html) – number length, where to find it, invalid numbers, Päckchen before 2027 untracked
 - [DHL: Hilfe bei Problemen in der Sendungsverfolgung](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/sendungsverfolgung/probleme-loesungen.html) – tracking problems and their solutions, in German
 - [DHL: General questions about international parcels](https://www.dhl.de/en/privatkunden/hilfe-kundenservice/themen/international/probleme-loesungen.html) – Päckchen International untracked
 - [DHL: Parcel was not delivered](https://www.dhl.de/en/privatkunden/hilfe-kundenservice/empfangen/zustellung/paket-nicht-geliefert.html) – delivery time, 5 working days

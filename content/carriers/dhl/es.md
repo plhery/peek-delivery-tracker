@@ -3,7 +3,7 @@ title: DHL Paket seguimiento: estados y envíos a España
 description: Seguimiento DHL Paket desde Alemania a España: números JJD y 00340434, estados en alemán/inglés, entrega con Correos o CTT Express, plazos y +49 228 4333112.
 slug: dhl-paket-seguimiento
 published: 2026-10-22
-updated: 2026-12-26
+updated: 2027-01-02
 ---
 
 DHL Paket es el servicio de paquetería de Deutsche Post y DHL en Alemania. Esta guía sirve tanto si recibes un paquete en Alemania (Filiale o Packstation) como si esperas en España un envío **DHL Paket International** (orientativamente 3–4 días laborables a la península, entregado por Correos, DHL eCommerce Iberia o CTT Express). Pega tu *Sendungsnummer* (10 a 39 caracteres) arriba o consúltalo en dhl.de o en la app Post & DHL.
@@ -21,7 +21,7 @@ Las formas más habituales (ejemplos inventados):
 | `C` o `L`, otra letra, 9 cifras y `DE` | `CA000000005DE` | Número postal internacional, de un envío al extranjero. |
 | 12 cifras | `123456789016` | Un Identcode. Otras empresas, como [MRW](carrier:mrw), también usan números de 12 cifras. |
 
-Un número nuevo puede tardar hasta 24 horas en dar resultados. Si DHL dice que no es válido, revisa que no falte ni sobre ninguna cifra. Si está bien escrito, puede ser un Päckchen (no tiene seguimiento), una carta, un envío Express o el de otra empresa. Un número de 10 cifras puede ser de [DHL Express](carrier:dhl-express) o de [DHL eCommerce Iberia](carrier:dhl-ecommerce-es), entre otras. Dos letras, nueve cifras y `ES` es de [Correos](carrier:correos-spain).
+Un número nuevo puede tardar hasta 24 horas en dar resultados. Si DHL dice que no es válido, revisa que no falte ni sobre ninguna cifra. Si está bien escrito, puede ser un Päckchen International o un Päckchen enviado antes de 2027 (ninguno tiene seguimiento), una carta, un envío Express o el de otra empresa. Un número de 10 cifras puede ser de [DHL Express](carrier:dhl-express) o de [DHL eCommerce Iberia](carrier:dhl-ecommerce-es), entre otras. Dos letras, nueve cifras y `ES` es de [Correos](carrier:correos-spain).
 
 ## Estados de DHL Paket: qué significa cada uno
 
@@ -110,7 +110,7 @@ Si lo reparte Correos en España, dispones de 15 días en oficina con tu DNI. En
 
 ### ¿Se puede seguir un DHL Päckchen o cambiar la dirección de un DHL Paket?
 
-No: ni DHL Päckchen ni DHL Päckchen International tienen seguimiento, y en DHL Paket la dirección no se puede cambiar una vez enviado (en Alemania sí puedes aplazar el día hasta 6 días laborables o elegir Ablageort/Nachbar antes del reparto).
+Seguirlo, sí, dentro de Alemania: los DHL Päckchen enviados [desde el 1 de enero de 2027](https://www.deutschepost.de/de/a/aenderungen2027.html) incluyen seguimiento; los anteriores y DHL Päckchen International, no. En DHL Paket la dirección no se puede cambiar una vez enviado (en Alemania sí puedes aplazar el día hasta 6 días laborables o elegir Ablageort/Nachbar antes del reparto).
 
 ### ¿Cuál es el teléfono de DHL Paket y de Correos si hay un problema?
 

@@ -3,7 +3,7 @@ title: Tracciamento Česká pošta (Poste Ceche) e Balíkovna
 description: Traccia un pacco Česká pošta o Balíkovna: formato del numero, stati spiegati in italiano, consegna mancata, tempi di ritiro, dogana e contatti.
 slug: tracciamento-ceska-posta
 published: 2026-11-22
-updated: 2026-12-26
+updated: 2027-01-02
 ---
 
 Česká pošta sono le poste nazionali della Repubblica Ceca, e Balíkovna è il loro marchio per i pacchi. Puoi tracciare una spedizione nella pagina in inglese [Track & Trace](https://www.postaonline.cz/en/trackandtrace) di Česká pošta, nell’app Pošta Online oppure incollando il numero nel riquadro in alto. Il codice è sull’etichetta di spedizione, nell’SMS o nell’email di Česká pošta, o sull’avviso in cassetta.
@@ -55,7 +55,7 @@ Track & Trace è disponibile in ceco e in inglese. Qui trovi le diciture inglesi
 
 ## Pacco Česká pošta fermo, in ritardo, smarrito o danneggiato
 
-Se il tracciamento non avanza, consulta [tracciamento che non si aggiorna](guide:tracking-not-updating). I pacchi provenienti da fuori UE possono richiedere sdoganamento: Česká pošta può chiederti via email, SMS o lettera di compilare il modulo su postaonline.cz/celni-rizeni, incassando dazi e diritti alla consegna. Maggiori dettagli in [pacchi fermi in dogana](guide:customs).
+Se il tracciamento non avanza, consulta [tracciamento che non si aggiorna](guide:tracking-not-updating). I pacchi provenienti da fuori UE possono richiedere sdoganamento: Česká pošta può chiederti via email, SMS o lettera di compilare il modulo su postaonline.cz/celni-rizeni, incassando dazi e diritti alla consegna. Per sdoganare un pacco privato con il tuo modulo chiede 350 CZK. Maggiori dettagli in [pacchi fermi in dogana](guide:customs).
 
 Per smarrimento o ritardo reclama il mittente (un anno dall’invio in Repubblica Ceca, sei mesi per l’estero): rivolgiti quindi al negozio. Come destinatario, segnala danni o contenuto mancante in qualsiasi ufficio entro due giorni lavorativi dalla ricezione, presentando imballo o prove (Česká pošta indica che per l’estero i termini possono essere più brevi). Se il danno è visibile alla consegna, chiedi il deposito in ufficio per reclamare lì oppure rifiuta il pacco: accettandolo perdi il diritto di reclamo. Se un reclamo non viene accolto o gestito entro 30 giorni, puoi rivolgerti all’Autorità ceca per le telecomunicazioni (ČTÚ).
 

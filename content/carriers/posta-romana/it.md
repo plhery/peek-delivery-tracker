@@ -3,7 +3,7 @@ title: Tracking Poșta Română: codici RO, stati e dogana
 description: Traccia una spedizione Poșta Română: formato RO, stati in rumeno spiegati, pacchi dall'estero, dazi e tasse doganali, reclami e contatti.
 slug: tracking-posta-romana
 published: 2026-11-23
-updated: 2026-12-26
+updated: 2027-01-02
 ---
 
 Poșta Română (Compania Națională Poșta Română, CNPR) fornisce il servizio postale universale in Romania e consegna in ogni città e villaggio del paese. Traccia una spedizione sulla sua pagina [Track & Trace](https://www.posta-romana.ro/track-trace.html) o incolla il codice nel riquadro in alto. Ogni operatore postale fornisce informazioni solo per la propria parte di viaggio, quindi il tracker di Poșta Română copre solo la Romania: un pacco da un negozio estero compare prima sul sito delle poste mittenti e su quello di Poșta Română appena entra in Romania. Non trovi il codice? Vedi [come trovare il codice di tracciamento](guide:find-tracking-number).
@@ -45,7 +45,7 @@ Peek classifica queste righe nei propri stati, come «In transito» o «Pronto p
 
 **Dogana sui pacchi da fuori UE.** La Romania fa parte dell'UE, quindi un pacco proveniente da Cina, Regno Unito o Stati Uniti passa la dogana e ogni invio con merci richiede una dichiarazione doganale elettronica, regali inclusi. Poșta Română dichiara per te gli acquisti online fino a 150 € come rappresentante e riscuote l'IVA ordinaria del 21%, salvo pagamento già avvenuto tramite IOSS e confermato dai dati trasmessi col pacco. Dal 1° luglio 2026 i beni acquistati online fuori UE in ordini fino a 150 € prevedono un dazio doganale UE di 3 € per articolo, come riportato anche dalla pagina doganale di Poșta Română. Dal 1° novembre 2026 si aggiunge una tariffa di gestione dell'Unione di 2 € per articolo, indipendentemente dal valore. Un articolo raggruppa i beni di un pacco con stessa classificazione tariffaria, descrizione e, se richiesta, origine.
 
-Poșta Română applica un diritto di presentazione in dogana per questi pacchi di basso valore, inclusi regali e pacchi IOSS. Se la dogana seleziona il pacco per un controllo del rischio, ricevi un avviso che richiede documenti e si applica invece una commissione di intermediazione doganale più alta per pacco. Per le formalità doganali serve un codice EORI, anche da privato per un regalo soggetto a sdoganamento. Le imposte di importazione si pagano in contanti, oppure con carta negli uffici postali con assistenza doganale dotati di POS. Altro in [pacchi fermi in dogana](guide:customs).
+Poșta Română applica un diritto di presentazione in dogana di 20 lei per questi pacchi di basso valore, inclusi regali e pacchi IOSS. Se la dogana seleziona il pacco per un controllo del rischio, ricevi un avviso che richiede documenti e si applica invece una commissione di intermediazione doganale più alta per pacco. Per le formalità doganali serve un codice EORI, anche da privato per un regalo soggetto a sdoganamento. Le imposte di importazione si pagano in contanti, oppure con carta negli uffici postali con assistenza doganale dotati di POS. Altro in [pacchi fermi in dogana](guide:customs).
 
 **Ritardi e resi in dogana.** Poșta Română lavora questi pacchi a Bucarest usando i dati elettronici trasmessi in anticipo dalle poste mittenti. Dati mancanti o incompleti causano ritardi; in loro assenza o senza moduli doganali CN22/CN23 corretti, il pacco torna al mittente. Hai ordinato su [AliExpress](guide:aliexpress-orders), [Temu](guide:temu-orders) o [Shein](guide:shein-orders)? Vedi [tracking dalla Cina](guide:tracking-from-china).
 

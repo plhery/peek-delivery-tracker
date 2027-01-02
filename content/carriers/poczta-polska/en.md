@@ -3,7 +3,7 @@ title: Poczta Polska tracking: numbers, statuses and pickups
 description: Track Poczta Polska (Poland Post) and Pocztex parcels in English on eMonitoring: PX and PL numbers, statuses, 7- or 14-day pickups, lockers, customs and phone.
 slug: poczta-polska-tracking
 published: 2026-10-11
-updated: 2026-12-26
+updated: 2027-01-02
 ---
 
 Poczta Polska (Poland Post) is Poland's state-owned postal operator, and Pocztex is its courier service. Track a parcel, Pocztex shipment or registered letter in English on Poczta Polska's eMonitoring page ([emonitoring.poczta-polska.pl/?lang=en](https://emonitoring.poczta-polska.pl/?lang=en)), or paste your `PX`, 18- to 20-digit or `PL` number in the box above. The tracking number appears on the sender's posting confirmation, the shop's dispatch email and Poczta Polska's SMS or notice messages.
@@ -103,7 +103,7 @@ Paste the number in the box at the top of this page: [Peek](/) shows the status 
 - [Poczta Polska: eMonitoring](https://emonitoring.poczta-polska.pl/) – Polish version, status wordings
 - [Pocztex: Śledzenie przesyłek](https://www.pocztex.pl/sledzenie-przesylek/) – Pocztex tracking
 - [Poczta Polska: Regulamin usługi Pocztex](https://www.poczta-polska.pl/wp-content/uploads/2026/11/Regulamin-swiadczenia-uslugi-Pocztex-w-obrocie-krajowym-dla-klienta-detalicznego-obowiazuje-od-16.11.2026-r.pdf) – delivery, notices, points, lockers, deadlines, complaints, guarantee
-- [Poczta Polska: Regulamin usług powszechnych](https://www.poczta-polska.pl/wp-content/uploads/2026/12/Regulamin-swiadczenia-uslug-powszechnych-tekst-jednolity-01.08-31.12.2026.pdf) – awizo, holding (14 days), hidden damage (7 days), 12-month domestic and 6-month international complaints, 30-day loss
+- [Poczta Polska: Regulamin usług powszechnych](https://www.poczta-polska.pl/wp-content/uploads/2026/12/Regulamin-swiadczenia-uslug-powszechnych-obowiazuje-od-01.01.2027r.pdf) – awizo, holding (14 days), hidden damage (7 days), 12-month domestic and 6-month international complaints, 30-day loss
 - [Poczta Polska: Lista zdarzeń / Events list](https://www.poczta-polska.pl/wp-content/uploads/2025/02/PPSA_events_lists.pdf) – event names, names may change
 - [Poczta Polska: Pocztex PUNKT and AUTOMAT FAQ](https://odbiorwpunkcie.poczta-polska.pl/en/faq/) – partner shops, lockers, no redirect, Contact Center
 - [Pocztex: FAQ](https://www.pocztex.pl/en/faq-en/) – notifications, pickup points, damage report

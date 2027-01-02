@@ -4,7 +4,7 @@ description: Wo die Sendungsnummer steht – in der Versandmail, auf der Quittun
 slug: sendungsnummer-finden-paket-ohne-nummer
 picture: Eine Versandmail, in der die Sendungsnummer RR000000005CH gelb markiert ist, daneben ein Etikett mit Strichcode, und Pip lächelt.
 published: 2026-10-09
-updated: 2026-11-07
+updated: 2027-01-02
 ---
 
 Deine Sendungsnummer steht meist in der Versandmail oder SMS des Shops. Sonst findest du sie in deiner Bestellung auf der Website oder in der App des Shops, meist nur einen Klick von der Bestellnummer entfernt. Hast du das Paket selbst verschickt, steht sie auf der Quittung, die du bei der Abgabe bekommen hast. Nach deinem Namen oder deiner Adresse sucht kein Paketdienst. Weiterhelfen können dir aber eine Benachrichtigungskarte, das kostenlose Kundenkonto mancher Paketdienste oder der Absender.
@@ -60,7 +60,7 @@ Die Nummer hat der Absender. Lass dir von ihm sagen:
 
 - **Welcher Paketdienst das Paket hat.** Auf der Seite des falschen Paketdienstes findest du die Nummer nicht.
 - **Die Nummer, genau so, wie sie gedruckt ist.**
-- **Ob die Sendung überhaupt verfolgbar ist.** Für DHL Päckchen ist eine Sendungsverfolgung „grundsätzlich nicht möglich“, außer bei DHL Päckchen International mit dem Service „Versicherung“. Bei Briefen der Deutschen Post nennt DHL nur Einschreiben, Nachnahme, PRIO, Wert National und Briefmarken mit Matrixcode als verfolgbar. Bei der Schweizerischen Post lassen sich Briefe etwa als Einschreiben, A-Post Plus oder mit Letter ID verfolgen.
+- **Ob die Sendung überhaupt verfolgbar ist.** DHL Päckchen innerhalb Deutschlands enthalten [seit dem 1. Januar 2027](https://www.deutschepost.de/de/a/aenderungen2027.html) eine Sendungsverfolgung, DHL Päckchen International nur mit dem Service „Versicherung“. Bei Briefen der Deutschen Post nennt DHL nur Einschreiben, Nachnahme, PRIO, Wert National und Briefmarken mit Matrixcode als verfolgbar. Bei der Schweizerischen Post lassen sich Briefe etwa als Einschreiben, A-Post Plus oder mit Letter ID verfolgen.
 
 Auf einem Marktplatz gekauft? Dann frag über die Plattform. Bei Amazon klärst du ein Lieferproblem zuerst mit dem Verkaufspartner. Gelingt das nicht, kannst du dich direkt an Amazon wenden und eine Rückerstattung beantragen. Bei eBay wählst du **Verkäufer kontaktieren** und bittest ihn, die Sendungsnummer hochzuladen. Und bei Vinted gibt es eine Sendungsverfolgung nur für Artikel, die über den „Kaufen“-Button gekauft und nach den Anweisungen in der App verschickt wurden; Hilfe bekommst du, wenn du auf der Startseite des Hilfe-Centers die Bestellung auswählst.
 
@@ -105,7 +105,7 @@ Hast du das Paket selbst verschickt? Dann steht die Nummer auf dem Beleg, den du
 
 ### Kann ich ein selbst verschicktes Paket ohne Nummer verfolgen?
 
-Nein. Bei DHL kann ohne Nummer auch der Kundenservice nichts nachsehen, und die Schweizerische Post forscht nur nach Sendungen mit Barcode. Hast du aber einen Versand mit Sendungsverfolgung bezahlt, steht die Nummer auf deinem Beleg oder Etikett (Tabelle oben). Ein DHL Päckchen innerhalb Deutschlands hat keine: „Päckchen haben keine Sendungsverfolgung“, schreibt DHL.
+Nein. Bei DHL kann ohne Nummer auch der Kundenservice nichts nachsehen, und die Schweizerische Post forscht nur nach Sendungen mit Barcode. Hast du aber einen Versand mit Sendungsverfolgung bezahlt, steht die Nummer auf deinem Beleg oder Etikett (Tabelle oben). Ein DHL Päckchen innerhalb Deutschlands hat nur eine Nummer, wenn es seit dem 1. Januar 2027 verschickt wurde.
 
 ## Ist die Bestellnummer die Sendungsnummer?
 

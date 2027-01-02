@@ -3,7 +3,7 @@ title: DHL Paket śledzenie przesyłki: numer, statusy i odbiór
 description: Śledzenie DHL Paket: jak wygląda numer, co znaczą statusy, Packstation i Filiale w Niemczech oraz kto w Polsce doręcza paczki wysłane z Niemiec.
 slug: dhl-paket-sledzenie-przesylki
 published: 2026-10-22
-updated: 2026-12-26
+updated: 2027-01-02
 ---
 
 DHL Paket to niemiecka usługa paczkowa DHL Group, działająca pod markami Deutsche Post i DHL. Paczkę śledzisz po numerze na dhl.de (po niemiecku lub po angielsku), w aplikacji Post & DHL albo wklejając numer w pole powyżej. Numer dostajesz od nadawcy: sklepy podają go zwykle w e-mailu o wysyłce. Ta strona przyda ci się, gdy mieszkasz w Niemczech, i wtedy, gdy czekasz w Polsce na paczkę nadaną w Niemczech.
@@ -21,7 +21,7 @@ Najczęstsze formy (cyfry wymyślone):
 | `CA000000005DE` | Numer pocztowy: `C` lub `L`, druga litera, dziewięć cyfr i `DE`. |
 | `123456789016` | 12-cyfrowy Identcode. |
 
-Nowy numer może pojawić się w śledzeniu dopiero po 24 godzinach. Jeśli DHL uznaje go za błędny, sprawdź najpierw, czy nie ma literówki. Jeśli nie ma, może to być Päckchen (bez śledzenia), list, przesyłka ekspresowa albo paczka innego przewoźnika. Numer 10-cyfrowy należy zwykle do [DHL Express](carrier:dhl-express).
+Nowy numer może pojawić się w śledzeniu dopiero po 24 godzinach. Jeśli DHL uznaje go za błędny, sprawdź najpierw, czy nie ma literówki. Jeśli nie ma, może to być Päckchen International albo Päckchen nadany przed 2027 rokiem (oba bez śledzenia), list, przesyłka ekspresowa albo paczka innego przewoźnika. Numer 10-cyfrowy należy zwykle do [DHL Express](carrier:dhl-express).
 
 ## Statusy DHL Paket: co oznaczają
 
@@ -110,7 +110,7 @@ Czasem tak. Mój DHL podaje, że paczkę nadaną za granicą da się tam śledzi
 
 ### Czy da się śledzić DHL Päckchen?
 
-Nie. DHL Päckchen i Päckchen International nie mają śledzenia, tylko paczki (Pakete).
+W obrębie Niemiec tak: DHL Päckchen nadane [od 1 stycznia 2027 r.](https://www.deutschepost.de/de/a/aenderungen2027.html) mają śledzenie. Nadane wcześniej oraz Päckchen International go nie mają.
 
 :::sources
 - [DHL: Was bedeutet mein Sendungsstatus?](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/sendungsverfolgung/was-bedeutet-mein-sendungsstatus.html) – statusy, 24 godziny, powtarzające się wpisy, terminy odbioru
@@ -119,7 +119,7 @@ Nie. DHL Päckchen i Päckchen International nie mają śledzenia, tylko paczki 
 - [DHL: Lösungen zu Problemen mit meinem internationalen Paket](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/themen/international/probleme-loesungen.html) – zdarzenia partnera, Frankfurt, poszukiwanie do 8 tygodni, brak zawartości za granicą, Päckchen International
 - [DHL: Paket nach Polen versenden](https://www.dhl.de/de/privatkunden/pakete-versenden/weltweit-versenden/land/polen.html) – DHL Express Polska, jedna próba, poniedziałek–piątek, 2–3 dni
 - [DHL: DHL Paket International – Informationen zu Destinationen & Zielgebieten](https://www.dhl.de/dam/jcr:75e9d96c-e4f1-4282-9b80-a4ee7f334fcf/dhl-paket-international-infoblatt-destinationen-de-092026.pdf) – DHL eCommerce Polen, śledzenie na dhl.de
-- [DHL: Help with problems in shipment tracking](https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/probleme-loesungen.html) – długość numeru, błędne numery, Päckchen bez śledzenia
+- [DHL: Help with problems in shipment tracking](https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/probleme-loesungen.html) – długość numeru, błędne numery, Päckchen sprzed 2027 roku bez śledzenia
 - [DHL: Hilfe bei Problemen mit der Zustellung](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/empfangen/zustellung/paket-nicht-geliefert.html) – 1–2 dni, 5 dni roboczych, Nachforschung, bez zmiany adresu
 - [DHL: Sendung ist da, aber es gibt ein Problem](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/empfangen/zustellung/paket-geliefert.html) – doręczona, a jej nie ma, sąsiad po dwóch dniach, Rücksendung eingeleitet, szkoda w 7 dni
 - [DHL: Hilfe zur Lieferung an eine Filiale](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/empfangen/filiale-direkt.html) – 7 dni roboczych, przypomnienie, dokument, pełnomocnictwo, ponowne doręczenie

@@ -3,7 +3,7 @@ title: Suivi Česká pošta (Poste tchèque) : numéros et statuts
 description: Suis un colis Česká pošta ou Balíkovna : format du numéro, statuts anglais traduits en français, livraison manquée, délais de retrait et contacts.
 slug: suivi-ceska-posta
 published: 2026-11-22
-updated: 2026-12-26
+updated: 2027-01-02
 ---
 
 Česká pošta (la Poste tchèque) est l’opérateur postal national de Tchéquie, et Balíkovna est sa marque dédiée aux colis. Tu peux suivre un envoi sur la page [Track & Trace](https://www.postaonline.cz/en/trackandtrace) de Česká pošta en anglais, dans l’application Pošta Online ou en collant le numéro dans le champ ci-dessus. Le numéro figure sur l’étiquette, dans le SMS ou l’e-mail de Česká pošta, ou sur l’avis déposé dans ta boîte aux lettres.
@@ -55,7 +55,7 @@ Les mentions `SMS alert for the addressee - consignment delivery date.` (et son 
 
 ## Colis Česká pošta bloqué, en retard, perdu ou endommagé
 
-Si le suivi reste figé, consulte [suivi qui ne se met plus à jour](guide:tracking-not-updating). Les colis venant de hors UE peuvent passer en douane : Česká pošta peut t’inviter par e-mail, SMS ou courrier à remplir son formulaire en ligne sur postaonline.cz/celni-rizeni, et encaisse les droits et frais éventuels à la livraison. Plus d’informations dans [colis bloqué en douane](guide:customs).
+Si le suivi reste figé, consulte [suivi qui ne se met plus à jour](guide:tracking-not-updating). Les colis venant de hors UE peuvent passer en douane : Česká pošta peut t’inviter par e-mail, SMS ou courrier à remplir son formulaire en ligne sur postaonline.cz/celni-rizeni, et encaisse les droits et frais éventuels à la livraison. Pour dédouaner un colis de particulier avec ton formulaire, elle facture 350 CZK. Plus d’informations dans [colis bloqué en douane](guide:customs).
 
 Pour un colis perdu ou en retard, c’est l’expéditeur qui dépose réclamation (un an à compter du dépôt en Tchéquie, six mois pour un envoi international) : contacte donc d’abord le vendeur. En tant que destinataire, signale un dommage ou un contenu manquant dans n’importe quel bureau de poste dans les deux jours ouvrés suivant la réception, avec l’emballage ou des preuves (Česká pošta précise que les délais internationaux peuvent être plus courts). Si le dommage est visible à la remise, tu peux demander sa mise en instance au bureau pour y réclamer, ou refuser le colis : en l’acceptant, tu perds ce recours. Si une réclamation n’est pas acceptée ou traitée sous 30 jours, tu peux saisir l’Autorité tchèque des télécommunications (ČTÚ).
 

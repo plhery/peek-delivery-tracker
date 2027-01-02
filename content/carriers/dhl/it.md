@@ -3,7 +3,7 @@ title: DHL Paket tracking: numero, stati e consegna in Italia
 description: Tracking DHL Paket dalla Germania all'Italia: formato del numero, significato degli stati, chi consegna tra Poste Italiane e DHL Express, tempi e contatti.
 slug: dhl-paket-tracking
 published: 2026-10-22
-updated: 2026-12-26
+updated: 2027-01-02
 ---
 
 DHL Paket è il servizio pacchi tedesco di DHL Group, con i marchi Deutsche Post e DHL. Incolla il numero di spedizione nel box qui sopra, cercalo su dhl.de (in tedesco o in inglese) o apri l'app Post & DHL: il numero te lo dà il mittente, di solito nell'e-mail di spedizione. Qui trovi cosa vogliono dire gli stati, chi consegna in Italia un pacco dalla Germania e come funziona il ritiro in Germania.
@@ -21,7 +21,7 @@ Le forme che incontri più spesso (cifre inventate):
 | `CA000000005DE` | Un numero postale: `C` o `L`, un'altra lettera, nove cifre e `DE`. |
 | `123456789016` | Un Identcode di 12 cifre. |
 
-Un numero nuovo può metterci fino a 24 ore a comparire nel tracking. Se DHL lo dà come non valido, controlla prima di non aver sbagliato a scriverlo. Altrimenti può essere un Päckchen (senza tracking), una lettera, una spedizione espresso o il pacco di un altro corriere. Un numero di 10 cifre di solito è di [DHL Express](carrier:dhl-express).
+Un numero nuovo può metterci fino a 24 ore a comparire nel tracking. Se DHL lo dà come non valido, controlla prima di non aver sbagliato a scriverlo. Altrimenti può essere un Päckchen International o un Päckchen spedito prima del 2027 (entrambi senza tracking), una lettera, una spedizione espresso o il pacco di un altro corriere. Un numero di 10 cifre di solito è di [DHL Express](carrier:dhl-express).
 
 ## Stati del tracking DHL Paket: cosa vogliono dire
 
@@ -114,7 +114,7 @@ No: Germania e Italia fanno parte dell'Unione europea e per Poste Italiane gli o
 
 ### Si può tracciare un DHL Päckchen?
 
-No. DHL Päckchen e Päckchen International non includono il tracking: il tracciamento è previsto solo per i pacchi (Pakete).
+All'interno della Germania sì: i DHL Päckchen spediti [dal 1° gennaio 2027](https://www.deutschepost.de/de/a/aenderungen2027.html) includono il tracking. Quelli spediti prima e i Päckchen International no.
 
 :::sources
 - [DHL: Was bedeutet mein Sendungsstatus?](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/sendungsverfolgung/was-bedeutet-mein-sendungsstatus.html) – significato degli stati, 24 ore, righe ripetute, giacenze
@@ -123,7 +123,7 @@ No. DHL Päckchen e Päckchen International non includono il tracking: il tracci
 - [DHL: Lösungen zu Problemen mit meinem internationalen Paket](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/themen/international/probleme-loesungen.html) – eventi del partner, tracking sul sito del partner, stato fermo a Francoforte, ricerca fino a 8 settimane, contenuto mancante all'estero, Päckchen International
 - [DHL: Paket nach Italien versenden](https://www.dhl.de/de/privatkunden/pakete-versenden/weltweit-versenden/land/italien.html) – SDA, un tentativo, ritiro, giorni di consegna, 2-4 giorni lavorativi
 - [DHL: DHL Paket International – Informationen zu Destinationen & Zielgebieten](https://www.dhl.de/dam/jcr:75e9d96c-e4f1-4282-9b80-a4ee7f334fcf/dhl-paket-international-infoblatt-destinationen-de-092026.pdf) – SDA (Poste Italiane) / DHL Express Italien per CAP, documenti doganali per 22061 e 23041, tracking su dhl.de
-- [DHL: Help with problems in shipment tracking](https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/probleme-loesungen.html) – lunghezza del numero, numeri non validi, Päckchen senza tracking
+- [DHL: Help with problems in shipment tracking](https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/probleme-loesungen.html) – lunghezza del numero, numeri non validi, Päckchen senza tracking prima del 2027
 - [DHL: Hilfe bei Problemen mit der Zustellung](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/empfangen/zustellung/paket-nicht-geliefert.html) – 1-2 giorni lavorativi, 5 giorni lavorativi, Nachforschung, indirizzo non modificabile
 - [DHL: Sendung ist da, aber es gibt ein Problem](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/empfangen/zustellung/paket-geliefert.html) – consegnato ma non ricevuto, vicino dopo due giorni, Rücksendung eingeleitet, danni entro 7 giorni
 - [DHL: Hilfe zur Lieferung an eine Filiale](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/empfangen/filiale-direkt.html) – 7 giorni lavorativi, promemoria, documento, delega, seconda consegna

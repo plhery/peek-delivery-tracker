@@ -3,7 +3,7 @@ title: DHL Paket rastreio: estados e envios para Portugal
 description: Rastreio DHL Paket: como é o número, o que querem dizer os estados em alemão e inglês, Packstation e Filiale na Alemanha, e quem entrega em Portugal.
 slug: dhl-paket-rastreio
 published: 2026-10-22
-updated: 2026-12-26
+updated: 2027-01-02
 ---
 
 A DHL Paket é o serviço de encomendas da DHL na Alemanha, o das encomendas da Deutsche Post e da DHL. Esta página serve-te se vives na Alemanha e também se estás em Portugal à espera de uma encomenda enviada de lá com DHL Paket International. Nos dois casos segues a encomenda com o número no dhl.de (em alemão ou inglês), na app Post & DHL ou colando-o na caixa acima. O número vem de quem envia: as lojas costumam pô-lo no email de confirmação do envio.
@@ -21,7 +21,7 @@ As formas mais comuns (exemplos inventados):
 | `C` ou `L`, outra letra, 9 algarismos e `DE` | `CA000000005DE` | Número postal internacional, de um envio para o estrangeiro. |
 | 12 algarismos | `123456789016` | Um Identcode. Outras transportadoras, como a [MRW](carrier:mrw), também usam números de 12 algarismos. |
 
-Um número novo pode levar até 24 horas a dar resultados. Se a DHL disser que não é válido, confirma se não falta nem sobra nenhum algarismo. Se estiver bem escrito, pode ser um Päckchen (sem rastreio), uma carta, um envio Express ou de outra transportadora. Um número de 10 algarismos pode ser da [DHL Express](carrier:dhl-express) ou da [DHL eCommerce Iberia](carrier:dhl-ecommerce-es), entre outras. Duas letras, nove algarismos e `PT` é um código dos [CTT](carrier:ctt).
+Um número novo pode levar até 24 horas a dar resultados. Se a DHL disser que não é válido, confirma se não falta nem sobra nenhum algarismo. Se estiver bem escrito, pode ser um Päckchen International ou um Päckchen enviado antes de 2027 (ambos sem rastreio), uma carta, um envio Express ou de outra transportadora. Um número de 10 algarismos pode ser da [DHL Express](carrier:dhl-express) ou da [DHL eCommerce Iberia](carrier:dhl-ecommerce-es), entre outras. Duas letras, nove algarismos e `PT` é um código dos [CTT](carrier:ctt).
 
 ## Estados DHL Paket: o que quer dizer cada um
 
@@ -107,7 +107,7 @@ Depende: a DHL nomeia o CTT Expresso e, no continente, também a DHL Parcel Port
 
 ### Posso seguir uma DHL Päckchen?
 
-Não. Nem a DHL Päckchen nem a DHL Päckchen International têm rastreio; só as encomendas (Pakete).
+Dentro da Alemanha, sim: as DHL Päckchen enviadas [desde 1 de janeiro de 2027](https://www.deutschepost.de/de/a/aenderungen2027.html) incluem rastreio. As enviadas antes e a DHL Päckchen International não têm.
 
 :::sources
 - [DHL: What does my shipment status mean?](https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/was-bedeutet-mein-sendungsstatus.html) – estados em inglês, centro de destino, distribuição, Filiale 7 dias úteis, documento, procuração

@@ -3,7 +3,7 @@ title: Śledzenie Royal Mail: numer GB, statusy, cło i doręczenie
 description: Śledzenie paczki Royal Mail z Wielkiej Brytanii do Polski: numery GB, tłumaczenie statusów, doręczenie Pocztą Polską, VAT 23%, cło 3 € i opłata 2 €.
 slug: sledzenie-royal-mail
 published: 2026-11-17
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 Royal Mail to brytyjski narodowy operator pocztowy, którego wyszukiwarka *Track your item* na `royalmail.com` śledzi również przesyłki Parcelforce Worldwide — a w Polsce paczki z końcówką `…GB` przejmuje [Poczta Polska](carrier:poczta-polska). Wklej numer śledzenia z brytyjskiego sklepu w polu powyżej lub wpisz go na `royalmail.com`. Ta strona tłumaczy angielskie statusy i wyjaśnia należności celno-podatkowe.
@@ -129,7 +129,7 @@ Nie klikaj linków w niespodziewanych SMS-ach: Poczta Polska ostrzega, że Poczt
 - [Your Europe: Wysyłka i dostawa](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_pl.htm) – 30-dniowy termin dostawy i naliczanie cła 3 € za rodzaj produktu
 - [Poczta Polska: Zmiany w opłatach dla przesyłek spoza UE od 1 lipca 2026 r.](https://www.poczta-polska.pl/news/zmiany-w-oplatach-dla-przesylek-spoza-unii-europejskiej-od-1-lipca-2026-r/) – cło 3 € za rodzaj produktu do 150 €, VAT, opłata pocztowa przy doręczeniu lub w placówce oraz limit 45 € dla prezentów
 - [Poczta Polska: Tak działa nowa opłata za przesyłki spoza UE](https://media.poczta-polska.pl/releases/nowe-przepisy-unii-europejskiej-tak-dziala-nowa-oplata-za-przesylki-spoza-ue) – unijna opłata manipulacyjna 2 € za rodzaj produktu od 1 listopada 2026 r. bez względu na wartość paczki
-- [Poczta Polska: Regulamin świadczenia usług powszechnych (od 01.08.2026 r.)](https://www.poczta-polska.pl/wp-content/uploads/2026/12/Regulamin-swiadczenia-uslug-powszechnych-tekst-jednolity-01.08-31.12.2026.pdf) – powtórne zawiadomienie po 7 dniach, zwrot po 14 dniach i odpłatne przedłużenie przechowywania
+- [Poczta Polska: Regulamin świadczenia usług powszechnych (od 01.01.2027 r.)](https://www.poczta-polska.pl/wp-content/uploads/2026/12/Regulamin-swiadczenia-uslug-powszechnych-obowiazuje-od-01.01.2027r.pdf) – powtórne zawiadomienie po 7 dniach, zwrot po 14 dniach i odpłatne przedłużenie przechowywania
 - [Poczta Polska: Uwaga na fałszywe wiadomości Pocztex](https://www.poczta-polska.pl/news/uwaga-na-falszywe-wiadomosci-pocztex-grozna-kampania-phishingowa/) – oficjalny adres śledzenia, brak linków płatniczych w SMS-ach, zgłaszanie na 8080 i incydent.cert.pl oraz numery infolinii
 - [CIK UKE: Reklamacje usług pocztowych](https://cik.uke.gov.pl/uslugi-pocztowe/dochodzenie-roszczen/reklamacje/) – 6 miesięcy na reklamację zagranicznej usługi powszechnej, 3 miesiące na odpowiedź i 14 dni na odwołanie
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – rozpoznawane formaty, statusy Royal Mail, sprawdzanie co godzinę i przekazywanie śledzenia do Poczty Polskiej w Peek

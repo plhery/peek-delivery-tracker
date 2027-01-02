@@ -299,11 +299,13 @@ are virtual names, never real URLs.
   its page says so (`phone-digits-refused-shown`, once per page) and as others are given
   (`phone-digits-refused-given`, by outcome); on the web, so do the digits a carrier shows more with, on the page of a
   parcel that has none (`phone-digits-more-shown`, `phone-digits-more-given`). Sharing a parcel from an account counts under the
-  same names. On the web, a browser's alerts that fail to turn on say why in one word
-  (`reason`): the permission refused (`blocked`) or left unanswered (`dismissed`), no push
-  in this browser (`unsupported`), a service worker not ready in time (`worker`), a
-  subscription the push service refused (`subscription`), no answer from Peek (`offline`),
-  Peek refusing (`refused`) or failing (`server`), or `other`.
+  same names. On the web, a browser's alerts that fail to turn on, for a parcel link
+  (`parcel-link-alerts`) or an account (`notifications-enable`), say why in one word
+  (`reason`): the permission refused (`blocked`) or left unanswered (`dismissed`), Edge's question
+  kept behind its bell (`silent`), no push in this browser (`unsupported`), a service worker not
+  ready in time (`worker`), a subscription the push service refused (`subscription`), a sign-in that
+  ended meanwhile (`signed-out`), no answer from Peek (`offline`), Peek refusing (`refused`) or
+  failing (`server`), or `other`.
 - **Safari from an app's browser**: where notifications need the Home Screen but an app's
   own browser has no way to it, a tap on "Open in Safari" (`started`, then `error` if the
   page is still in sight a moment later) and copying the link for Safari.
@@ -506,7 +508,7 @@ sees the IP, user agent, basic device data and language.
 
 On the web, every event carries the app's language (`locale`) when the page declares one, events in
 the app the Microsoft Store installed their `store`, the
-Android test's and the house number's events the place they come from and the landing's the part they are about (`spot`), a failed `parcel-link-alerts` or
+Android test's and the house number's events the place they come from and the landing's the part they are about (`spot`), a failed `parcel-link-alerts`, `notifications-enable` or
 `door-verification`, `door-verification-again` or `door-verification-shown` its `reason`, a `parcel-link-postcode` or `parcel-link-postcode-shown`
 why the postcode was asked for, and a `code-reload` what made the page reload.
 A page load's first page view also says where the visitor came from, since Umami counts

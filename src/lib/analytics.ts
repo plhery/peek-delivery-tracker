@@ -30,8 +30,8 @@ export type AnalyticsSpot = 'parcel' | 'alerts' | 'home' | 'deliveries' | 'landi
 export type AppFunction = 'list-parcels' | 'get-parcel' | 'open-parcel' | 'add-parcel';
 /** Why an assistant's call failed, sent with `app-function` ([ANALYTICS.md](../../docs/ANALYTICS.md)). */
 export type AppFunctionFailure = 'invalid' | 'not-found' | 'demo' | 'failed';
-/** Why a browser's alerts for a parcel link didn't turn on, as one fixed word ([ANALYTICS.md](../../docs/ANALYTICS.md)). */
-export type AlertsReason = 'blocked' | 'dismissed' | 'silent' | 'unsupported' | 'worker' | 'subscription' | 'offline' | 'refused' | 'server' | 'other';
+/** Why a browser's alerts, a parcel link's or an account's, didn't turn on, as one fixed word ([ANALYTICS.md](../../docs/ANALYTICS.md)). */
+export type AlertsReason = 'blocked' | 'dismissed' | 'silent' | 'unsupported' | 'worker' | 'subscription' | 'signed-out' | 'offline' | 'refused' | 'server' | 'other';
 /** A Turnstile error code's family, its first three digits. */
 type WidgetFamily = '100' | '102' | '103' | '104' | '105' | '106' | '110' | '120' | '200' | '300' | '400' | '600';
 /**

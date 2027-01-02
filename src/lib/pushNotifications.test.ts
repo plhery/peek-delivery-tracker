@@ -4,8 +4,9 @@ import { forgetAllRecents, rememberParcel } from '../peek/recents';
 import { LINK_ID, OTHER_LINK_ID, OWNER_KEY, testView } from '../test/parcelLinks';
 import { deviceAlert, followAlertLanguage } from '../peek/alerts';
 import { ParcelLinkError } from '../peek/linkModel';
-import { stubAlertBrowser, TEST_PUSH_ENDPOINT, TEST_PUSH_KEY } from '../test/alertBrowser';
+import { DESKTOP_EDGE, stubAlertBrowser, TEST_PUSH_ENDPOINT, TEST_PUSH_KEY } from '../test/alertBrowser';
 import { leaveOtherAccounts } from './pushAccounts';
+import { ApiAuthenticationError } from './apiClient';
 import { decodePublicKey } from './pushKey';
 import {
   disablePushNotifications,
@@ -14,10 +15,12 @@ import {
   followPushNotificationLocale,
   getNotificationPreferences,
   inspectPushState,
+  pushFailure,
   releasePushSubscription,
   renewPushSubscription,
   saveNotificationPreferences,
 } from './pushNotifications';
+import { userErrorKey } from './userMessages';
 
 const links = vi.hoisted(() => ({ setParcelAlert: vi.fn() }));
 vi.mock('../peek/links', async (original) => ({
@@ -295,6 +298,54 @@ describe('push subscription lifecycle', () => {
     vi.mocked(fetch).mockResolvedValueOnce(response({ error: 'database offline' }, false));
     await expect(enablePushNotifications('AQID')).rejects.toThrow('database offline');
     expect(subscription.unsubscribe).toHaveBeenCalled();
+  });
+
+  describe('says in one word why it failed, and the reader the same as before', () => {
+    const failure = async (auth?: Parameters<typeof enablePushNotifications>[1]) => {
+      const error: unknown = await enablePushNotifications(TEST_PUSH_KEY, auth).then(() => null, (reason: unknown) => reason);
+      return [pushFailure(error), userErrorKey(error)];
+    };
+
+    it('of the reader’s own no, a question closed and one Edge kept behind its bell', async () => {
+      stubAlertBrowser({ answer: 'denied' });
+      expect(await failure()).toEqual(['blocked', 'notifications.state.blockedBrowser']);
+      stubAlertBrowser({ answer: 'default' });
+      expect((await failure())[0]).toBe('dismissed');
+      stubAlertBrowser({ answer: 'default', userAgent: DESKTOP_EDGE });
+      expect((await failure())[0]).toBe('silent');
+    });
+
+    it('of a browser that installed no worker, or whose push service gave no subscription', async () => {
+      const { install } = stubAlertBrowser({ installing: true });
+      const failed = failure();
+      install('redundant');
+      expect(await failed).toEqual(['worker', null]);
+      const { pushManager } = stubAlertBrowser();
+      pushManager.subscribe.mockRejectedValueOnce(new DOMException('Registration failed - push service error', 'AbortError'));
+      expect(await failure()).toEqual(['subscription', null]);
+      pushManager.subscribe.mockRejectedValueOnce(new DOMException('Registration failed - permission denied', 'NotAllowedError'));
+      expect(await failure()).toEqual(['subscription', 'notifications.state.blockedBrowser']);
+      pushManager.getSubscription.mockRejectedValueOnce(new DOMException('Error retrieving push subscription.', 'AbortError'));
+      expect(await failure()).toEqual(['subscription', null]);
+    });
+
+    it('of Peek, the line and the sign-in', async () => {
+      stubAlertBrowser();
+      const answers = vi.mocked(fetch);
+      answers.mockResolvedValueOnce({ ...response({ error: 'Too many requests' }, false), status: 429 });
+      expect(await failure()).toEqual(['refused', 'error.rateLimited']);
+      answers.mockResolvedValueOnce({ ...response({}, false), status: 503 });
+      expect(await failure()).toEqual(['server', null]);
+      answers.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+      expect(await failure()).toEqual(['offline', 'error.connection']);
+      answers.mockRejectedValueOnce(new DOMException('Timed out', 'TimeoutError'));
+      expect(await failure()).toEqual(['offline', null]);
+      answers.mockRejectedValueOnce(new ApiAuthenticationError());
+      expect(await failure()).toEqual(['signed-out', 'error.signIn']);
+      const ended = AbortSignal.abort();
+      expect(await failure({ userId: 'user-1', getAccessToken: async () => 'token', signal: ended })).toEqual(['signed-out', null]);
+      expect(pushFailure(new Error('secret detail'))).toBe('other');
+    });
   });
 
   it('leaves the subscription to an alert on a parcel link turned on in the same wait', async () => {

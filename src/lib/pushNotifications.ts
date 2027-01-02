@@ -1,4 +1,5 @@
-import { authenticatedFetch, type ApiAuth } from './apiClient';
+import type { AlertsReason } from './analytics';
+import { ApiAuthenticationError, authenticatedFetch, type ApiAuth } from './apiClient';
 import type { Locale } from '../i18n';
 import { linkAlertsUse, moveLinkAlerts, prepareLinkAlertMove } from '../peek/alerts';
 import { activeWorker } from './pwaUpdates';
@@ -31,6 +32,29 @@ export type PushState =
   | { kind: 'blocked' }
   | { kind: 'enabled'; publicKey: string };
 
+const nameOf = (error: unknown) => (error as Partial<Error> | null | undefined)?.name;
+
+/**
+ * What kept the account's alerts from turning on, with the word analytics counts it by. A browser's own error keeps its
+ * name and message, by which `userErrorKey` finds the reader's words.
+ */
+export class PushSetupError extends Error {
+  constructor(readonly reason: AlertsReason, message: string, cause?: unknown) {
+    super(message, { cause });
+    this.name = nameOf(cause) ?? 'PushSetupError';
+  }
+}
+
+/** Why turning the account's alerts on failed, as `alertFailure` says it of a parcel link's: one fixed word, never the error itself. */
+export function pushFailure(error: unknown): AlertsReason {
+  if (error instanceof SilentRequestError) return 'silent';
+  if (error instanceof PushSetupError) return error.reason;
+  // The sign-in ended, or another account's took its place meanwhile.
+  if (error instanceof ApiAuthenticationError || nameOf(error) === 'AbortError') return 'signed-out';
+  // Of the requests' own failures, the line dropped or their time ran out.
+  return error instanceof TypeError || nameOf(error) === 'TimeoutError' ? 'offline' : 'other';
+}
+
 type BadgeNavigator = { clearAppBadge?: () => Promise<void> };
 type VisibilityDocument = Pick<
   Document,
@@ -57,7 +81,7 @@ async function request<T>(path: string, auth?: ApiAuth, init?: RequestInit): Pro
   headers.set('Content-Type', 'application/json');
   const response = await authenticatedFetch(path, auth, { ...init, headers });
   const body = (await response.json().catch(() => ({}))) as { error?: string };
-  if (!response.ok) throw new Error(body.error || 'Notification settings are unavailable');
+  if (!response.ok) throw new PushSetupError(response.status >= 500 ? 'server' : 'refused', body.error || 'Notification settings are unavailable');
   return body as T;
 }
 
@@ -117,16 +141,17 @@ export async function enablePushNotifications(
 ): Promise<boolean> {
   const { permission, silent } = await askForNotifications();
   if (silent) throw new SilentRequestError();
-  if (permission !== 'granted') throw new Error('Notifications were not allowed');
+  if (permission !== 'granted') throw new PushSetupError(permission === 'denied' ? 'blocked' : 'dismissed', 'Notifications were not allowed');
   // An account that left this browser goes off the subscription before this one goes on it, now if it couldn't be before:
   // afterwards the server would no longer know that its alerts came here, nor this browser that they should come back.
   await (auth ? leaveOtherAccounts(() => auth.userId) : accountsLeft());
   const registration = await activeWorker();
-  if (!registration) throw new Error('This browser could not install Peek');
+  if (!registration) throw new PushSetupError('worker', 'This browser could not install Peek');
+  const refused = (error: Error) => { throw new PushSetupError('subscription', error.message, error); };
   const subscribe = () => registration.pushManager.subscribe({
     userVisibleOnly: true,
     applicationServerKey: decodePublicKey(publicKey),
-  });
+  }).catch(refused);
   const register = async (subscription: PushSubscription, created: boolean) => {
     try {
       const result = await request<ApiPushSubscriptionResponse>('/api/push/subscriptions', auth, {
@@ -144,7 +169,7 @@ export async function enablePushNotifications(
       throw error;
     }
   };
-  const existing = await registration.pushManager.getSubscription();
+  const existing = await registration.pushManager.getSubscription().catch(refused);
   if (!existing) return register(await subscribe(), true);
   if (await register(existing, false)) return true;
   // A kept subscription can be one the push service already dropped. Replace it

@@ -7,6 +7,7 @@ import {
   enablePushNotifications,
   getNotificationPreferences,
   inspectPushState,
+  PushSetupError,
   saveNotificationPreferences,
 } from '../lib/pushNotifications';
 import { NotificationControl } from './NotificationControl';
@@ -17,21 +18,13 @@ import { IPHONE_LINKEDIN, IPHONE_SAFARI_27, restoreAlertBrowser, stubBell } from
 const mocks = vi.hoisted(() => ({ track: vi.fn() }));
 vi.mock('../lib/analytics', async (original) => ({ ...await original<typeof import('../lib/analytics')>(), trackAction: mocks.track }));
 
-vi.mock('../lib/pushNotifications', () => ({
+vi.mock('../lib/pushNotifications', async (original) => ({
+  ...await original<typeof import('../lib/pushNotifications')>(),
   inspectPushState: vi.fn(),
   enablePushNotifications: vi.fn(),
   disablePushNotifications: vi.fn(),
   getNotificationPreferences: vi.fn(),
   saveNotificationPreferences: vi.fn(),
-  ALL_NOTIFICATION_STAGES: [
-    'registered', 'accepted', 'in_transit', 'customs', 'out_for_delivery',
-    'failed_attempt', 'ready_for_pickup', 'delivered', 'returned',
-  ],
-  IMPORTANT_NOTIFICATION_STAGES: [
-    'customs', 'out_for_delivery', 'failed_attempt', 'ready_for_pickup',
-    'delivered', 'returned',
-  ],
-  DELIVERY_DAY_NOTIFICATION_STAGES: ['out_for_delivery', 'delivered'],
 }));
 
 let agent: MockInstance | undefined;
@@ -252,7 +245,7 @@ describe('NotificationControl', () => {
 
     expect(saveNotificationPreferences).toHaveBeenCalledWith({
       enabledStages: [
-        'customs', 'out_for_delivery', 'failed_attempt', 'ready_for_pickup',
+        'customs', 'exception', 'out_for_delivery', 'failed_attempt', 'ready_for_pickup',
         'delivered', 'returned',
       ],
       quietHoursStart: null,
@@ -313,12 +306,29 @@ describe('NotificationControl', () => {
 
   it('says how to allow notifications once they were refused, not to open the settings again', async () => {
     vi.mocked(inspectPushState).mockResolvedValueOnce({ kind: 'prompt', publicKey: 'public' }).mockResolvedValue({ kind: 'blocked' });
-    vi.mocked(enablePushNotifications).mockRejectedValue(new Error('Notifications were not allowed'));
+    vi.mocked(enablePushNotifications).mockRejectedValue(new PushSetupError('blocked', 'Notifications were not allowed'));
     const user = userEvent.setup();
     renderOnPeek(<NotificationControl />);
     await user.click(screen.getByRole('button', { name: 'Notifications' }));
     await user.click(await screen.findByRole('switch', { name: 'Notifications' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('Notifications are blocked. Allow them in your browser’s site settings.');
     expect(screen.queryByText('Open these settings again to retry.')).toBeNull();
+    expect(mocks.track).toHaveBeenLastCalledWith('notifications-enable', 'error', undefined, 'blocked');
+  });
+
+  it('calls nothing blocked when the question was only closed, and asks again at the next press', async () => {
+    vi.mocked(inspectPushState).mockResolvedValue({ kind: 'prompt', publicKey: 'public' });
+    vi.mocked(enablePushNotifications).mockRejectedValueOnce(new PushSetupError('dismissed', 'Notifications were not allowed')).mockResolvedValue(true);
+    const user = userEvent.setup();
+    renderOnPeek(<NotificationControl />);
+    await user.click(screen.getByRole('button', { name: 'Notifications' }));
+    const asked = await screen.findByRole('switch', { name: 'Notifications' });
+    await user.click(asked);
+    await waitFor(() => expect(mocks.track).toHaveBeenLastCalledWith('notifications-enable', 'error', undefined, 'dismissed'));
+    await waitFor(() => expect(asked).toBeEnabled());
+    expect(asked).not.toBeChecked();
+    expect(screen.queryByRole('alert')).toBeNull();
+    await user.click(asked);
+    await waitFor(() => expect(asked).toBeChecked());
   });
 });

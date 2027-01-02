@@ -11,6 +11,7 @@ import {
   enablePushNotifications,
   IMPORTANT_NOTIFICATION_STAGES,
   inspectPushState,
+  pushFailure,
   type NotificationStage,
   type PushState,
 } from '../lib/pushNotifications';
@@ -25,7 +26,7 @@ import {
   useNotificationPreferences,
 } from '../store/notificationPreferences';
 import { type MessageKey, type Translate, useI18n } from '../i18n';
-import { SilentRequestError, useOnceAllowed } from '../lib/silentRequest';
+import { useOnceAllowed } from '../lib/silentRequest';
 import { useAppStore, useSite } from '../SiteContext';
 import { AppOffer, HomeScreenInstead } from './AppOffer';
 import { HomeScreenSteps } from './HomeScreenSteps';
@@ -115,10 +116,12 @@ export function NotificationControl({ apiAuth, email, variant = 'icon' }: {
       setState({ kind: 'enabled', publicKey: state.publicKey });
       if (!testSent) setError(t('notifications.error.welcome'));
     } catch (reason) {
-      trackAction('notifications-enable', 'error');
+      const failure = pushFailure(reason);
+      trackAction('notifications-enable', 'error', undefined, failure);
       if (bell) trackAction('notifications-silent-allowed', 'error', 'settings');
-      const silent = reason instanceof SilentRequestError;
-      setError(silent ? t('notifications.prompt.edge') : userErrorMessage(reason, t, 'notifications.error.enable'));
+      const silent = failure === 'silent';
+      // A question closed without an answer blocks nothing: the switch, off again, asks it anew.
+      setError(silent ? t('notifications.prompt.edge') : failure === 'dismissed' ? null : userErrorMessage(reason, t, 'notifications.error.enable'));
       if (silent) {
         trackAction('notifications-silent-shown', undefined, 'settings');
         onceAllowed(() => void enable(true));

@@ -8,7 +8,7 @@ import {
   notificationInvitationDismissed,
   subscribeToNotificationInvitation,
 } from '../lib/notificationInvitation';
-import { enablePushNotifications, inspectPushState, type PushState } from '../lib/pushNotifications';
+import { enablePushNotifications, inspectPushState, pushFailure, type PushState } from '../lib/pushNotifications';
 import { SilentRequestError, useOnceAllowed } from '../lib/silentRequest';
 import { useAppStore } from '../SiteContext';
 import { HomeScreenSteps } from './HomeScreenSteps';
@@ -98,7 +98,7 @@ export function NotificationPrompt({ apiAuth, eligible }: { apiAuth: ApiAuth; el
       if (bell) trackAction('notifications-silent-allowed', 'success', 'card');
       if (alive.current) dismiss();
     } catch (reason) {
-      trackAction('notifications-enable', 'error');
+      trackAction('notifications-enable', 'error', undefined, pushFailure(reason));
       if (bell) trackAction('notifications-silent-allowed', 'error', 'card');
       if (!alive.current) return;
       if (reason instanceof SilentRequestError) {

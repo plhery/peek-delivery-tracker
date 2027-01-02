@@ -5,13 +5,14 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { trackAction } from '../lib/analytics';
 import { dismissNotificationInvitation, notificationInvitationDismissed } from '../lib/notificationInvitation';
-import { enablePushNotifications, inspectPushState, type PushState } from '../lib/pushNotifications';
+import { enablePushNotifications, inspectPushState, PushSetupError, type PushState } from '../lib/pushNotifications';
 import { SilentRequestError } from '../lib/silentRequest';
 import { IPHONE_LINKEDIN, IPHONE_SAFARI, IPHONE_SAFARI_27, restoreAlertBrowser, stubBell } from '../test/alertBrowser';
 import { NotificationPrompt } from './NotificationPrompt';
 
 vi.mock('../lib/analytics', async (original) => ({ ...await original<typeof import('../lib/analytics')>(), trackAction: vi.fn() }));
-vi.mock('../lib/pushNotifications', () => ({
+vi.mock('../lib/pushNotifications', async (original) => ({
+  ...await original<typeof import('../lib/pushNotifications')>(),
   inspectPushState: vi.fn(),
   enablePushNotifications: vi.fn(),
 }));
@@ -122,15 +123,16 @@ describe('NotificationPrompt', () => {
     expect(popup()).not.toBeInTheDocument();
   });
 
-  it.each(['default', 'denied'])('remembers browser permission %s without showing an error', async (permission) => {
+  it.each([['default', 'dismissed'], ['denied', 'blocked']] as const)('remembers browser permission %s without showing an error, and counts it as %s', async (permission, reason) => {
     vi.stubGlobal('Notification', { permission });
-    vi.mocked(enablePushNotifications).mockRejectedValue(new Error('Notifications were not allowed'));
+    vi.mocked(enablePushNotifications).mockRejectedValue(new PushSetupError(reason, 'Notifications were not allowed'));
     const user = userEvent.setup();
     renderOnPeek(<NotificationPrompt apiAuth={apiAuth} eligible />);
     await user.click(await screen.findByRole('button', { name: 'Enable notifications' }));
     expect(popup()).not.toBeInTheDocument();
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     expect(notificationInvitationDismissed(apiAuth.userId)).toBe(true);
+    expect(trackAction).toHaveBeenLastCalledWith('notifications-enable', 'error', undefined, reason);
   });
 
   it('says where Edge put its question, and turns alerts on once it is answered there', async () => {

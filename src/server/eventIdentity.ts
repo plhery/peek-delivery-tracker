@@ -184,7 +184,7 @@ function byInstant(rows: readonly JsonObject[]): Map<number, JsonObject[]> {
  *
  * A policy's `relabelledFrom` zone adds a pass for the scans and rows left,
  * matched by `relabelled`, its `matchWallClock` two others, matched by
- * `sameWallClock`, then by `movedWallClock` for a scan its `matches` accepts in
+ * `sameWallClock`, then by `movedWallClock` or `placeFromWording` for a scan its `matches` accepts in
  * other words, and its `matchWithinMinute` another, for rows less than a
  * minute away that its `matches` accepts. A last pass, for every policy,
  * matches the scans and rows left by `restatedSecond`. The relabelled and
@@ -233,7 +233,7 @@ export function sameInstantIdentities(
     matchLeft(reused, unmatched, candidates, sameWallClock, held);
     if (matches) {
       matchLeft(reused, unmatched, candidates,
-        (scan, row) => movedWallClock(scan, row) && matches(scanEvidence(scan), scanEvidence(row)), held);
+        (scan, row) => (movedWallClock(scan, row) || placeFromWording(scan, row)) && matches(scanEvidence(scan), scanEvidence(row)), held);
     }
   }
   if (matchesWithinMinute(policy) && matches) {
@@ -576,6 +576,17 @@ function movedWallClock(scan: JsonObject, row: JsonObject): boolean {
   const savedCode = providerCode(row);
   if (code && savedCode && code !== savedCode) return false;
   return String(scan.location ?? '').trim() === String(row.location ?? '').trim();
+}
+
+/**
+ * `movedWallClock` for a row stored with its place at the end of its wording, which the source now gives as the scan's
+ * place and reads on that place's clock: YunExpress's relay of NAQEL's "Departed at : HONG KONG". Only a policy that
+ * knows the two wordings as one scan's may say they are.
+ */
+function placeFromWording(scan: JsonObject, row: JsonObject): boolean {
+  const place = String(scan.location ?? '').trim();
+  return place !== '' && wordingOf(row) !== wordingOf(scan) && wordingOf(row).endsWith(` ${place.toLocaleLowerCase('en-US')}`)
+    && movedWallClock({ ...scan, location: '' }, { ...row, location: '' });
 }
 
 function stringsOf(row: JsonObject): string {

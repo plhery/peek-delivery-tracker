@@ -2,7 +2,7 @@ import { NextRequest } from 'next/server';
 import { afterEach, expect, it, vi } from 'vitest';
 
 import { POST } from '../../app/api/public/refusal/route';
-import { refusesNumber } from './numberRefusal';
+import { refusesNumber, sendsNothing } from './numberRefusal';
 
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); });
 
@@ -40,4 +40,13 @@ it('tells the pickers, without an account, whether a carrier refuses a number', 
   expect((await check({ carrier: 'no-such-carrier', trackingNumber: 'RR314159268CN' })).status).toBe(400);
   expect((await check({ carrier: 'china-post', trackingNumber: '12' })).status).toBe(400);
   expect(fetch).not.toHaveBeenCalled();
+});
+
+it('tells a lookup that sends its carrier nothing: of a number it refuses, or that wants another input first', async () => {
+  await expect(sendsNothing('xyl-ships', 'NUDE00000000001EX')).resolves.toBe(true);
+  await expect(sendsNothing('j-and-t-pe', 'JPE999999999980')).resolves.toBe(true);
+  await expect(refusesNumber('j-and-t-pe', 'JPE999999999980')).resolves.toBe(false);
+  await expect(sendsNothing('ups', '1Z999AA10123456784')).resolves.toBe(false);
+  // Its tracker opens a slider.
+  await expect(sendsNothing('sf-express', 'SF6319999999990')).resolves.toBe(false);
 });

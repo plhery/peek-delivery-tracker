@@ -1114,6 +1114,8 @@ Key JSON events:
   place of the 50 (`paced`) ([ROUTING.md](ROUTING.md)). The carriers a
   `late` check asked stay in the parcel's `routing.late_asks`: one of them found it when the parcel is
   now filed under it;
+- `tracking_filed_by_number`: how many parcels of no carrier, which nobody has answered for, that look filed under the
+  carrier their number names by the release's rules (`filed`, at most 100 a look);
 - `parcel_links_forgotten`: how many expired lookups, and parcels with them, a maintenance
   pass forgot, how many stopped links from accounts it purged and how many alerts of
   finished journeys it ended. `parcel_link_maintenance_failed` when it could not run.

@@ -1,6 +1,6 @@
 import { recognitionCandidates } from 'universal-parcel-scraper';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { lateCarriers, lateUnfiled, newDeliveryPartner, rerouteAskable, rerouteCarrier } from './redetection';
+import { carrierOfNumber, lateCarriers, lateUnfiled, newDeliveryPartner, rerouteAskable, rerouteCarrier } from './redetection';
 import { catalogRules, opensBrowser, recognizers } from './trackingRouting';
 import { universalOnlyCarrier } from '../test/universalOnlyCarrier';
 import type { JsonObject } from './types';
@@ -452,6 +452,58 @@ describe('the delivery partner a release hands a parcel over to', () => {
     expect(newDeliveryPartner(bound({ current_stage: 'delivered' }))).toBeNull();
     expect(newDeliveryPartner(bound({}, { original_carrier: 'emirates-post', active_tracking_carrier: 'algerie-poste' }))).toBeNull();
     expect(newDeliveryPartner(bound({ tracking_number: 'RR123456785AE' }))).toBeNull();
+  });
+});
+
+describe('the carrier a release files a parcel of no carrier under', () => {
+  const now = Date.parse('2026-09-10T12:00:00Z');
+  const silent = (values: JsonObject = {}, data: JsonObject = {}) => parcel({ current_stage: 'pending', created_at: '2026-09-01T12:00:00Z', ...values },
+    { tracking_provider: undefined, ...data });
+  const named = (values?: JsonObject, data?: JsonObject) => carrierOfNumber(silent(values, data), now, async () => true);
+
+  it('is the one its number names, whoever was asked, with an adapter of its own or without', async () => {
+    await expect(named()).resolves.toBe('ups');
+    await expect(named({ last_synced_at: '2026-09-02T12:00:00Z' }, { routing: { detected: 'ups', discovered_carrier: 'ups',
+      failures: { ups: { kind: 'not_found', count: 2 } }, late_asks: ['ups'],
+      candidate_probes: { ups: { count: 1, known: true }, fedex: { count: 1 } } } })).resolves.toBe('ups');
+    await expect(named({ tracking_number: NO_ADAPTER.number })).resolves.toBe(NO_ADAPTER.id);
+    await expect(named({ tracking_number: UNCLAIMED })).resolves.toBeNull();
+    // Ten digits fit several carriers.
+    await expect(named({ tracking_number: '1234567891' })).resolves.toBeNull();
+  });
+
+  it('is none that the parcel\'s checks would send the number to, asked already or not', async () => {
+    const answer = (tracking_number: string, routing: JsonObject = {}) => carrierOfNumber(silent({ tracking_number }, { routing }), now);
+    await expect(answer('1Z999AA10123456784')).resolves.toBeNull();
+    // SF Express's tracker opens a slider.
+    await expect(answer('SF6319999999990', { failures: { 'sf-express': { kind: 'no_history', count: 1 } } })).resolves.toBeNull();
+    // Nobody but the universal providers tracks the first; the adapters of the others refuse the number, or want the phone digits.
+    await expect(answer(NO_ADAPTER.number)).resolves.toBe(NO_ADAPTER.id);
+    await expect(answer('XLWL99999999980EXP')).resolves.toBe('xyl-ships');
+    await expect(answer('JPE999999999980')).resolves.toBe('j-and-t-pe');
+  });
+
+  it.each<[string, JsonObject, JsonObject?]>([
+    ['filed under a carrier', { carrier: 'dhl' }],
+    ['added within the hour', { created_at: '2026-09-10T11:30:00Z' }],
+    ['archived', { archived_at: '2026-09-05T12:00:00Z' }],
+    ['under way', { current_stage: 'in_transit' }],
+    ['imported from a shop', { shop_site: 'ebay.de' }],
+    ['marked as delivered', { marked_delivered_at: '2026-09-05T12:00:00Z' }],
+    // Detection names both Amazon's own deliveries and Amazon Shipping's numbers amazon-logistics.
+    ['Amazon carries for its own shop', { tracking_number: 'FR9999999980' }],
+    ['Amazon Shipping may carry', { tracking_number: 'TBA999999999980' }],
+    ['of a post detection does not name', { tracking_number: 'RR123456785LT' }],
+    ['a provider lists', {}, { tracking_provider: 'Ship24' }],
+    ['handed over', {}, { original_carrier: 'dhl' }],
+    ['a carrier confirmed', {}, { routing: { confirmed_carrier: 'dhl' } }],
+    ['with a scan', {}, { routing: { last_event_at: '2026-09-02T12:00:00Z' } }],
+    ['whose answer was set aside', {}, { routing: { set_aside: { ups: { reason: 'older', count: 1 } } } }],
+    ['whose reader is owed an answer', {}, { routing: { awaits_reader: { ups: '2026-09-02T12:00:00Z' } } }],
+    ['a provider names another carrier for', {}, { routing: { discovered_carrier: 'dhl' } }],
+    ['another carrier knows', {}, { routing: { candidate_probes: { dhl: { count: 1, known: true } } } }],
+  ])('is none for one %s', async (_label, values, data) => {
+    await expect(named(values, data)).resolves.toBeNull();
   });
 });
 

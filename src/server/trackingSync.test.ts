@@ -73,6 +73,7 @@ import { BudgetExceededError, IndeterminateError, InputRequiredError, InvalidInp
 import * as scraper from 'universal-parcel-scraper';
 import * as scraperApp from 'universal-parcel-scraper/app';
 import { lookupPostcode } from '../test/lookupPostcode';
+import { universalOnlyCarrier } from '../test/universalOnlyCarrier';
 import { doubled, s10 } from '../test/trackingNumbers';
 import { withEventPlaces } from './eventPlaces';
 import { rememberPreflightRecognition } from './preflightRecognition';
@@ -1922,6 +1923,7 @@ function fakeClient(packages: JsonObject[] = []) {
     listFollowedOneOffPackages: vi.fn().mockResolvedValue([]),
     listUnfiledOneOffPackages: vi.fn().mockResolvedValue([]),
     waitingReleaseChecks: vi.fn().mockResolvedValue([]),
+    fileByNumber: vi.fn().mockResolvedValue(true),
     finishReleaseChecks: vi.fn().mockResolvedValue(undefined),
     listWaitingPackages: vi.fn().mockResolvedValue(onScreenBut()),
     sharedAlertPackageIds: vi.fn().mockResolvedValue(new Set()),
@@ -7644,6 +7646,37 @@ describe('TrackingSyncService', () => {
       () => new Date('2026-09-09T10:00:00Z'));
     await expect(service.queueRedetections()).resolves.toBe(3);
     expect(client.enqueueSyncJob.mock.calls.map(([job]) => job.packageId)).toEqual(['never-asked', 'taught', 'delivered']);
+    // Filed under UPS, the two it had no answer for would be sent to it again.
+    expect(client.fileByNumber).not.toHaveBeenCalled();
+  });
+
+  it('files the silent parcels of no carrier under the one their number names, without a check, at most 100 a look', async () => {
+    const named = universalOnlyCarrier();
+    const ups = { tracking_number: '1Z999AA10123456784' };
+    const parcel = (id: string, values: JsonObject = {}) => ({ id, user_id: null, carrier: 'unknown',
+      tracking_number: named.number, current_stage: 'pending', created_at: '2026-09-01T09:00:00Z', tracking_generation: `generation-${id}`,
+      carrier_data: { routing: { version: 1, configured_carrier: 'unknown', detected: named.id, failures: {}, probe_cursor: 0, discovery_cursor: 0, rules: 'older' } }, ...values });
+    const old = { created_at: '2026-07-20T09:00:00Z' };
+    const client = { ...fakeClient(),
+      listRedetectionCandidates: vi.fn().mockResolvedValue([parcel('recent'), parcel('old', old), parcel('changed'), parcel('refused'),
+        parcel('never-asked', { ...old, ...ups }), parcel('moving', { current_stage: 'in_transit' }),
+        ...Array.from({ length: 120 }, (_, index) => parcel(`more-${index}`))]),
+      // Its reader changed it since it was listed, and the database does not know another's carrier.
+      fileByNumber: vi.fn(async (id: string) => {
+        if (id === 'refused') throw new SupabaseError('Refused', 400, '23514');
+        return id !== 'changed';
+      }),
+      enqueueSyncJob: vi.fn().mockResolvedValue({ id: 'job' }) };
+    const logged = vi.spyOn(observability, 'logOperationalEvent');
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, { fetch: vi.fn() }, null,
+      () => new Date('2026-09-09T10:00:00Z'));
+    await expect(service.queueRedetections()).resolves.toBe(1);
+    expect(client.enqueueSyncJob.mock.calls.map(([job]) => job.packageId)).toEqual(['never-asked']);
+    expect(client.fileByNumber.mock.calls.slice(0, 5)).toEqual(['recent', 'old', 'changed', 'refused', 'more-0'].map((id) => [id, `generation-${id}`, named.id]));
+    expect(client.fileByNumber).toHaveBeenCalledTimes(102);
+    expect(logged).toHaveBeenCalledWith('tracking_filed_by_number', { filed: 100 });
+    await expect(service.queueRedetections()).resolves.toBe(0);
+    expect(client.fileByNumber).toHaveBeenCalledTimes(102);
   });
 
   it('queues the parcels filed under no carrier for more than a month last, for a carrier they never asked, at most 50 a carrier', async () => {

@@ -1,12 +1,13 @@
 import 'server-only';
 import { deliveryHandoff, recognitionCandidates, type CarrierResult } from 'universal-parcel-scraper';
 import { universalCarrierHints } from 'universal-parcel-scraper/app';
+import { isAmazonTrackingNumber } from '../lib/amazon';
 import { detectCarrierMatch } from '../lib/carriers';
 import { AUTOMATIC_CARRIER_IDS, requiredRequirements } from './carriers';
 import { localClockCarrier } from './directLocalHistory';
 import { letterGuesses } from './letterAsks';
 import { normalizedLookupCountry } from './lookupCountry';
-import { refusesNumber } from './numberRefusal';
+import { refusesNumber, sendsNothing } from './numberRefusal';
 import { refusedNumberCode } from './trackingFailure';
 import { asNewAs, catalogRules, directCarrier, lastResort, opensBrowser, pastRecognition, recognizers, releaseLapses, routingState, serviceFailure, storedRouting } from './trackingRouting';
 import { isRecord, type JsonObject } from './types';
@@ -239,6 +240,34 @@ export async function lateCarriers(parcel: JsonObject, now = Date.now(),
       && !requiredRequirements(carrier, number).length && !await refuses(carrier, number)) late.push(carrier);
   }
   return late;
+}
+
+/**
+ * The carrier a release files a parcel of no carrier under, once it leaves no carrier to ask about the number: the one
+ * detection now names with high confidence, as Add files such a number before any answer. The rule came after the parcel
+ * was added. Only an open parcel nobody has said anything about: no scan or status, no answer set aside or waiting for
+ * its reader, no other carrier named. Nor one added within the hour, whose first check may still run, one imported from a
+ * shop, which says who carries it, one its reader marked as delivered, or an Amazon number: Add asks Amazon about it
+ * first, and refuses it when only the buyer's account shows the parcel, which no check would then ask about again.
+ * And only under a carrier the parcel's checks then send nothing (sendsNothing): one without an adapter of its own, or
+ * one whose adapter refuses the number or wants an input the parcel does not hold. A tracker behind a picture code, a
+ * slider or a robot check so gets no number because of a release.
+ */
+export async function carrierOfNumber(parcel: JsonObject, now = Date.now(),
+  silent: (carrier: string, number: string) => Promise<boolean> = sendsNothing): Promise<string | null> {
+  const data = isRecord(parcel.carrier_data) ? parcel.carrier_data : {};
+  const routing = storedRouting(parcel);
+  if (parcel.carrier !== 'unknown' || parcel.archived_at || parcel.current_stage !== 'pending'
+    || !(now - Date.parse(String(parcel.created_at ?? '')) >= 60 * 60_000)
+    || parcel.shop_site || parcel.marked_delivered_at || data.original_carrier || data.tracking_provider
+    || routing.last_event_at || routing.confirmed_carrier || Object.keys(routing.set_aside ?? {}).length
+    || Object.keys(routing.awaits_reader ?? {}).length) return null;
+  const number = String(parcel.tracking_number ?? '');
+  const { carrier, confidence } = detectCarrierMatch(number);
+  if (confidence !== 'high' || ['unknown', 'intl-post'].includes(carrier) || isAmazonTrackingNumber(number)
+    || (routing.discovered_carrier && routing.discovered_carrier !== carrier)
+    || Object.entries(routing.candidate_probes ?? {}).some(([other, probe]) => probe.known && other !== carrier)) return null;
+  return !directCarrier(carrier) || await silent(carrier, number) ? carrier : null;
 }
 
 /**

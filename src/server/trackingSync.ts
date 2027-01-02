@@ -76,7 +76,7 @@ import { onlyBuyerSees } from './shopImport/served';
 import { UniversalTracker } from 'universal-parcel-scraper/node';
 import { UNIVERSAL_SOURCES, universalPlan, type UniversalSource } from 'universal-parcel-scraper';
 import { catalogRules, clearConfirmation, detectionExpects, directCarrier, earlierParcelRows, FRESHNESS_WINDOW_MS, givenAgainRows, hasRoutingProgress, minimumInterval, oldLabel, ownRow, quietUntil, rereadStage, RoutingDeferred, routingFailure, routingGivenAgain, routingState, serviceFailure, storedRouting, TrackingRouter, usable, withoutEarlierParcel, type RoutedResult, type RoutingState } from './trackingRouting';
-import { askedForReader, carriersForReader, lateCarriers, lateUnfiled, newDeliveryPartner, REDETECTION_WINDOW_MS, rerouteAskable, unownedLookup } from './redetection';
+import { askedForReader, carrierOfNumber, carriersForReader, lateCarriers, lateUnfiled, newDeliveryPartner, REDETECTION_WINDOW_MS, rerouteAskable, unownedLookup } from './redetection';
 import { upuHistory } from './upuHistory';
 import { ALERTED_UNSEEN_MS, NUMBER_UNKNOWN_AFTER_MS, sparseLookupRecheck, unansweredProbeTurn, UNSEEN_HOURLY_MS, unseenFor, unseenIntervalHours, unseenRecheckDue } from './unseenLookup';
 import { COLLECT_BY, lastDayKept } from './collectBy';
@@ -167,6 +167,8 @@ const MAX_UNSEEN_RECHECKS_PER_SYNC = 3;
 const ONE_OFF_FOLLOWED_MS = 24 * 60 * 60 * 1_000;
 /** At most this many checks of parcels a catalog's rules point to another carrier wait in the queue at once. */
 const MAX_REDETECTIONS = 50;
+/** How many parcels of no carrier one look after a deploy files under the carrier their number names: a rule too wide shows before it files more. */
+const MAX_FILED_BY_NUMBER = 100;
 /** A release has at most this many parcels past recognition's month ask one carrier; the next releases take the others. */
 const MAX_LATE_ASKS_PER_CARRIER = 50;
 /** Their rank among the parcels a release checks (RerouteLead): after every other. */
@@ -3517,7 +3519,9 @@ export class TrackingSyncService {
    * carrier a provider named that it never asked (redetection.ts). So is each open parcel whose last answer the
    * release hands over to a delivery partner it never asked, once per parcel and partner (newDeliveryPartner),
    * however long ago anyone waited for it, and each open one filed under no carrier for more than a month, for the
-   * carriers it never asked that can now answer for its number, once each (lateCarriers). The checks
+   * carriers it never asked that can now answer for its number, once each (lateCarriers). One nobody has answered for,
+   * with no carrier left to ask, is filed under the carrier its number names where that carrier is then sent nothing,
+   * without a check (carrierOfNumber). The checks
    * most likely to change the parcel's answer go first, 50 waiting at most: the next batch goes once a scheduled run
    * can make none of the last one's (releaseChecks). Those of a carrier that spaces its checks out stay with the queue
    * and keep their places of the 50. A parcel still in its cooldown is queued by the first run after it ends.
@@ -3538,14 +3542,29 @@ export class TrackingSyncService {
       if (!redetections.listed) {
         const leads: Array<{ packageId: string; userId: string | null; dueAt: number; rank: number; partner: string | null }> = [];
         const lateAsks = new Map<string, number>();
+        let filed = 0;
+        const fileByNumber = async (parcel: JsonObject) => {
+          const carrier = filed < MAX_FILED_BY_NUMBER ? await carrierOfNumber(parcel, now) : null;
+          try {
+            if (carrier && await this.client.fileByNumber(String(parcel.id), String(parcel.tracking_generation), carrier)) filed += 1;
+          } catch (error) {
+            // A carrier the database refuses leaves its own parcels as they are.
+            if (!(error instanceof SupabaseError) || error.code !== '23514') throw error;
+            captureOperationalError(error, { component: 'tracking', operation: 'file_by_number' });
+          }
+        };
         // Every page, however many parcels the catalog points elsewhere.
         for (let before: string | undefined, more = true; more;) {
           const candidates = await this.client.listRedetectionCandidates(new Date(now - REDETECTION_WINDOW_MS), rules, before);
           for (const parcel of candidates) {
             if (lateUnfiled(parcel, now)) {
               const carriers = await lateCarriers(parcel, now);
+              if (!carriers.length) {
+                await fileByNumber(parcel);
+                continue;
+              }
               const dueAt = trackingSyncDueAt(parcel);
-              if (!carriers.length || dueAt === Infinity
+              if (dueAt === Infinity
                 || carriers.some((carrier) => (lateAsks.get(carrier) ?? 0) >= MAX_LATE_ASKS_PER_CARRIER)) continue;
               for (const carrier of carriers) lateAsks.set(carrier, (lateAsks.get(carrier) ?? 0) + 1);
               leads.push({ packageId: String(parcel.id), userId: typeof parcel.user_id === 'string' ? parcel.user_id : null, dueAt,
@@ -3558,7 +3577,10 @@ export class TrackingSyncService {
             // more: its schedule does that, and opening the link of a lookup that left it.
             const reroute = lead && !(lead.rank === 2 && ['unknown', 'intl-post'].includes(String(parcel.carrier))) ? lead : null;
             const partner = reroute ? null : newDeliveryPartner(parcel);
-            if (!reroute && !partner) continue;
+            if (!reroute && !partner) {
+              await fileByNumber(parcel);
+              continue;
+            }
             const dueAt = trackingSyncDueAt(parcel);
             if (dueAt === Infinity) continue;
             leads.push({ packageId: String(parcel.id), userId: typeof parcel.user_id === 'string' ? parcel.user_id : null, dueAt,
@@ -3572,6 +3594,7 @@ export class TrackingSyncService {
         redetections.waiting = leads.sort((a, b) => a.rank - b.rank)
           .map(({ packageId, userId, dueAt, rank, partner }) => ({ packageId, userId, dueAt, partner, late: rank === LATE_RANK }));
         redetections.listed = true;
+        if (filed > 0) logOperationalEvent('tracking_filed_by_number', { filed });
       }
       // Read from the queue, so that those an earlier server or release left count too: such a check is the parcel's own.
       const jobs = await this.client.waitingReleaseChecks();

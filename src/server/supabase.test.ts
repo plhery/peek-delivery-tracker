@@ -379,7 +379,8 @@ describe('one-off parcels and their links', () => {
     const request = vi.spyOn(client, 'request').mockResolvedValue([{ id: 'parcel' }]);
     await expect(client.listRedetectionCandidates(new Date('2026-09-16T10:00:00Z'), 'rules-1')).resolves.toEqual([{ id: 'parcel' }]);
     const sent = params(request.mock.calls[0][0]);
-    expect(sent.get('select')).toBe('id,user_id,tracking_number,carrier,current_stage,last_synced_at,sync_status,sync_error,carrier_data,created_at');
+    expect(sent.get('select')).toBe('id,user_id,tracking_number,carrier,current_stage,last_synced_at,sync_status,sync_error,carrier_data,created_at,'
+      + 'tracking_generation,shop_site,marked_delivered_at');
     expect(sent.get('archived_at')).toBe('is.null');
     // However long ago an open one filed under no carrier was added.
     expect(sent.get('or')).toBe('(created_at.gte.2026-09-16T10:00:00.000Z,and(carrier.in.(unknown,intl-post),current_stage.not.in.(delivered,returned)))');
@@ -389,6 +390,16 @@ describe('one-off parcels and their links', () => {
     // The next page starts before the last parcel of this one.
     await client.listRedetectionCandidates(new Date('2026-09-16T10:00:00Z'), 'rules-1', '2026-09-20T08:00:00.123456+00:00');
     expect(params(request.mock.calls[1][0]).getAll('created_at')).toEqual(['lt.2026-09-20T08:00:00.123456+00:00']);
+  });
+
+  it('files a parcel of no carrier only while its tracking is the one read and its reader gave nothing for it', async () => {
+    const client = service();
+    const request = vi.spyOn(client, 'request').mockResolvedValueOnce([{ id: 'parcel' }]).mockResolvedValue([]);
+    await expect(client.fileByNumber('parcel', 'generation', 'ups')).resolves.toBe(true);
+    await expect(client.fileByNumber('parcel', 'generation', 'ups')).resolves.toBe(false);
+    expect(Object.fromEntries(params(request.mock.calls[0][0]))).toEqual({ id: 'eq.parcel', tracking_generation: 'eq.generation',
+      carrier: 'eq.unknown', current_stage: 'eq.pending', tracking_url: 'is.null', dpd_postcode: 'is.null', phone_digits: 'is.null', select: 'id' });
+    expect(request.mock.calls[0][1]).toEqual({ method: 'PATCH', body: { carrier: 'ups' }, prefer: 'return=representation' });
   });
 
   it('lists the one-off parcels a scheduled run follows in the shape of the other candidates', async () => {

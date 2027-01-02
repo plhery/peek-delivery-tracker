@@ -1995,7 +1995,8 @@ export class SupabaseServiceClient extends SupabaseClient {
    */
   async listRedetectionCandidates(addedSince: Date, rules: string, before?: string): Promise<JsonObject[]> {
     const params = query([
-      ['select', 'id,user_id,tracking_number,carrier,current_stage,last_synced_at,sync_status,sync_error,carrier_data,created_at'],
+      ['select', 'id,user_id,tracking_number,carrier,current_stage,last_synced_at,sync_status,sync_error,carrier_data,created_at,'
+        + 'tracking_generation,shop_site,marked_delivered_at'],
       ['archived_at', 'is.null'],
       ['api_customer_id', 'is.null'],
       ['or', `(created_at.gte.${addedSince.toISOString()},and(carrier.in.(unknown,intl-post),current_stage.not.in.(delivered,returned)))`],
@@ -2006,6 +2007,16 @@ export class SupabaseServiceClient extends SupabaseClient {
       ['limit', String(REDETECTION_PAGE)],
     ]);
     return rows(await this.request(`/rest/v1/packages?${params}`));
+  }
+
+  /**
+   * Files a parcel of no carrier under the one its number names (carrierOfNumber). False when its tracking changed since
+   * it was read, as by its reader, or when its reader gave it a postcode, phone digits or a link.
+   */
+  async fileByNumber(packageId: string, generation: string, carrier: string): Promise<boolean> {
+    return rows(await this.request(`/rest/v1/packages?${query({ id: `eq.${packageId}`, tracking_generation: `eq.${generation}`,
+      carrier: 'eq.unknown', current_stage: 'eq.pending', tracking_url: 'is.null', dpd_postcode: 'is.null', phone_digits: 'is.null',
+      select: 'id' })}`, { method: 'PATCH', body: { carrier }, prefer: 'return=representation' })).length > 0;
   }
 
   /**

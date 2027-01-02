@@ -5256,6 +5256,17 @@ describe('TrackingSyncService', () => {
         expect(summary).toMatchObject({ checked: LOOKUPS + 2, spare_lookups: 2, lookups_left: true });
       });
 
+      it('reach past a whole run\'s share of the carrier the run already asks', async () => {
+        const behind = share().map((lookup, index) => ({ ...lookup, id: `behind-${index + 1}`, tracking_number: `TEST${2000 + index}`,
+          last_synced_at: '2026-09-04T08:30:00Z' }));
+        const { asked, run, drain } = setUp([], [...share(), ...behind, past('late', 'ctt', 'TEST0001', { last_synced_at: '2026-09-04T08:40:00Z' }),
+          past('spaced', 'aliexpress', 'TEST0002', { last_synced_at: '2026-09-04T08:40:00Z' })]);
+        await vi.waitFor(() => expect(asked).toEqual(['swiss-post TEST1000', 'ctt TEST0001']));
+        await drain();
+        await expect(run).resolves.toMatchObject({ checked: LOOKUPS + 1, spare_lookups: 1, lookups_left: true });
+        expect(asked.filter((lookup) => /TEST2|TEST0002/.test(lookup))).toEqual([]);
+      });
+
       it('leave none due, the run is not queued again for them', async () => {
         const { run, drain } = setUp([], [...share(), past('late', 'ctt', 'TEST0001')]);
         await drain();

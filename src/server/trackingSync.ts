@@ -146,9 +146,10 @@ export const MAX_ONE_OFF_PACKAGES_PER_SYNC = 40;
  * The due lookups past that share a scheduled run keeps at hand for a lane with nothing else to do: when each parcel it
  * has left waits for what a check under way holds (its carrier, its provider or a browser), the lane checks one of these,
  * the longest due first, while no account's parcel is left or the parcels left can't use every lane (`fitLanes`). None is
- * of a carrier that spaces its lookups out (`refreshLimit`), whose places in a run stay those of the share.
+ * of a carrier that spaces its lookups out (`refreshLimit`), whose places in a run stay those of the share. The longest due
+ * are often of the few slow carriers the run's own checks already hold: the list reaches past them.
  */
-export const MAX_SPARE_LOOKUPS_PER_SYNC = 40;
+export const MAX_SPARE_LOOKUPS_PER_SYNC = 120;
 /**
  * A scheduled run checks the parcels it takes the longest due first, an account's as if it had come
  * due this much earlier: when the worker falls behind by less than this, the accounts' parcels wait

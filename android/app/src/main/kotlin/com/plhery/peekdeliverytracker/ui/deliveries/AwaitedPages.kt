@@ -53,7 +53,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.CarrierCatalog
@@ -89,10 +88,8 @@ import com.plhery.peekdeliverytracker.ui.symbols.PeekSymbol
 import com.plhery.peekdeliverytracker.ui.theme.FontDesign
 import com.plhery.peekdeliverytracker.ui.theme.IosTextStyle
 import com.plhery.peekdeliverytracker.ui.theme.LocalCarrierIdentities
-import com.plhery.peekdeliverytracker.ui.theme.MinimumScale
 import com.plhery.peekdeliverytracker.ui.theme.PeekTheme
 import com.plhery.peekdeliverytracker.ui.theme.button
-import com.plhery.peekdeliverytracker.ui.theme.oneLine
 import com.plhery.peekdeliverytracker.ui.theme.sfLines
 import java.util.UUID
 
@@ -294,8 +291,8 @@ private fun OrderPageParts(state: DeliveriesState, order: ParcelOrder, pageId: U
 }
 
 /**
- * "Tracking number" and its field: pale yellow with a soft ochre edge, the placeholder "Paste it when the shop sends it",
- * what is typed in the monospaced face, and at its end one yellow button: Paste while empty, Add once it holds text.
+ * "Tracking number" and its field: pale yellow with a soft ochre edge, what is typed in the monospaced face, and at its end
+ * one yellow button: Paste while empty, Add once it holds text.
  * Return does what Add does ([DeliveriesState.addOrderNumber]). Opened from the card's "Add number", the field takes the
  * keyboard as the page comes. Why a paste or an Add failed is said under it.
  */
@@ -314,7 +311,6 @@ private fun OrderNumberField(state: DeliveriesState, field: TextFieldState, page
     val empty = field.text.isBlank()
     val ochre = colors.resolve(ExperimentalPalette.ochre)
     val shape = ContinuousRoundedShape(FIELD_RADIUS)
-    val placeholder = localizer.text("order.numberPlaceholder")
     val label = localizer.text("detail.trackingNumber")
     val add = {
         val text = field.text.toString()
@@ -359,19 +355,13 @@ private fun OrderNumberField(state: DeliveriesState, field: TextFieldState, page
                     .weight(1f)
                     .testTag(ORDER_PAGE_NUMBER)
                     .focusRequester(requester)
-                    .semantics { contentDescription = if (field.text.isEmpty()) "$label, $placeholder" else label },
+                    .semantics { contentDescription = label },
                 enabled = !working,
                 textStyle = font.copy(color = colors.label),
                 lineLimits = TextFieldLineLimits.SingleLine,
                 cursorBrush = SolidColor(colors.accent),
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Characters, autoCorrectEnabled = false, imeAction = ImeAction.Done),
                 onKeyboardAction = { add() },
-                decorator = { text ->
-                    Box(contentAlignment = Alignment.CenterStart) {
-                        if (field.text.isEmpty()) NumberPlaceholder(placeholder)
-                        text()
-                    }
-                },
             )
             val buttonShape = ContinuousRoundedShape(BUTTON_RADIUS)
             Row(
@@ -402,17 +392,6 @@ private fun OrderNumberField(state: DeliveriesState, field: TextFieldState, page
             )
         }
     }
-}
-
-/** What the number's empty field says, on one line: a little smaller where it is too long for it, then ending in "…". */
-@Composable
-internal fun NumberPlaceholder(words: String) {
-    val ink = PeekTheme.colors.secondaryText
-    val style = PeekTheme.type.subheadline.sfLines().oneLine()
-    Text(
-        words, color = ink.copy(alpha = ink.alpha * 0.8f), style = style, maxLines = 1, softWrap = false,
-        overflow = TextOverflow.Ellipsis, autoSize = MinimumScale(style.fontSize, PLACEHOLDER_MINIMUM_SCALE),
-    )
 }
 
 /**
@@ -646,9 +625,6 @@ private val FIELD_RADIUS = 15.dp
 private val FIELD_HEIGHT = 50.dp
 private val BUTTON_RADIUS = 11.dp
 private val BUTTON_HEIGHT = 40.dp
-
-/** How far the number's placeholder may shrink, of its style's size. */
-private const val PLACEHOLDER_MINIMUM_SCALE = 0.8f
 
 /** The test tags of an order's and a shop wait's page. */
 const val ORDER_PAGE_NUMBER = "orderPage.number"

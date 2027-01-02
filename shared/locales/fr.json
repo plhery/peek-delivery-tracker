@@ -2096,7 +2096,6 @@
   "order.deleteQuestionAria": "Supprimer définitivement {{name}} ?",
   "order.deleteDescription": "Son nom, sa note et sa boutique seront effacés. Cette action est irréversible.",
   "order.deleteFailed": "Impossible de supprimer cette commande. Réessaie.",
-  "order.numberPlaceholder": "Colle-le quand la boutique l’envoie",
   "order.add": "Ajouter",
   "order.added": "Ajoutée le {{date}}",
   "order.ordered": "commandée {{date}}",

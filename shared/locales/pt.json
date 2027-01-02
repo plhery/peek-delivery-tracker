@@ -2096,7 +2096,6 @@
   "order.deleteQuestionAria": "Eliminar {{name}} permanentemente?",
   "order.deleteDescription": "O nome, a nota e a loja serão apagados. Esta ação não pode ser anulada.",
   "order.deleteFailed": "Não foi possível eliminar o pedido. Tenta novamente.",
-  "order.numberPlaceholder": "Cola-o quando a loja o enviar",
   "order.add": "Adicionar",
   "order.added": "Adicionado {{date}}",
   "order.ordered": "encomendado {{date}}",

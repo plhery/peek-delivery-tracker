@@ -2096,7 +2096,6 @@
   "order.deleteQuestionAria": "Eliminare definitivamente {{name}}?",
   "order.deleteDescription": "Nome, nota e negozio verranno cancellati. Questa azione non può essere annullata.",
   "order.deleteFailed": "Impossibile eliminare l’ordine. Riprova.",
-  "order.numberPlaceholder": "Incollalo quando il negozio lo invia",
   "order.add": "Aggiungi",
   "order.added": "Aggiunto {{date}}",
   "order.ordered": "ordinato {{date}}",

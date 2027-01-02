@@ -49,7 +49,7 @@ describe('an order’s page', () => {
     expect(within(page).getByRole('heading', { level: 1, name: 'Shoes from the shop' })).toBeInTheDocument();
     expect(within(page).getByText('Waiting for a tracking number')).toBeInTheDocument();
     expect(page.querySelector('.detail__hero .carrier-mark__truck--awaited')).not.toBeNull();
-    expect(field).toHaveAttribute('placeholder', 'Paste it when the shop sends it');
+    expect(field).not.toHaveAttribute('placeholder');
     expect(within(page).getByRole('button', { name: 'Paste' })).toBeInTheDocument();
     expect(within(page).queryByRole('button', { name: 'Add' })).not.toBeInTheDocument();
     expect(within(page).getByText(/^Added .*5 Dec/)).toBeInTheDocument();

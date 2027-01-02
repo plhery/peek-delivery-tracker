@@ -2096,7 +2096,6 @@
   "order.deleteQuestionAria": "Видалити назавжди: {{name}}?",
   "order.deleteDescription": "Його назву, нотатку й магазин буде стерто. Цю дію не можна скасувати.",
   "order.deleteFailed": "Не вдалося видалити замовлення. Спробуйте ще раз.",
-  "order.numberPlaceholder": "Вставте, коли магазин його надішле",
   "order.add": "Додати",
   "order.added": "Додано {{date}}",
   "order.ordered": "замовлено {{date}}",

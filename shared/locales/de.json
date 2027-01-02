@@ -2096,7 +2096,6 @@
   "order.deleteQuestionAria": "{{name}} dauerhaft löschen?",
   "order.deleteDescription": "Name, Notiz und Shop werden gelöscht. Dies kann nicht rückgängig gemacht werden.",
   "order.deleteFailed": "Die Bestellung konnte nicht gelöscht werden. Versuche es erneut.",
-  "order.numberPlaceholder": "Einfügen, sobald der Shop sie schickt",
   "order.add": "Hinzufügen",
   "order.added": "Hinzugefügt: {{date}}",
   "order.ordered": "bestellt {{date}}",

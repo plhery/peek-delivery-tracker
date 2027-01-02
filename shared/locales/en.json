@@ -2096,7 +2096,6 @@
   "order.deleteQuestionAria": "Permanently delete {{name}}?",
   "order.deleteDescription": "Its name, note and shop will be erased. This can’t be undone.",
   "order.deleteFailed": "Couldn’t delete this order. Try again.",
-  "order.numberPlaceholder": "Paste it when the shop sends it",
   "order.add": "Add",
   "order.added": "Added {{date}}",
   "order.ordered": "ordered {{date}}",

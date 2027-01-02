@@ -505,9 +505,8 @@ struct OrderPage: View {
                 .foregroundStyle(Brand.secondaryText)
                 .accessibilityHidden(true)
             HStack(spacing: 8) {
-                // What is typed is set in the monospaced face; the placeholder is not.
-                TextField(text: $number, prompt: Text(localizer.text("order.numberPlaceholder")).font(.body)
-                    .foregroundStyle(Brand.secondaryText)) {
+                // Empty while nothing is typed: without a prompt, SwiftUI would repeat the label in the field.
+                TextField(text: $number, prompt: Text(verbatim: "")) {
                     Text(localizer.text("detail.trackingNumber"))
                 }
                 .drawnField()

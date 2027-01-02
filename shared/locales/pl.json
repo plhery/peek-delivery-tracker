@@ -2096,7 +2096,6 @@
   "order.deleteQuestionAria": "Trwale usunąć: {{name}}?",
   "order.deleteDescription": "Nazwa, notatka i sklep zostaną usunięte. Tej czynności nie można cofnąć.",
   "order.deleteFailed": "Nie udało się usunąć zamówienia. Spróbuj ponownie.",
-  "order.numberPlaceholder": "Wklej, gdy sklep go wyśle",
   "order.add": "Dodaj",
   "order.added": "Dodano: {{date}}",
   "order.ordered": "zamówiono {{date}}",

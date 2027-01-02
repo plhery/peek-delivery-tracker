@@ -2096,7 +2096,6 @@
   "order.deleteQuestionAria": "Удалить навсегда: {{name}}?",
   "order.deleteDescription": "Название, заметка и магазин будут стёрты. Это нельзя отменить.",
   "order.deleteFailed": "Не удалось удалить заказ. Попробуйте ещё раз.",
-  "order.numberPlaceholder": "Вставьте, когда магазин его пришлёт",
   "order.add": "Добавить",
   "order.added": "Добавлен {{date}}",
   "order.ordered": "заказан {{date}}",

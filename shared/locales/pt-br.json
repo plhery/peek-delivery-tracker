@@ -2096,7 +2096,6 @@
   "order.deleteQuestionAria": "Excluir {{name}} permanentemente?",
   "order.deleteDescription": "O nome, a anotação e a loja serão apagados. Não dá para desfazer.",
   "order.deleteFailed": "Não foi possível excluir este pedido. Tente novamente.",
-  "order.numberPlaceholder": "Cole quando a loja enviar",
   "order.add": "Adicionar",
   "order.added": "Adicionado em {{date}}",
   "order.ordered": "pedido em {{date}}",

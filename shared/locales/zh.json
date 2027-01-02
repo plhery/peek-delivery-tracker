@@ -2096,7 +2096,6 @@
   "order.deleteQuestionAria": "要永久删除 {{name}} 吗？",
   "order.deleteDescription": "它的名称、备注和商店将被清除，且无法撤销。",
   "order.deleteFailed": "无法删除这个订单，请重试。",
-  "order.numberPlaceholder": "商店发来后粘贴到这里",
   "order.add": "添加",
   "order.added": "添加于{{date}}",
   "order.ordered": "{{date}}下单",

@@ -218,7 +218,7 @@ export function OrderPage({ order, origin, forNumber = false, lock, busy = false
       <form onSubmit={(event) => void addNumber(event)}>
         <label className="detail__tracking-label order-number__label" htmlFor={fieldId}>{t('detail.trackingNumber')}</label>
         <div className="order-number__row" data-typed={number ? '' : undefined}>
-          <input ref={field} id={fieldId} className="order-number__input" type="text" value={number} placeholder={t('order.numberPlaceholder')}
+          <input ref={field} id={fieldId} className="order-number__input" type="text" value={number}
             autoComplete="off" autoCapitalize="characters" autoCorrect="off" spellCheck={false} enterKeyHint="done" readOnly={adding}
             aria-describedby={numberError ? errorId : undefined} aria-invalid={numberError ? true : undefined}
             onChange={(event) => { setNumber(event.target.value); setNumberError(null); setExistingParcelId(null); }} />

@@ -7174,15 +7174,15 @@ extension SessionIsolationTests {
         XCTAssertGreaterThan(broken.height, line.height * 2)
     }
 
-    /// A tracking number over several lines is only its own characters: no hyphen comes in between its letters, and
-    /// VoiceOver reads it as it is, in the text's language.
+    /// A tracking number or an address over several lines is only its own characters: no hyphen comes in between its
+    /// letters, and VoiceOver reads it as it is, in the text's language.
     @MainActor func testANumberOverSeveralLinesGetsNoHyphen() async throws {
         let turnBack = try turnOnAccessibility()
         defer { turnBack() }
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         final class Drawn { var lines: [Int] = [] }
         for language in [AppLanguage.en, .de] {
-            for number in ["DEMO00000000001", "SHEINDEMO0000000001", "DEMO 0000 0000 0001"] {
+            for number in ["DEMO00000000001", "SHEINDEMO0000000001", "DEMO 0000 0000 0001", "add+k7mwqhtr2xvbnp4s@in.parceltracker.example"] {
                 for (text, words) in [(NumberText(number), number), (NumberText("DHL: \(number)?", naming: [number]), "DHL: \(number)?")] {
                     let drawn = Drawn()
                     let host = UIHostingController(rootView: text.font(.system(.caption, design: .monospaced))

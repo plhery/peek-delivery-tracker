@@ -234,7 +234,7 @@ struct ParcelShareSheet: View {
                 if model.loading {
                     ProgressView().controlSize(.small)
                 } else if let address = model.address {
-                    Text(address.absoluteString.replacingOccurrences(of: "^https?://", with: "", options: .regularExpression))
+                    NumberText(address.absoluteString.replacingOccurrences(of: "^https?://", with: "", options: .regularExpression))
                         .font(.system(.footnote, design: .monospaced).weight(.medium))
                         .lineLimit(stacked ? 3 : 1)
                         .truncationMode(.tail)

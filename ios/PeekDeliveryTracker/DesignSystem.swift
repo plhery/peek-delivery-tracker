@@ -777,9 +777,10 @@ struct NoticeBanner: View {
     }
 }
 
-/// A tracking number, or a sentence that names some. One too long for its line breaks without a hyphen: left to itself, a
-/// text puts one inside the number's letters ("DE-MO0000…"), where it reads as part of the number. The characters stay
-/// the number's own, to copy too, and VoiceOver reads them in the text's own language.
+/// A tracking number, a sentence that names some, or an address a reader may type elsewhere. One too long for its line
+/// breaks without a hyphen: left to itself, a text puts one inside the number's letters ("DE-MO0000…") or before a dot of
+/// the address ("in-.example"), where it reads as part of it. The characters stay the number's own, to copy too, and
+/// VoiceOver reads them in the text's own language.
 struct NumberText: View {
     private let words: String
     private let numbers: [String]

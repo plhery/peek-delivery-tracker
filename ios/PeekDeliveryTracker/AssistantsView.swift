@@ -80,7 +80,7 @@ struct AssistantsPage: View {
 
     private func address(_ address: String) -> some View {
         SettingsGroup(title: localizer.text("assistants.address")) {
-            Text(verbatim: address)
+            NumberText(address)
                 .font(.body.weight(.medium)).foregroundStyle(Brand.ink)
                 .textSelection(.enabled)
                 .fixedSize(horizontal: false, vertical: true)

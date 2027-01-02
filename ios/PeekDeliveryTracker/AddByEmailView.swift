@@ -95,7 +95,7 @@ struct AddByEmailPage: View {
 
     private func address(_ address: String) -> some View {
         SettingsGroup(title: localizer.text("inbox.address")) {
-            Text(verbatim: address)
+            NumberText(address)
                 .font(.body.weight(.medium)).foregroundStyle(Brand.ink)
                 .textSelection(.enabled)
                 .fixedSize(horizontal: false, vertical: true)
@@ -417,7 +417,7 @@ private struct ForwardingSteps: View {
             VStack(alignment: .leading, spacing: 12) {
                 languagePicker
                 VStack(alignment: .leading, spacing: 0) {
-                    Text(verbatim: search)
+                    NumberText(search)
                         .font(.footnote.monospaced()).foregroundStyle(Brand.ink)
                         .textSelection(.enabled)
                         .fixedSize(horizontal: false, vertical: true)
